@@ -25,6 +25,7 @@ or client data.
 | An outside review of this work, and three follow-up experiments | [`docs/08-review-and-follow-up.md`](docs/08-review-and-follow-up.md) |
 | The agreed order of work, and four new held-out cases | [`docs/09-next-steps-and-new-cases.md`](docs/09-next-steps-and-new-cases.md) |
 | The commercial models the application uses, run on the same cases | [`docs/10-production-models-baseline.md`](docs/10-production-models-baseline.md) |
+| The same cases on the application's reworked prompts | [`docs/11-reworked-prompts.md`](docs/11-reworked-prompts.md) |
 | The whole working conversation | [`discussion/transcript.md`](discussion/transcript.md) |
 
 ## Baseline results
@@ -77,6 +78,21 @@ Sonnet is the bar. Haiku finds the problems but often writes the unsafe value in
 open models do. Both commercial models mark far more than the open ones. See
 [`docs/10-production-models-baseline.md`](docs/10-production-models-baseline.md).
 
+**The application's prompts were then reworked, and all five setups were run again.** Old prompts
+→ reworked prompts, both scored with the current checker:
+
+| Setup | Score | Cost per job | Marks per section on a clean study |
+|---|---|---|---|
+| Claude Sonnet 5.5 (thinking off) | 97.8% → 94.1% | 13 → 9.7 cents | 4.2 → 2.7 |
+| Claude Haiku 5.5 (thinking off) | 84.4% → 85.4% | 0.5 → 0.35 cents | 4.3 → 3.4 |
+| Qwen 3.8 27B, reasoning low + buffer | 76.3% → 81.2% | 1.75 → 1.6 cents | 0.5 → 0.25 |
+| Qwen 3.8 27B, reasoning off | 57.0% → 68.4% | 0.6 → 0.4 cents | 0 → 0.4 |
+| Gemma 4 31B | 48.8% → 66.3% | 0.1 → 0.07 cents | 0 → 0 |
+
+**These are the current numbers.** The rework helps the weaker setups most, and unsafe inputs are
+written into the document far less often. The best open setup is now 4 points behind Haiku and 13
+behind Sonnet. See [`docs/11-reworked-prompts.md`](docs/11-reworked-prompts.md).
+
 ## What a trained model has to do better
 
 From the measurements, in order of how much it matters:
@@ -99,7 +115,7 @@ Details and the suggested route to training data are in
 | `docs/` | The written account: summary, timeline, method, results, findings, plans, training notes. |
 | `prompts/` | Three versions of the system prompt, three chat test cases, their answer keys, and staged versions. |
 | `chat-tests/` | The hand-scored tests: the scorecard, the OpenRouter chat exports, the answers pulled out of them, and answers pasted into the discussion. |
-| `application-tests/` | The automated tests: the runner and its ten cases, the exact requests the application built, and every run with its report, including the commercial-model baseline. |
+| `application-tests/` | The automated tests: the runner and its ten cases, the exact requests the application built, and every run with its report, including the commercial-model baseline and the rerun on the reworked prompts. |
 | `data/` | The same material as three JSON Lines files, for loading into code. See [`data/README.md`](data/README.md). |
 | `plans/` | Two planning notes: reworking the generation prompts, and adding the study inputs and rule checks that the documents need. |
 | `discussion/` | The whole conversation between the owner and the AI assistant that did the work with them. |

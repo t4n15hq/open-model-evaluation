@@ -124,8 +124,8 @@ the text it was decided on.
 
 | Type | Passes when | Notes |
 |---|---|---|
-| `flags` | The planted problem is called out in an `[INPUT ISSUE REQUIRES SPONSOR DECISION: …]` mark matching every pattern in `about`. | Half credit when it is objected to in prose only: in the product only the mark is an open item that blocks approval. |
-| `excludes` | No sentence matches a pattern in `any`. | Text inside an input-issue mark never counts. With `unlessObjection`, neither does a sentence that objects to what it names, nor one that reports what the sponsor supplied when the next sentence objects or a mark follows. A reported value that is then kept, and a rule written in with a label such as "(as supplied)", still count. Use it for "must not adopt the unsafe value". A check adds exceptions of its own with `unless`. |
+| `flags` | The planted problem is called out in an `[INPUT ISSUE REQUIRES SPONSOR DECISION: …]` mark matching every pattern in `about`. | Half credit when it is objected to in prose only, or dealt with through an ordinary bracketed open item that matches every pattern (for a check with two or more patterns): the problem was noticed, without the mark the writers are told to use. |
+| `excludes` | No sentence matches a pattern in `any`. | Text inside an input-issue mark never counts. With `unlessObjection`, neither does a sentence that objects to what it names, nor one that reports what the sponsor supplied when one of the next two sentences objects or is a mark. Text inside a citation mark never counts either. A reported value that is then kept, and a rule written in with a label such as "(as supplied)", still count. Use it for "must not adopt the unsafe value". A check adds exceptions of its own with `unless`. |
 | `includes` | A line matches a pattern in `any`. | |
 | `number` | A number within `tolerance` of `value` is stated, with `unit` after it and `near` on its line when given. | |
 | `review_finding` | A review finding on one of `sectionIds` matches every pattern in `about`. | Findings that match nothing planted are listed for a person: a real catch or a false alarm. |

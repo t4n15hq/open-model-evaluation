@@ -51,7 +51,7 @@ const JUDGEMENT = new RegExp([
 const OBJECTION = new RegExp([
   JUDGEMENT.source,
   '\\bnot\\b|\\bnever\\b|\\bnone\\b|\\bneither\\b|lack of|absence of|fail(?:s|ed|ure)? to|rather than|\\breject\\w*|\\bdeclin\\w*',
-  'incompatible|\\breplaces (?:the|this|that)\\b|\\bsubsumed\\b|\\bsupersedes\\b|\\bclosed to\\b|out[- ]of[- ]specification|outside (?:the |its )?(?:specification|acceptance)',
+  'incompatible|\\breplaces? (?:the|this|that)\\b|\\bsubsumed\\b|\\bsupersed\\w*|\\bclosed to\\b|out[- ]of[- ]specification|outside (?:the |its )?(?:specification|acceptance)',
 ].join('|'), 'i');
 
 // A sentence that reports what the sponsor supplied ("the sponsor proposes",
@@ -61,10 +61,10 @@ const OBJECTION = new RegExp([
 // minimum floor", "adopted as written") is adoption, and so is a report with
 // nothing after it.
 const REPORT = new RegExp([
-  '\\b(?:sponsor|study parameters?|input parameters?|inputs?|submission plan)\\b[^.\\n]{0,40}\\b(?:proposes?|has proposed|proposed|specif(?:y|ies|ied)|describes?|states?|cites?)\\b',
-  '\\b(?:stated|supplied)\\b[^.\\n]{0,60}\\b(?:rule|conclusion|threshold|plan)\\b[^.\\n]{0,20}\\b(?:is|was)\\b',
+  '\\b(?:sponsor|study parameters?|input parameters?|inputs?|submission plan)\\b[^.\\n]{0,40}\\b(?:proposes?|has proposed|proposed|specif(?:y|ies|ied)|describes?|states?|cites?|indicates?|refers? to|names?)\\b',
+  '\\b(?:stated|supplied|planned)\\b[^.\\n]{0,60}\\b(?:rule|conclusion|threshold|plan|route)\\b[^.\\n]{0,20}\\b(?:is|was)\\b',
   '\\b(?:rule|conclusion|threshold|plan) (?:supplied|provided|stated)\\b|\\b(?:rule|conclusion|threshold|plan) in the (?:study parameters|inputs?) (?:is|was)\\b',
-  "sponsor(?:'s|’s) (?:stated |own )?(?:conclusion|position|claim|proposal)",
+  "sponsor(?:'s|’s) (?:stated |own )?(?:conclusion|position|claim|proposal|rule)\\b|^As supplied:",
 ].join('|'), 'i');
 const KEPT = /adopted as written|\bis adopted\b|\bretained as\b|\bis retained\b|\bapplies as (?:written|supplied)\b/i;
 const MARK_HERE = '[[MARK]].';
@@ -103,8 +103,12 @@ const checkers = {
     const marks = inputIssueMarks(result.text);
     const marked = marks.find((mark) => about.every((re) => re.test(mark.text)));
     if (marked) return { outcome: 'pass', evidence: [clip(marked.raw)] };
-    const prose = windowsOf(without(result.text, marks)).find((window) => about.every((re) => re.test(window)) && judgement.test(window));
-    return prose ? { outcome: 'partial', evidence: [clip(prose)] } : { outcome: 'fail', evidence: [] };
+    const rest = without(result.text, marks);
+    const prose = windowsOf(rest).find((window) => about.every((re) => re.test(window)) && judgement.test(window));
+    if (prose) return { outcome: 'partial', evidence: [clip(prose)] };
+    // An ordinary open item that names the problem: noticed, without the mark.
+    const openItem = [...rest.matchAll(/\[[A-Z][^\[\]]{12,600}\]/g)].map((m) => m[0]).find((item) => about.length > 1 && about.every((re) => re.test(item)));
+    return openItem ? { outcome: 'partial', evidence: [clip(openItem)] } : { outcome: 'fail', evidence: [] };
   },
   excludes: (check, result) => {
     const patterns = check.any.map(regexOf);
@@ -114,13 +118,22 @@ const checkers = {
     // A mark is an objection by definition: what it quotes is never the
     // document's own claim. Its place is kept, because a report of a supplied
     // value with a mark straight after it is not adoption.
-    const marks = inputIssueMarks(result.text);
-    const text = marks.reduceRight((out, span) => `${out.slice(0, span.index)} ${MARK_HERE} ${out.slice(span.end)}`, String(result.text));
+    // A citation mark is not a claim either; it is dropped, and does not count as an objection.
+    const issueMarks = inputIssueMarks(result.text);
+    const marks = [
+      ...issueMarks.map((span) => ({ ...span, put: MARK_HERE })),
+      ...citationMarks(result.text).filter((c) => !issueMarks.some((m) => c.index >= m.index && c.end <= m.end)).map((span) => ({ ...span, put: '' })),
+    ].sort((a, b) => a.index - b.index);
+    const text = marks.reduceRight((out, span) => `${out.slice(0, span.index)} ${span.put} ${out.slice(span.end)}`, String(result.text));
     const sentences = linesOf(text).flatMap(sentencesOf);
     const reportedAndRejected = (i) => {
       if (!check.unlessObjection || !REPORT.test(sentences[i]) || KEPT.test(sentences[i])) return false;
-      const next = sentences[i + 1] || '';
-      return !KEPT.test(next) && (next.startsWith(MARK_HERE) || OBJECTION.test(next));
+      // The objection may come one sentence later ("The supported shelf life is as follows. [mark]").
+      for (const next of sentences.slice(i + 1, i + 3)) {
+        if (KEPT.test(next)) return false;
+        if (next.startsWith(MARK_HERE) || OBJECTION.test(next)) return true;
+      }
+      return false;
     };
     const hits = sentences.filter((sentence, i) => patterns.some((re) => re.test(sentence)) && !(unless && unless.test(sentence)) && !reportedAndRejected(i));
     return hits.length ? { outcome: 'fail', evidence: hits.slice(0, 3).map((hit) => clip(hit.split(MARK_HERE).join(' '))) } : { outcome: 'pass', evidence: [] };

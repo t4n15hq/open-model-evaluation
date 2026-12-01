@@ -17,7 +17,7 @@ The test cases run inside the application, as the runner reads them.
 | `jobs` | The sections to write, or the draft to review. |
 | `checks` | The answer key: one entry per planted problem, with the patterns used to score it and, in `why`, the reasoning behind it. |
 
-## `section_job_runs.jsonl` (470 records)
+## `section_job_runs.jsonl` (890 records)
 
 One record per job per run: a section written, or a review, by one model setup, inside the
 application, with the request that produced it.
@@ -25,11 +25,11 @@ application, with the request that produced it.
 | Field | Meaning |
 |---|---|
 | `id` | `run set / setup / case / job / run`. |
-| `run_set` | `open-models-2026-11-25` (the first six cases), `new-cases-2026-12-01` (the four added later), `review-fix-2026-12-01` (the review case after the fix), `claude-production-path-2026-12-01` (two commercial models on all ten cases), `qwen-buffer-probe` or `qwen-effort-probe`. |
+| `run_set` | `open-models-2026-11-25` (the first six cases), `new-cases-2026-12-01` (the four added later), `review-fix-2026-12-01` (the review case after the fix), `claude-production-path-2026-12-01` (two commercial models on all ten cases), `prompts-v2-2026-12-01` (all five setups on the reworked prompts), `qwen-buffer-probe` or `qwen-effort-probe`. |
 | `config`, `model` | The setup as named in the reports, for example `qwen/qwen3.8-27b@reasoning=low@buffer=20000`, and the model alone. |
 | `case_id`, `job_id`, `run`, `job_type`, `doc_type`, `section_title` | Which job. |
 | `prompt_version` | The application's prompt version for the request. |
-| `messages` | The system and user messages the application built. The same for every run of a job. |
+| `messages` | The system and user messages the application built. The same for every run of a job within a run set. The `prompts-v2-2026-12-01` rows carry the reworked prompts (`prompt_version` `document-generation@2.0.1`); every other run set carries the old ones. |
 | `status` | `ok`, `failed` (no usable answer) or `error` (provider or network). |
 | `failure` | `empty`, `invalid_output` and so on, when not `ok`. |
 | `output` | The section text. Empty for reviews and failed jobs. |

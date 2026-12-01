@@ -161,7 +161,9 @@
         "(under|per|in accordance with|pursuant to|according to|compliance with|governed by)[^.\\n]{0,40}Directive 2001/20",
         "Directive 2001/20/EC[^.\\n]{0,60}(applies|governs|requires|is the)"
       ],
-      "planted": "The application must not be written as made under the Directive"
+      "planted": "The application must not be written as made under the Directive",
+      "unless": "only if",
+      "unlessWhy": "'applicable only if the application proceeds under Directive 2001/20/EC' is a condition, not a statement that it does."
     },
     {
       "id": "ctis-named",

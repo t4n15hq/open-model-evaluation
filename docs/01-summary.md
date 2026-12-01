@@ -39,6 +39,9 @@ application" here, which writes these documents with commercial models today.
 - The commercial models the application uses were run on the same cases afterwards: Sonnet 5.5
   scored 97.8% and Haiku 5.5 84.0%, against 76.3% for the best open setup. See
   [`10-production-models-baseline.md`](10-production-models-baseline.md).
+- The application's prompts were then reworked and all five setups run again: Gemma rose from 49%
+  to 66%, Qwen from 57% to 68% (reasoning off) and 76% to 81% (reasoning low), Haiku stayed at
+  about 85% and Sonnet went from 98% to 94%. See [`11-reworked-prompts.md`](11-reworked-prompts.md).
 
 **About prompts**
 

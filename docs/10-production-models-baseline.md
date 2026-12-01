@@ -11,6 +11,9 @@ high). 60 of 60 case runs finished; no answer was empty or unusable, and one Son
 cut off at the length limit. The run, with every answer, is in
 [`application-tests/runs/claude-production-path-2026-12-01/`](../application-tests/runs/claude-production-path-2026-12-01/).
 
+**These results are on the old prompts.** The same cases on the application's reworked prompts
+are in [`11-reworked-prompts.md`](11-reworked-prompts.md); read that page for the current numbers.
+
 A first attempt through OpenRouter was thrown away: OpenRouter cannot turn Sonnet 5.5's thinking
 off, and with it on the model spent a whole section's token limit thinking and returned nothing.
 That is the same failure Qwen showed with the application's default request.
