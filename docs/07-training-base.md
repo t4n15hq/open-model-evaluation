@@ -9,7 +9,7 @@ cases and shows where the open models are weakest.
 
 | Material | Where | Use it as |
 |---|---|---|
-| Ten the application cases with planted problems and answer keys | `data/cases.jsonl`, `application-tests/code-snapshot/evals/model-quality/cases/` | **Held-out test set.** Never train on these. |
+| Ten application test cases with planted problems and answer keys | `data/cases.jsonl`, `application-tests/code-snapshot/evals/model-quality/cases/` | **Held-out test set.** Never train on these. |
 | Three chat cases with 13-task prompts and answer keys | `prompts/` | Held-out test set for the chat format, and examples of how to design a case. |
 | The exact requests the application sends | `application-tests/requests/`, the `messages` field in `data/section_job_runs.jsonl` | The input format a fine-tuned model must be trained on. |
 | 176 section and review answers with automatic verdicts | `data/section_job_runs.jsonl` | A baseline, and a catalogue of failures. Not training targets. |

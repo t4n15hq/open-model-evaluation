@@ -4,7 +4,7 @@ JSON Lines: one JSON object per line. All synthetic.
 
 ## `cases.jsonl` (10 records)
 
-The application test cases, as the runner reads them.
+The test cases run inside the application, as the runner reads them.
 
 | Field | Meaning |
 |---|---|
