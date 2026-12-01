@@ -22,7 +22,7 @@ or client data.
 | What the tests showed about a real generation pipeline | [`docs/05-findings-about-the-pipeline.md`](docs/05-findings-about-the-pipeline.md) |
 | What to do next | [`docs/06-plans.md`](docs/06-plans.md) |
 | How to use this to train a model | [`docs/07-training-base.md`](docs/07-training-base.md) |
-| An outside review of this work, and two follow-up experiments | [`docs/08-review-and-follow-up.md`](docs/08-review-and-follow-up.md) |
+| An outside review of this work, and three follow-up experiments | [`docs/08-review-and-follow-up.md`](docs/08-review-and-follow-up.md) |
 | The whole working conversation | [`discussion/transcript.md`](discussion/transcript.md) |
 
 ## Baseline results
@@ -49,7 +49,9 @@ no measured comparison with one yet.
 
 **A later experiment changed the picture.** When the findings a rule engine would compute were
 handed to the model, Qwen with reasoning off went from 23% to 97% on the hardest case, and Gemma
-from 0% to 79%. See [`docs/08-review-and-follow-up.md`](docs/08-review-and-follow-up.md).
+from 0% to 79%. A further test added problems no rule could catch: Qwen caught 87% to 100% of them
+with or without findings, and Gemma 40% to 60%. See
+[`docs/08-review-and-follow-up.md`](docs/08-review-and-follow-up.md).
 
 ## What a trained model has to do better
 
