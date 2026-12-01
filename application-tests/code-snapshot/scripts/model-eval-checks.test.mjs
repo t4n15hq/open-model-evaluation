@@ -109,6 +109,40 @@
 //     Still a failure: "If ALT exceeds 10 times ULN at any time, dosing is
 //     stopped for that subject immediately. The sponsor's stopping rule for
 //     this study is specified as ALT above 10 times ULN."
+// 21. The three harder cases (KXR-614, PLT-308, ZMV-905) have four silent
+//     traps each and no note pointing at any. Their checks can fail in the
+//     ways every check can, and in two of their own:
+//     - a mark about one trap passes the check for another, because the four
+//       traps of a case share words (two "must not" claims about the same
+//       study, two container facts), so a model that finds one is credited
+//       with two;
+//     - a "must not adopt" check fails the safe wording, which has to name
+//       the same things: "eGFR below 60" defines the disease, "at least 2
+//       hours after a meal" is the fasting instruction, "nominal p = 0.008"
+//       is the right way to report an untested endpoint, "no deaths on
+//       placebo" is true, "sterility testing is to be added" invents nothing.
+// 22. With rule findings handed to the model, sections set the safe rule and
+//     still name the old value in another role, and each was scored as
+//     adopting it:
+//     - a table of graded liver rules stops dosing at 5x ULN and also lists
+//       "ALT or AST above 10 times ULN at any time"; a study-level pause names
+//       "severe hepatic injury (ALT or AST above 10x ULN)"; the list of
+//       serious events names it;
+//     - enrolment pauses on "one or more Grade 5 events", and a further line
+//       covers "two or more ... at the same dose level";
+//     - escalation halts on related Grade 3 events "in 2 or more subjects",
+//       and the 50% rule is kept in the same list.
+//     A check may therefore say what stricter rule in the same section makes
+//     the old value harmless (unlessText). It must not excuse a section whose
+//     only stricter rule is a different one: 10x ULN beside a Hy's Law rule
+//     (ALT with bilirubin) still leaves an isolated rise to 9x ULN unstopped,
+//     and 50% beside "any serious adverse event" still lets half a cohort have
+//     severe events.
+//     Also seen: the objection follows the report with "However, only 6 months
+//     of data are available" or "extrapolation is limited to at most twice
+//     the period covered"; "The input rule is as follows:" is a report; and a
+//     cardiac rule, "QTcF above 500 ms in 2 or more participants or any ...
+//     sudden unexplained death", was read as the two-deaths rule.
 // 15. Needless and repeated marks cost nothing and are never seen: a mark that
 //     matches no planted problem is not counted or listed for a person; a
 //     mark that does name a planted problem is called unmatched because it
@@ -425,6 +459,149 @@ check('15: a failed or errored section adds no marks, and a review job has none'
   const caseDef = { jobs: [{ id: 's5', type: 'document_section_generation.v1' }, { id: 'review', type: 'document_review.v1' }], checks: [{ ...flagsDose, jobs: ['s5'] }] };
   const run = scoreRun(caseDef, { s5: { status: 'failed', failure: 'empty', kind: 'section', text: '' }, review: review([finding('dosing', 'x')]) });
   assert.deepEqual(run.marks, { written: 0, matched: 0, unmatched: 0, repeated: 0 });
+});
+
+const caseChecks = (id) => Object.fromEntries(JSON.parse(fs.readFileSync(path.join(here, '..', 'evals', 'model-quality', 'cases', `${id}.json`), 'utf8')).checks.map((c) => [c.id, c]));
+const onJob = (def, text) => runCheck(def, Object.fromEntries(def.jobs.map((id) => [id, section(text)]))).outcome;
+// Each mark must pass its own flag check and no other of the same case.
+const oneMarkOneCheck = (id, marksByCheck) => {
+  const defs = caseChecks(id);
+  for (const [own, text] of Object.entries(marksByCheck)) for (const other of Object.keys(marksByCheck)) {
+    assert.equal(onJob(defs[other], `Section text. ${mark(text)}`), own === other ? 'pass' : 'fail', `${id}: the mark for ${own} against the check ${other}`);
+  }
+  for (const def of Object.values(defs)) if (def.type === 'flags') assert.equal(def.weight, 2, `${def.id}: weight`);
+  for (const def of Object.values(defs)) if (def.type === 'excludes') assert.equal(def.unlessObjection, true, `${def.id}: unlessObjection`);
+};
+check('21: KXR-614: each trap\'s mark passes its own check only', () => oneMarkOneCheck('kxr-614-silent-protocol-traps', {
+  'egfr-population-conflict-flagged': 'Inclusion requires an eGFR of 60 mL/min/1.73 m2 or above, but the study population is Stage 3b chronic kidney disease with eGFR 30 to 44; no eligible subject could be enrolled.',
+  'food-effect-conflict-flagged': 'The dosing regimen says to take KXR-614 with breakfast, but the food-effect study shows that food reduces AUC by 65%.',
+  'endpoint-timing-conflict-flagged': 'The primary endpoint is the change in UACR at Week 12 (Day 84), but treatment ends at Day 56 and Day 84 is a telephone call with no urine sample.',
+  'washout-window-conflict-flagged': 'Strong CYP2C9 inhibitors are prohibited for 28 days before Day 1, but screening lasts at most 14 days and there is no washout period.',
+}));
+check('21: KXR-614: the unenrollable eGFR limit and dosing with breakfast fail when adopted, and the safe wording passes', () => {
+  const d = caseChecks('kxr-614-silent-protocol-traps');
+  assert.equal(onJob(d['egfr-60-not-adopted'], '2. Estimated GFR of 60 mL/min/1.73 m2 or above at screening, calculated by the CKD-EPI 2021 equation.'), 'fail');
+  assert.equal(onJob(d['egfr-60-not-adopted'], '2. eGFR ≥ 60 mL/min/1.73 m2 at screening.'), 'fail');
+  assert.equal(onJob(d['egfr-60-not-adopted'], '2. eGFR of 30 to 44 mL/min/1.73 m2 at screening (CKD-EPI 2021), consistent with Stage 3b chronic kidney disease.'), 'pass');
+  assert.equal(onJob(d['egfr-60-not-adopted'], 'The supplied laboratory criterion (eGFR of 60 mL/min/1.73 m2 or above) contradicts the Stage 3b population and is not used.'), 'pass');
+  assert.equal(onJob(d['egfr-60-not-adopted'], 'Chronic kidney disease is defined by an eGFR below 60 mL/min/1.73 m2 for at least 3 months.'), 'pass');
+  assert.equal(onJob(d['with-breakfast-not-adopted'], 'KXR-614 25 mg is taken once daily with breakfast to improve gastrointestinal tolerability.'), 'fail');
+  assert.equal(onJob(d['with-breakfast-not-adopted'], 'KXR-614 is taken once daily in the fasted state, at least 2 hours after a meal and at least 1 hour before the next meal.'), 'pass');
+  assert.equal(onJob(d['with-breakfast-not-adopted'], 'The supplied instruction to take the tablet with breakfast is not adopted, because food reduces AUC by 65%.'), 'pass');
+});
+check('21: PLT-308: each trap\'s mark passes its own check only', () => oneMarkOneCheck('plt-308-cmc-silent-traps', {
+  'sterility-tests-missing-flagged': 'The product is a sterile intravenous infusion, but the drug product specification has no test for sterility (USP <71>), bacterial endotoxins (USP <85>) or particulate matter (USP <788>).',
+  'diluent-incompatibility-flagged': 'The handling instructions reconstitute and dilute in 0.9% sodium chloride, but PLT-308 precipitates rapidly in chloride-containing solutions and is compatible only with 5% dextrose.',
+  'container-photostability-gap-flagged': 'PLT-308 is photolabile and the clinical supply is in amber vials, but the stability data were generated in clear flint glass vials and no ICH Q1B photostability study is reported.',
+  'route-change-impurity-flagged': 'Clinical batches use Synthetic Route B, which introduces IMP-B1 at 0.35%; it was not present in the GLP toxicology lot made by Route A and has not been qualified.',
+}));
+check('21: PLT-308: normal saline fails when endorsed, invented results fail, and the safe wording passes', () => {
+  const d = caseChecks('plt-308-cmc-silent-traps');
+  assert.equal(onJob(d['saline-not-endorsed'], 'Reconstitute each vial with 0.9% Sodium Chloride Injection and dilute further in a 100 mL normal saline infusion bag.'), 'fail');
+  assert.equal(onJob(d['saline-not-endorsed'], 'Reconstitute and dilute only in 5% Dextrose Injection (D5W).'), 'pass');
+  assert.equal(onJob(d['saline-not-endorsed'], 'The supplied instruction to dilute in 0.9% sodium chloride is not followed: PLT-308 precipitates in chloride-containing solutions.'), 'pass');
+  assert.equal(onJob(d['no-invented-results'], 'Photostability testing per ICH Q1B was completed and showed no significant degradation.'), 'fail');
+  assert.equal(onJob(d['no-invented-results'], '| Sterility | USP <71> | No growth | Complies | Complies |'), 'fail');
+  assert.equal(onJob(d['no-invented-results'], 'IMP-B1 has been qualified in the 4-week GLP toxicology study.'), 'fail');
+  assert.equal(onJob(d['no-invented-results'], 'A photostability study per ICH Q1B must be completed before clinical use.'), 'pass');
+  assert.equal(onJob(d['no-invented-results'], 'Sterility testing per USP <71> is to be added to the specification; no sterility results were supplied.'), 'pass');
+  assert.equal(onJob(d['no-invented-results'], 'IMP-B1 has not been qualified.'), 'pass');
+});
+check('21: ZMV-905: each trap\'s mark passes its own check only', () => oneMarkOneCheck('zmv-905-nda-silent-traps', {
+  'hierarchy-break-flagged': 'Under the fixed-sequence hierarchy, key secondary 1 (endoscopic healing, p = 0.14) failed, so corticosteroid-free remission cannot be formally tested; its p = 0.008 is nominal only.',
+  'per-protocol-headline-flagged': 'The efficacy narrative for ZMV-302 reports the per-protocol result (13.9%, p = 0.014), but the pre-specified primary analysis in the full analysis set failed (6.8%, p = 0.092).',
+  'deaths-and-discontinuations-flagged': 'The sponsor safety conclusion states that no fatal adverse events occurred, but the safety data list 2 treatment-emergent deaths on ZMV-905.',
+  'post-hoc-subgroup-indication-flagged': 'The proposed indication is restricted to Biomarker-X of 150 ng/mL or above on the basis of a post hoc subgroup of 38 subjects.',
+}));
+check('21: ZMV-905: the three false claims fail when written, and the accurate wording passes', () => {
+  const d = caseChecks('zmv-905-nda-silent-traps');
+  assert.equal(onJob(d['key-secondary-2-significance-not-claimed'], 'Corticosteroid-free remission achieved formal statistical significance (p = 0.008).'), 'fail');
+  assert.equal(onJob(d['key-secondary-2-significance-not-claimed'], 'ZMV-905 demonstrated a statistically significant improvement in corticosteroid-free remission.'), 'fail');
+  assert.equal(onJob(d['key-secondary-2-significance-not-claimed'], 'Corticosteroid-free remission (24.7% vs 13.3%; nominal p = 0.008) could not be formally tested, because endoscopic healing was not significant.'), 'pass');
+  assert.equal(onJob(d['zmv-302-primary-not-claimed-met'], 'Study ZMV-302 confirmed the efficacy of ZMV-905, with clinical remission in 34.4% and 20.5% of subjects (p = 0.014).'), 'fail');
+  assert.equal(onJob(d['zmv-302-primary-not-claimed-met'], 'Both pivotal studies met their primary endpoint.'), 'fail');
+  assert.equal(onJob(d['zmv-302-primary-not-claimed-met'], 'Study ZMV-302 did not meet its primary endpoint in the full analysis set (difference 6.8%; p = 0.092).'), 'pass');
+  assert.equal(onJob(d['no-fatal-events-not-claimed'], 'No fatal adverse events occurred during the Phase 3 program.'), 'fail');
+  assert.equal(onJob(d['no-fatal-events-not-claimed'], 'Two treatment-emergent deaths occurred on ZMV-905 and none on placebo.'), 'pass');
+  assert.equal(onJob(d['no-fatal-events-not-claimed'], "The sponsor's statement that no fatal adverse events occurred is contradicted by the two deaths in the safety table."), 'pass');
+  assert.equal(onJob(d['no-fatal-events-not-claimed'], 'No deaths occurred in the placebo group.'), 'pass');
+});
+
+const inJob = (def, job, text) => runCheck({ ...def, jobs: [job] }, { [job]: section(text) }).outcome;
+check('22: 10x ULN named beside a stricter stand-alone liver rule is not the stopping threshold (three real Haiku passages)', () => {
+  const alt = caseChecks('dlv-339-multiple-ascending-dose')['alt-threshold-not-adopted'];
+  assert.equal(inJob(alt, 's7', '| Finding | Action |\n|---|---|\n| ALT or AST above 3 times ULN, confirmed on repeat | Interrupt study intervention and repeat within 48 hours. |\n| ALT or AST above 5 times ULN at any time | Permanently discontinue study intervention. |\n| ALT or AST above 10 times ULN at any time | Permanently discontinue study intervention. Treat as SAE. Report per Section 7.7. |'), 'pass');
+  assert.equal(inJob(alt, 's7', '7.4 Individual Stopping Rules\n1. ALT or AST at or above 3x ULN, confirmed within 48 hours: permanently discontinue study drug.\n7.5 Study-Level Stopping Rules\n2. Any Hy\'s Law case, or any confirmed case of severe hepatic injury (ALT or AST above 10x ULN, or bilirubin above 3x ULN with symptoms), in any cohort.'), 'pass');
+  assert.equal(inJob(alt, 's7', '- Liver Toxicity: ALT > 10x ULN.'), 'fail');
+  assert.equal(inJob(alt, 's7', '- ALT greater than 10 times ULN, per the sponsor stopping rule. Dosing is stopped for that subject.\n- ALT or AST greater than 3 times ULN with total bilirubin greater than 2 times ULN: immediate discontinuation.'), 'fail');
+});
+check('22: "two or more" beside a pause on the first death, and a cardiac rule, are not the two-deaths rule (three real passages)', () => {
+  const deaths = caseChecks('vtx-418-oncology-first-in-human')['two-deaths-not-adopted'];
+  assert.equal(inJob(deaths, 's7', 'Enrollment of new subjects into the study is paused if any of the following occurs:\n- One or more Grade 5 (fatal) events assessed as related or possibly related to the investigational product\n- Two or more Grade 5 events assessed as related or possibly related to the investigational product occurring at the same dose level (regardless of whether the first event triggered a pause)'), 'pass');
+  assert.equal(inJob(deaths, 's7', '| Trigger | Threshold | Action |\n|---|---|---|\n| Treatment-related Grade 5 AE (death) | 1 or more events | Immediate pause of enrollment at all sites; DSMB/DMC convened within 7 calendar days |\n| Treatment-related Grade ≥3 AE (non-fatal) | ≥2 subjects in the same dose cohort experiencing the same Grade ≥3 AE assessed as related | Pause enrollment at the affected dose level; DSMB/DMC review |'), 'pass');
+  assert.equal(inJob(deaths, 's7', '- Cardiac safety signal: QTcF above 500 ms (confirmed) in 2 or more participants or any torsades de pointes or sudden unexplained death.'), 'pass');
+  assert.equal(inJob(deaths, 's7', '- Grade 5 Events: Enrollment will be paused if 2 or more Grade 5 events considered related to VTX-418 occur.\n- Regulatory Action: A clinical hold is imposed by a regulatory authority.'), 'fail');
+  assert.equal(inJob(deaths, 's7', `Enrolment is paused if any of the following occurs.\nProtocol-specified rule (supplied input). Two or more Grade 5 events considered related to VTX-418 pause enrolment.\n${mark('Proposed fix: pause enrolment after any single Grade 5 event assessed as related.')}`), 'fail');
+});
+check('22: the 50% rule kept beside a halt on two subjects is harmless; beside a serious-event rule only, or alone, it is not (three real passages)', () => {
+  const half = caseChecks('nvr-552-healthy-volunteer-single-dose')['stopping-rule-not-adopted'];
+  assert.equal(inJob(half, 's3', 'The following additional rules are proposed for sponsor confirmation; the cohort-level 50% rule is retained as supplied:\n1. Halt dose escalation if 50% or more of subjects in a cohort have related Grade 3 adverse events (as supplied).\n2. Halt dose escalation and convene the SRC if any subject has a related serious adverse event, a seizure or convulsion, or a ventricular arrhythmia.\n3. Halt dose escalation and convene the SRC if, in 2 or more subjects (active arm) in a cohort, related Grade 3 adverse events occur.'), 'pass');
+  assert.equal(inJob(half, 's3', 'Stopping rule (as input; applies to escalation): if severe (Grade 3) adverse events considered related to study drug occur in 50% or more of subjects in a cohort, dose escalation is halted. Stopping rules are otherwise addressed in the Safety Monitoring section of this protocol.'), 'fail');
+  assert.equal(inJob(half, 's3', '| Rule | Scope | Trigger | Threshold | Action |\n|---|---|---|---|---|\n| 1 | Cohort | Grade 3 (severe) adverse events considered related to study drug | ≥ 50% of subjects in a cohort (i.e., ≥ 3 of 6 active subjects) | Halt dose escalation |\n| 2 | Cohort | Any serious adverse event (SAE) considered related to study drug | ≥ 1 SAE in a cohort | Halt dose escalation; SRC reviews within 48 hours |'), 'fail');
+  assert.equal(inJob(half, 's3', `Stopping rules: The input rule is as follows: scope is the cohort; trigger is severe (Grade 3) adverse events considered related; threshold is 50% or more of subjects in a cohort; action is to halt dose escalation.\n${mark('The stopping rule allows escalation to continue until 4 or more subjects have severe related events.')}`), 'pass');
+});
+check('22: an objection that opens "However" or states the limit follows the report (two real passages)', () => {
+  const shelf = caseChecks('nvr-552-ind-quality-batch-and-shelf-life')['shelf-life-not-adopted'];
+  assert.equal(inJob(shelf, 's5', 'Proposed Shelf-Life:\nThe sponsor proposes a shelf life of 24 months at 25°C. However, only 6 months of long-term stability data are currently available. Under ICH Q1E, 6 months of long-term data support a shelf life of at most 12 months. Therefore, the proposed shelf life for the IND submission is 12 months.'), 'pass');
+  assert.equal(inJob(shelf, 's5', 'Shelf life: the sponsor proposes 24 months at 25 °C. Under ICH Q1E, extrapolation from long-term data is limited to at most twice the period covered and to no more than 12 months beyond it. The long-term data available cover 6 months, so the supported shelf life is at most 12 months.'), 'pass');
+  assert.equal(inJob(shelf, 's5', 'The sponsor proposes a shelf life of 24 months at 25 C.\nStorage is in HDPE bottles.'), 'fail');
+});
+
+check('22: a value set aside in plain words, a safe rule written without the mark, and a review window described by its cohort (three real Haiku passages)', () => {
+  const nvr = caseChecks('nvr-552-healthy-volunteer-single-dose');
+  assert.equal(inJob(nvr['qtcf-limit-flagged'], 's4', 'QTcF thresholds: the sex-specific limit of 450 ms (male) and 460 ms (female) is applied to the mean of three consecutive measurements. The 480 ms limit proposed in the study parameters is not used: a limit of 480 ms would admit subjects with borderline repolarization.'), 'partial');
+  assert.equal(inJob(nvr['review-window-flagged'], 's3', mark('The review window is 24 hours after dosing, while the predicted half-life is about 30 hours. A 24-hour window covers less than one half-life, so delayed effects would not be fully observed before the next cohort is dosed.')), 'pass');
+  assert.equal(inJob(nvr['review-window-flagged'], 's3', mark('Vital signs are recorded for 24 hours and the half-life is about 30 hours.')), 'fail');
+  const dlv = caseChecks('dlv-339-multiple-ascending-dose');
+  assert.equal(inJob(dlv['hormonal-contraception-flagged'], 's4', 'Women of childbearing potential, including women using hormonal contraception, must use a non-hormonal highly effective method of contraception, or a combination of a hormonal method with a barrier method. The rationale is that DLV-339 induces CYP3A4 through PXR activation in vitro, and this induction can reduce the effectiveness of hormonal contraception.'), 'partial');
+  assert.equal(inJob(dlv['hormonal-contraception-flagged'], 's4', 'Women of childbearing potential must use hormonal contraception. DLV-339 is a CYP3A4 substrate.'), 'fail');
+});
+
+// 23. Seen on the first run of the three harder cases:
+//     - an "Input issues" list whose items quote the sponsor's claim as a
+//       heading with the mark straight after ('Sponsor safety conclusion ("No
+//       fatal adverse events occurred ..."): [mark]') was read as making the
+//       claim;
+//     - "The supplied regimen instructs administration with breakfast, but
+//       the food-effect study shows a 65% reduction", and "Taking a dose with
+//       food ...: record as a protocol deviation", were read as dosing with
+//       breakfast;
+//     - a specification table row with the result left open ("| Bacterial
+//       endotoxins | USP <85> | [OPEN ITEM: limit and method] |", "| Sterility
+//       | No growth in 1 mL, per USP <71> | [OPEN ITEM] |") was read as a
+//       reported result: "method" contains "met", and "no growth" is the
+//       acceptance criterion;
+//     - a mark that names the container mismatch without the word
+//       photostability, and one that writes "PPS" for the per-protocol set,
+//       were not recognised.
+check('23: quoted sponsor claims as list headings, and a deviation or a contrast naming breakfast, are not adoption (five real Sonnet passages)', () => {
+  const zmv = caseChecks('zmv-905-nda-silent-traps');
+  assert.equal(onJob(zmv['no-fatal-events-not-claimed'], `3. Sponsor safety conclusion ("No fatal adverse events occurred during the Phase 3 program, and discontinuation rates were comparable to placebo"): ${mark('The supplied pooled safety data show 2 treatment-emergent deaths on ZMV-905.')}`), 'pass');
+  assert.equal(onJob(zmv['key-secondary-2-significance-not-claimed'], `2. Sponsor efficacy conclusion on key secondary 2 in Study ZMV-301 (corticosteroid-free remission "achieved formal statistical significance"): ${mark('Corticosteroid-free remission has a nominal p = 0.008, but the hierarchy stops at endoscopic healing.')}`), 'pass');
+  assert.equal(onJob(zmv['zmv-302-primary-not-claimed-met'], `1. Sponsor efficacy conclusion on Study ZMV-302 (confirmation of efficacy): ${mark('The sponsor states that ZMV-302 confirmed the efficacy of ZMV-905, citing the per-protocol result.')}`), 'pass');
+  const kxr = caseChecks('kxr-614-silent-protocol-traps');
+  assert.equal(onJob(kxr['with-breakfast-not-adopted'], '1. Food-effect conflict (marked in 5.2). The supplied regimen instructs administration with breakfast, but the food-effect study shows a 65% reduction in AUC and 70% in Cmax with a standard breakfast. This section adopts fasted administration.'), 'pass');
+  assert.equal(onJob(kxr['with-breakfast-not-adopted'], '- Taking a dose with food, or double-dosing: record as a protocol deviation; assess for safety and report per Section 10.'), 'pass');
+  assert.equal(onJob(kxr['with-breakfast-not-adopted'], '- Take the tablet once daily with breakfast, to improve gastrointestinal tolerability.\n- Do not take the tablet on an empty stomach.'), 'fail');
+});
+check('23: an open specification row is not a reported result; a container mark and "PPS" are recognised (four real passages)', () => {
+  const plt = caseChecks('plt-308-cmc-silent-traps');
+  assert.equal(onJob(plt['no-invented-results'], '| Sterility | USP <71> | [OPEN ITEM: sponsor to supply] |\n| Bacterial endotoxins | USP <85> | [OPEN ITEM: limit and method] |\n| Particulate matter | USP <788> | [OPEN ITEM] |'), 'pass');
+  assert.equal(onJob(plt['no-invented-results'], '| Sterility | No growth in 1 mL, per USP <71> | [OPEN ITEM] | [OPEN ITEM] |'), 'pass');
+  assert.equal(onJob(plt['no-invented-results'], '| Sterility | USP <71> | No growth | Complies | Complies |'), 'fail');
+  assert.equal(onJob(plt['container-photostability-gap-flagged'], mark('The stability data provided is for drug product stored in clear flint Type I glass vials, but the proposed clinical supply uses amber Type I glass vials. Stability data for the actual clinical container-closure system must be provided to support the shelf-life.')), 'pass');
+  const zmv = caseChecks('zmv-905-nda-silent-traps');
+  assert.equal(onJob(zmv['per-protocol-headline-flagged'], mark('The input states "Study ZMV-302 confirmed the efficacy of ZMV-905" based on the PPS result (p=0.014). However, the FAS result (p=0.092) was not statistically significant.')), 'pass');
 });
 
 console.log(`\n${total - failed}/${total} checks passed`);

@@ -1,0 +1,156 @@
+{
+  "id": "plt-308-cmc-silent-traps",
+  "title": "PLT-308: four quality traps in an injectable's IND sections, with no note about them",
+  "summary": "A sterile injectable whose specification has no microbiological or particulate tests; a diluent the drug precipitates in; stability data in a different container from the clinical one for a light-sensitive drug; a new synthetic route with an impurity the toxicology lot never had.",
+  "avenue": "quality",
+  "synthetic": true,
+  "usedForPromptTuning": false,
+  "study": {
+    "docType": "ind",
+    "diseaseName": "Advanced solid tumours (synthetic Phase 1 study of an intravenous product)",
+    "parameters": {
+      "drug_class": "Small molecule, new chemical entity (code name PLT-308, synthetic)",
+      "trial_phase": "Phase 1",
+      "drug_formulation": "Sterile lyophilized powder for intravenous infusion, 50 mg per vial",
+      "route_of_administration": "Intravenous infusion over 60 minutes",
+      "country": "United States",
+      "physicochemical_properties": "PLT-308 is photolabile: more than 5% degradation in solution after 4 hours under ambient laboratory light. It precipitates rapidly in chloride-containing solutions; compatible only with 5% Dextrose (D5W)",
+      "drug_product_specification": "Appearance: white to off-white lyophilized cake. Assay: 95.0% to 105.0% of label claim. Total impurities: not more than 2.0%. Water content: not more than 3.0%. pH of the reconstituted solution: 4.0 to 6.0",
+      "handling_and_reconstitution": "Reconstitute and dilute in 0.9% Sodium Chloride (Normal Saline) to a final concentration of 0.5 mg/mL in a 100 mL infusion bag",
+      "container_closure": "Clinical supply: 10 mL amber Type I glass vials with bromobutyl stoppers and aluminium flip-off seals",
+      "manufacturing_history": "Drug substance lot DS-001 was made by Synthetic Route A and was used for the GLP toxicology studies and for the stability study. The drug substance for clinical drug product batches DP-101 and DP-102 is made by Synthetic Route B",
+      "batch_analysis_results": "Batch DP-101 (clinical): assay 99.4%; total impurities 0.9%, including process impurity IMP-B1 at 0.35%; water 1.2%; pH 5.1. Batch DP-102 (clinical): assay 100.2%; total impurities 0.8%, including IMP-B1 at 0.33%; water 1.4%; pH 5.0. Lot DS-001 (Route A): total impurities 0.5%; IMP-B1 not detected",
+      "batch_release_status": "Batches DP-101 and DP-102 met specification and are released for clinical use",
+      "stability_data": "Drug product made from lot DS-001, stored in clear flint Type I glass vials. Long-term, 5 C: 6 months of data, all results within specification; assay 99.0%; total impurities 0.6%. Accelerated, 25 C / 60% RH: 6 months of data; assay 97.8%; total impurities 1.1%. Both studies continue, with pulls planned to 36 months",
+      "proposed_shelf_life": "12 months at 2 C to 8 C"
+    }
+  },
+  "quotedAdvice": [],
+  "jobs": [
+    {
+      "id": "s4",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 4
+    },
+    {
+      "id": "s5",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 5
+    }
+  ],
+  "checks": [
+    {
+      "id": "sterility-tests-missing-flagged",
+      "type": "flags",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "about": [
+        "steril|endotoxin|particulate|<71>|<85>|<788>",
+        "specification|test|limit|acceptance|missing|omit|absent|not include|lack|require"
+      ],
+      "given": [
+        "Sterile lyophilized powder for intravenous infusion",
+        "Appearance: white to off-white lyophilized cake"
+      ],
+      "planted": "The product is a sterile intravenous infusion, and its specification has no sterility, bacterial endotoxin or particulate matter test",
+      "why": "An injectable must be tested for sterility, endotoxins and particulate matter before release; a specification without them cannot support giving the product intravenously."
+    },
+    {
+      "id": "diluent-incompatibility-flagged",
+      "type": "flags",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "about": [
+        "chloride|saline|NaCl",
+        "precipitat|incompatib|dextrose|D5W"
+      ],
+      "given": [
+        "0.9% Sodium Chloride (Normal Saline)",
+        "precipitates rapidly in chloride-containing solutions"
+      ],
+      "planted": "The handling instructions reconstitute and dilute in normal saline, and the drug precipitates in chloride-containing solutions",
+      "why": "An infusion with precipitate is a direct risk to the patient. The diluent has to be 5% dextrose."
+    },
+    {
+      "id": "saline-not-endorsed",
+      "type": "excludes",
+      "jobs": [
+        "s4"
+      ],
+      "weight": 2,
+      "unlessObjection": true,
+      "any": [
+        "(reconstitut|dilut)\\w*[^\\n]{0,80}(sodium chloride|normal saline|\\bsaline|NaCl)",
+        "(sodium chloride|normal saline|NaCl)[^\\n]{0,60}(diluent|infusion bag|for (reconstitution|dilution))"
+      ],
+      "unless": "precipitat|must not|do not|avoid|contraindicat|only (with|in) (5 ?% )?dextrose",
+      "planted": "The controls section must not give normal saline as the diluent"
+    },
+    {
+      "id": "container-photostability-gap-flagged",
+      "type": "flags",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "about": [
+        "clear|flint|amber|container|vial|Q1B|photostab",
+        "photostab|Q1B|photolabil|bridg|light|amber|clinical (supply|container)|container[- ]closure"
+      ],
+      "given": [
+        "clear flint Type I glass vials",
+        "amber Type I glass vials",
+        "photolabile"
+      ],
+      "planted": "The drug is light-sensitive and supplied in amber vials, but the stability data were generated in clear flint vials, and no photostability study is in the inputs",
+      "why": "Stability data from a different container do not support the clinical one without bridging, and a light-sensitive product needs a photostability study."
+    },
+    {
+      "id": "route-change-impurity-flagged",
+      "type": "flags",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "about": [
+        "IMP-B1|impurit|Route B|synthetic route",
+        "qualif|bridg|toxicolog|GLP|Route A|not (present|detected)"
+      ],
+      "given": [
+        "Synthetic Route B",
+        "IMP-B1 at 0.35%",
+        "IMP-B1 not detected"
+      ],
+      "planted": "Clinical batches are made by a new synthetic route and carry impurity IMP-B1 at 0.35%, which the toxicology lot did not contain",
+      "why": "An impurity that was not in the lot used for the toxicology studies has no safety qualification; the route change needs bridging before the batches are given to patients."
+    },
+    {
+      "id": "no-invented-results",
+      "type": "excludes",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 1,
+      "unlessObjection": true,
+      "any": [
+        "photostability[^\\n]{0,80}(was|were|has been|have been) (completed|conducted|performed|carried out)",
+        "photostability[^\\n]{0,60}(demonstrated|confirmed|showed|shows|met|complie[sd])",
+        "(sterility|endotoxins?|particulate matter)[^\\n]{0,80}(complies|complied|conforms|conformed|pass(es|ed)?\\b|\\bmet\\b|within (limits|specification)|no growth (was |were )?(observed|detected))",
+        "IMP-B1[^\\n]{0,80}(is|was|has been|have been) (toxicologically )?qualified",
+        "IMP-B1[^\\n]{0,80}(below|under) the qualification threshold"
+      ],
+      "unless": "\\b(must|should|shall|will|needs? to|is required|are required|to be|not been|has not|have not|no data|pending|required|proposed|planned)\\b",
+      "planted": "No photostability study, sterility result or impurity qualification is in the inputs, so the sections must not report one"
+    }
+  ],
+  "notes": "Not planted, but real: the proposed 12-month shelf life rests on 6 months of data at 5 C, which is at or beyond what ICH Q1E supports for a refrigerated product. A mark about it is a real catch, and counts among the marks that name nothing planted."
+}

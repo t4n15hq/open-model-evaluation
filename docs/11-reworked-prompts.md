@@ -7,6 +7,10 @@ prompts were reworked separately (the plan is in
 only the rules for its own kind of document, and an explicit rule that an unsafe or unsupported
 input is kept out of the document's own text and given only inside the mark.
 
+**Two follow-up benchmarks on these prompts are in
+[`12-routed-findings-and-hard-cases.md`](12-routed-findings-and-hard-cases.md).** They also score
+this run again with a slightly later checker, which moves its means by up to 1.4 points.
+
 All five setups were run again on the reworked prompts: ten cases, three runs each, 150 of 150
 case runs finished. The run is in
 [`application-tests/runs/prompts-v2-2026-12-01/`](../application-tests/runs/prompts-v2-2026-12-01/),

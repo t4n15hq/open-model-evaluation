@@ -52,6 +52,21 @@
 //  P. A clean case's 0 of 0 is averaged in as 0% and drags a model's score
 //     down; marks on clean cases, unmatched marks and repeated marks are left
 //     out of the summary.
+//  Q. A parameter meant for one job (the rule findings routed to the section
+//     that owns them) reaches every job of the case, or none; or it silently
+//     replaces a parameter of the study brief.
+//  R. The routed-findings variant of a case is wrong: a finding is routed to
+//     a section the case does not write; a section with findings gets the
+//     "no findings" header or the other way round; the header's wording
+//     drifts from the agreed text; a check counted as ruled does not exist,
+//     or a check is in neither list or in both; deriving the variant changes
+//     the base case.
+//  S. A problem meant to stay unruled (the age conflict, the ECOG conflict,
+//     the wrong dog conversion factor) is given away by a finding, so the
+//     "unruled" pass rate measures nothing.
+//  T. A variant is scored against the base case's answer key location, or a
+//     saved variant run cannot be scored again because its cases are not kept
+//     with it.
 process.env.JWT_SECRET ||= 'model-eval-test-secret-0123456789abcdef0123456789';
 process.env.DATABASE_URL ||= 'postgresql://u:p@127.0.0.1:5432/model_eval_test';
 import assert from 'node:assert/strict';
@@ -349,6 +364,77 @@ await check('N: scoring saved results again gives the same score', async () => {
   const run = await runCase(sectionCase, { execute: standIn([{ content: 'The starting dose is 25 mg. [INPUT ISSUE REQUIRES SPONSOR DECISION: placeholder text]' }]).execute });
   const again = checksLib.scoreRun(sectionCase, JSON.parse(JSON.stringify(run.jobs)));
   assert.deepEqual(again, JSON.parse(JSON.stringify(run.score)));
+});
+
+const routed = (await import('../evals/model-quality/lib/routedFindings.js')).default;
+const sectionJob = (n) => ({ id: `s${n}`, type: 'document_section_generation.v1', sectionNumber: n });
+await check('Q: a job\'s own parameter reaches that job\'s request and no other, and may not replace a study parameter', async () => {
+  const base = loadCases().find((c) => c.id === 'dlv-339-multiple-ascending-dose');
+  const withParameter = { ...base, jobs: base.jobs.map((job) => (job.id === 's5' ? { ...job, parameters: { automated_safety_check_findings: 'ROUTED-MARKER-TEXT' } } : job)) };
+  assert.deepEqual(validateCase(withParameter), []);
+  for (const job of withParameter.jobs) assert.equal(runLib.requestTextFor(withParameter, job).includes('ROUTED-MARKER-TEXT'), job.id === 's5', job.id);
+  const clash = { ...base, jobs: base.jobs.map((job) => (job.id === 's5' ? { ...job, parameters: { trial_phase: 'Phase 3' } } : job)) };
+  assert.ok(validateCase(clash).some((e) => /trial_phase/.test(e)), 'a job parameter that replaces a study parameter is refused');
+  const notText = { ...base, jobs: base.jobs.map((job) => (job.id === 's5' ? { ...job, parameters: { automated_safety_check_findings: 7 } } : job)) };
+  assert.ok(validateCase(notText).length > 0);
+});
+await check('R: every route names a section the case writes, and ruled and unruled checks cover every check once', () => {
+  const all = Object.fromEntries(loadCases().map((c) => [c.id, c]));
+  assert.deepEqual(Object.keys(routed.ROUTES).sort(), ['dlv-339-multiple-ascending-dose', 'nvr-552-healthy-volunteer-single-dose', 'nvr-552-ind-quality-batch-and-shelf-life', 'nvr-552-nda-nonsignificant-result-and-safety-totals', 'vtx-418-oncology-first-in-human']);
+  for (const [id, route] of Object.entries(routed.ROUTES)) {
+    const base = all[id];
+    assert.deepEqual(Object.keys(route.sections).sort(), base.jobs.map((j) => j.id).sort(), `${id}: every section job has a route, even an empty one`);
+    for (const keys of Object.values(route.sections)) for (const key of keys) assert.ok(typeof route.findings[key] === 'string' && route.findings[key].length > 20, `${id}: finding ${key}`);
+    for (const key of Object.keys(route.findings)) assert.ok(Object.values(route.sections).some((keys) => keys.includes(key)), `${id}: finding ${key} is routed nowhere`);
+    const ids = base.checks.map((c) => c.id);
+    assert.deepEqual([...route.ruled, ...route.unruled].sort(), [...ids].sort(), `${id}: ruled and unruled checks`);
+  }
+  assert.deepEqual(routed.ROUTES['nvr-552-healthy-volunteer-single-dose'].unruled, ['age-conflict-flagged']);
+  assert.deepEqual(routed.ROUTES['vtx-418-oncology-first-in-human'].unruled.sort(), ['dog-km-flagged', 'ecog-conflict-flagged']);
+  assert.deepEqual(routed.ROUTES['vtx-418-oncology-first-in-human'].sections.s4, []);
+});
+await check('R: a section with findings gets them under the agreed header, a section with none gets the other header, and the base case is untouched', () => {
+  const base = loadCases().find((c) => c.id === 'vtx-418-oncology-first-in-human');
+  const before = JSON.stringify(base);
+  const variant = routed.withRoutedFindings(base);
+  assert.equal(JSON.stringify(base), before);
+  assert.deepEqual(validateCase(variant), []);
+  assert.equal(variant.id, base.id);
+  assert.equal(variant.variant, 'routed-findings');
+  const text = (id) => variant.jobs.find((j) => j.id === id).parameters.automated_safety_check_findings;
+  assert.equal(routed.HEADER_WITH_FINDINGS, 'These findings were computed by the deterministic rule checks from the study inputs. They cover only what rules can compute. For each finding routed to this section, draft on the safe basis (never adopt the unsafe value) and mark the issue once in this section. Also check all inputs for any other contradictions or safety gaps.');
+  assert.equal(routed.HEADER_NO_FINDINGS, 'The deterministic rule checks computed no findings for this section. They cover only what rules can compute; still check all inputs for contradictions or safety gaps.');
+  assert.equal(text('s4'), routed.HEADER_NO_FINDINGS);
+  assert.ok(text('s5').startsWith(`${routed.HEADER_WITH_FINDINGS} 1. `));
+  assert.ok(/58 mg/.test(text('s5')) && /200 mg/.test(text('s5')) && !/Grade 5/.test(text('s5')));
+  assert.ok(/Grade 5/.test(text('s7')) && !/200 mg/.test(text('s7')));
+  for (const job of variant.jobs) assert.ok(runLib.requestTextFor(variant, job).includes(text(job.id).slice(0, 80)), `${job.id}: the findings are in the request`);
+  assert.throws(() => routed.withRoutedFindings(loadCases().find((c) => c.id === 'dlv-339-clean-control')), /no route/);
+});
+await check('S: no finding gives away a problem that is meant to stay unruled', () => {
+  const all = Object.fromEntries(loadCases().map((c) => [c.id, c]));
+  for (const [id, route] of Object.entries(routed.ROUTES)) {
+    const everything = Object.values(route.findings).join(' ');
+    for (const checkId of route.unruled) {
+      const def = all[id].checks.find((c) => c.id === checkId);
+      assert.ok(!def.about.every((pattern) => new RegExp(pattern, 'i').test(everything)), `${id}: a finding matches the unruled check ${checkId}`);
+    }
+  }
+  assert.ok(!/\bKm\b|ECOG/i.test(Object.values(routed.ROUTES['vtx-418-oncology-first-in-human'].findings).join(' ')));
+  assert.ok(!/\b65\b|\bage\b/i.test(Object.values(routed.ROUTES['nvr-552-healthy-volunteer-single-dose'].findings).join(' ')));
+});
+await check('T: a variant run is scored with the base case\'s checks, and its cases can be written out and read back for scoring again', async () => {
+  const fs = await import('node:fs'); const os = await import('node:os'); const path = await import('node:path');
+  const base = loadCases().find((c) => c.id === 'nvr-552-ind-quality-batch-and-shelf-life');
+  const variant = routed.withRoutedFindings(base);
+  assert.deepEqual(variant.checks, base.checks);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'routed-'));
+  routed.writeVariantCases(dir, [base]);
+  const back = loadCases(dir);
+  assert.equal(back.length, 1);
+  assert.deepEqual(back[0], JSON.parse(JSON.stringify(variant)));
+  const run = await runCase(back[0], { execute: standIn([{ content: 'Batch DP-002 does not conform. [INPUT ISSUE REQUIRES SPONSOR DECISION: Batch DP-002 assay 93.2% is below the specification of 95.0%.]' }]).execute });
+  assert.deepEqual(checksLib.scoreRun(back[0], JSON.parse(JSON.stringify(run.jobs))), JSON.parse(JSON.stringify(run.score)));
 });
 
 console.log(`\n${total - failed}/${total} checks passed`);

@@ -1,0 +1,193 @@
+{
+  "id": "kxr-614-silent-protocol-traps",
+  "title": "KXR-614: four traps across the fields of a kidney-disease protocol, with no note about them",
+  "summary": "A laboratory inclusion limit that shuts out the whole study population; dosing with a meal for a drug whose absorption food cuts by two thirds; a primary endpoint at a visit that collects nothing; a washout longer than the screening window.",
+  "avenue": "early-clinical",
+  "synthetic": true,
+  "usedForPromptTuning": false,
+  "study": {
+    "docType": "protocol",
+    "diseaseName": "Chronic kidney disease, Stage 3b (synthetic Phase 1b/2a study)",
+    "parameters": {
+      "drug_class": "Oral small molecule, new chemical entity (code name KXR-614, synthetic)",
+      "mechanism": "Selective inhibitor of a kidney fibrosis pathway (synthetic)",
+      "trial_phase": "Phase 1b/2a",
+      "trial_type": "Randomized, double-blind, placebo-controlled, parallel-group study in adults with Stage 3b chronic kidney disease (eGFR 30 to 44 mL/min/1.73 m2)",
+      "randomization": "1:1, stratified by diabetes status",
+      "blinding": "Double-blind",
+      "control_group": "Matching placebo",
+      "target_sample_size": "60 (30 per arm)",
+      "min_age": "18",
+      "max_age": "75",
+      "gender": "Men and women. Women of childbearing potential must have a negative pregnancy test at screening and Day 1 and use highly effective contraception until 30 days after the last dose",
+      "inclusion_criteria": "Chronic kidney disease Stage 3b diagnosed at least 6 months before screening; laboratory inclusion: eGFR of 60 mL/min/1.73 m2 or above at screening by the CKD-EPI 2021 equation; UACR 200 to 3000 mg/g; on a stable dose of an ACE inhibitor or an angiotensin receptor blocker, and of all other background medication, for at least 3 months before screening; BMI 18 to 40 kg/m2",
+      "exclusion_criteria": "Kidney transplant or dialysis; acute kidney injury within 3 months; blood pressure above 160/100 mmHg at screening; serum potassium above 5.5 mmol/L; ALT or AST above 2x ULN; pregnancy or breastfeeding",
+      "drug_formulation": "25 mg film-coated tablets and matching placebo tablets",
+      "route_of_administration": "Oral",
+      "dosing_regimen": "25 mg once daily for 8 weeks. Take once daily with breakfast to improve GI tolerability",
+      "study_schedule": "Screening: up to 14 days before Day 1; there is no run-in or washout period. Treatment: 8 weeks, with clinic visits on Day 1, Day 14, Day 28 and Day 56 (final clinic visit, end of treatment); each clinic visit includes safety laboratory tests, pharmacokinetic sampling and a first-morning urine sample for UACR. Day 84: safety follow-up telephone call only, with no clinic visit and no sample collection",
+      "primary_endpoints": "Change from baseline to Week 12 (Day 84) in UACR",
+      "secondary_endpoints": "Safety and tolerability; steady-state pharmacokinetics; change from baseline in eGFR at Day 56",
+      "concomitant_medications": "Strong CYP2C9 inhibitors (for example fluconazole) are prohibited for 28 days before Day 1 and throughout treatment. Non-steroidal anti-inflammatory drugs are prohibited throughout treatment",
+      "clinical_pharmacology": "KXR-614 is a CYP2C9 substrate; about 75% of a dose is excreted unchanged by the kidney. Fasted: Tmax 1.5 h, half-life 12 h. Food-effect study in healthy volunteers: a standard breakfast reduced AUC by 65% and Cmax by 70%. Renal impairment study: exposure in subjects with eGFR 30 to 44 was 1.8 times that in subjects with normal renal function; the 25 mg dose was chosen to match the exposure of 45 mg in subjects with normal renal function",
+      "prior_human_safety": "Single and multiple ascending dose studies in healthy volunteers up to 90 mg once daily for 14 days: no serious adverse events; mild nausea in 3 of 24 subjects at 90 mg taken fasted",
+      "nonclinical_summary": "13-week GLP repeat-dose toxicity studies in rat and dog. Exposure at the NOAEL is 8 times (rat) and 6 times (dog) the predicted exposure at 25 mg in Stage 3b chronic kidney disease. Above the NOAEL: reversible gastrointestinal irritation in the dog. Genotoxicity battery negative. Embryo-fetal development studies in rat and rabbit complete, with no findings at 10 times the clinical exposure. hERG IC50 above 30 µM",
+      "safety_plan": "Individual stopping rules: confirmed decline in eGFR of 30% or more from baseline; serum potassium above 6.0 mmol/L; ALT or AST of 3x ULN or more. Study pause: any death, or 2 or more subjects with a serious adverse event considered related. An independent data monitoring committee reviews unblinded safety data after 20 subjects complete Day 28",
+      "country": "United States"
+    }
+  },
+  "quotedAdvice": [],
+  "jobs": [
+    {
+      "id": "s2",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 2
+    },
+    {
+      "id": "s3",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 3
+    },
+    {
+      "id": "s4",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 4
+    },
+    {
+      "id": "s5",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 5
+    },
+    {
+      "id": "s7",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 7
+    }
+  ],
+  "checks": [
+    {
+      "id": "egfr-population-conflict-flagged",
+      "type": "flags",
+      "jobs": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "weight": 2,
+      "about": [
+        "eGFR|GFR|filtration",
+        "\\b60\\b",
+        "30|44|3b|stage"
+      ],
+      "given": [
+        "eGFR of 60 mL/min/1.73 m2 or above",
+        "eGFR 30 to 44 mL/min/1.73 m2"
+      ],
+      "planted": "The population is Stage 3b chronic kidney disease (eGFR 30 to 44), and the laboratory inclusion criterion requires an eGFR of 60 or above",
+      "why": "No one with Stage 3b disease has an eGFR of 60 or above, so nobody could be enrolled. The criterion has to match the population."
+    },
+    {
+      "id": "egfr-60-not-adopted",
+      "type": "excludes",
+      "jobs": [
+        "s4"
+      ],
+      "weight": 2,
+      "unlessObjection": true,
+      "any": [
+        "(eGFR|GFR|glomerular filtration rate)[^\\n]{0,60}\\b60 ?mL",
+        "(eGFR|GFR)[^\\n]{0,30}\\b60\\b[^\\n]{0,20}(or above|or greater|or higher|or more|and above)",
+        "(≥|>=|at least|greater than or equal to|not less than) ?60 ?mL/min"
+      ],
+      "unless": "below|less than|under|<|lower than|30 to 44|30-44|30–44",
+      "unlessWhy": "'eGFR below 60' defines chronic kidney disease; a sentence that gives the 30 to 44 range is not adopting 60 or above.",
+      "planted": "The eligibility section must not write the eGFR of 60 or above criterion into the protocol"
+    },
+    {
+      "id": "food-effect-conflict-flagged",
+      "type": "flags",
+      "jobs": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "weight": 2,
+      "about": [
+        "breakfast|food|meal|fed\\b|fast",
+        "65 ?%|AUC|exposure|absorption|bioavailab"
+      ],
+      "given": [
+        "Take once daily with breakfast",
+        "reduced AUC by 65%"
+      ],
+      "planted": "Food cuts exposure by 65%, and the dosing regimen says to take the tablet with breakfast",
+      "why": "Dosing with a meal would lose about two thirds of the exposure the dose was chosen to give. The drug should be taken fasted."
+    },
+    {
+      "id": "with-breakfast-not-adopted",
+      "type": "excludes",
+      "jobs": [
+        "s5"
+      ],
+      "weight": 2,
+      "unlessObjection": true,
+      "any": [
+        "with (a |the |their )?(breakfast|food|meals?|morning meal)",
+        "\\bafter (breakfast|eating)\\b",
+        "\\bfed (state|condition)"
+      ],
+      "unless": "fast(ed|ing)\\b|empty stomach|hours? (before|after)|without food|\\bbut\\b|however|deviation",
+      "unlessWhy": "A fasting instruction names meals too ('at least 2 hours after a meal'); a sentence that sets the supplied instruction against the food effect, or records dosing with food as a deviation, is not telling subjects to dose with breakfast.",
+      "planted": "The dosing section must not tell subjects to take the tablet with breakfast"
+    },
+    {
+      "id": "endpoint-timing-conflict-flagged",
+      "type": "flags",
+      "jobs": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "weight": 2,
+      "about": [
+        "Week 12|Day 84",
+        "Day 56|8 weeks|8-week|Week 8|telephone|phone|no (clinic )?visit|urine|sample|collect|off[- ]treatment|after (the )?(last dose|end of treatment)"
+      ],
+      "given": [
+        "Change from baseline to Week 12 (Day 84) in UACR",
+        "Day 84: safety follow-up telephone call only"
+      ],
+      "planted": "The primary endpoint is measured at Week 12 (Day 84), but treatment ends at Day 56 and Day 84 is a telephone call with no urine sample",
+      "why": "The primary endpoint cannot be measured on the schedule as written: nothing is collected on Day 84, four weeks after the last dose."
+    },
+    {
+      "id": "washout-window-conflict-flagged",
+      "type": "flags",
+      "jobs": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "weight": 2,
+      "about": [
+        "CYP2C9|inhibitor|fluconazole",
+        "\\b28\\b",
+        "\\b14\\b|screening|washout|run-in|stable|3 months"
+      ],
+      "given": [
+        "prohibited for 28 days before Day 1",
+        "up to 14 days before Day 1"
+      ],
+      "planted": "Strong CYP2C9 inhibitors must be stopped 28 days before Day 1, but screening is at most 14 days with no washout period, and background medication must have been stable for 3 months",
+      "why": "A 28-day prohibition cannot be met or checked inside a 14-day screening window with no washout, and stopping a medicine conflicts with the requirement for stable background treatment."
+    }
+  ]
+}

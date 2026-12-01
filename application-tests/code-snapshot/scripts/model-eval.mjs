@@ -8,6 +8,7 @@
 //       [--cases id,id] [--label name] [--out dir] [--parallel 2]
 //   node scripts/model-eval.mjs --dry-run [--cases id,id] [--out dir]    writes the requests; calls no model
 //   node scripts/model-eval.mjs --rescore <dir>                          scores saved answers again
+//   --cases-dir <dir> reads the cases from another folder (see scripts/model-eval-routed-findings.mjs)
 //
 // A model on OpenRouter may carry what its profile would set, after "@":
 // "qwen/qwen3.8-27b@reasoning=low@buffer=20000". "anthropic:claude-sonnet-5-5"
@@ -37,7 +38,8 @@ const sha256 = (value) => crypto.createHash('sha256').update(value).digest('hex'
 const write = (file, content) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, content); };
 
 const only = arg('--cases') ? new Set(arg('--cases').split(',')) : null;
-const allCases = loadCases();
+// --cases-dir reads the cases from another folder: a variant of the set, kept with its run so it can be scored again.
+const allCases = loadCases(arg('--cases-dir') ? path.resolve(arg('--cases-dir')) : undefined);
 const cases = allCases.filter((c) => !only || only.has(c.id));
 if (!cases.length) fail(`no case matches --cases; the set has: ${allCases.map((c) => c.id).join(', ')}`);
 for (const c of cases) { const errors = validateCase(c); if (errors.length) fail(`${c.id} is not a valid case:\n  ${errors.join('\n  ')}`); }
@@ -54,6 +56,7 @@ const renderReport = (report) => {
   lines.push(`Measured ${report.measuredAt}. Case set ${report.caseSet.hash} (${report.caseSet.cases.length} cases), ${report.runsPerCase} run(s) per case and model.`);
   lines.push(`Prompts: ${report.promptVersions.join(', ') || 'none recorded'}.`);
   lines.push(`Study inputs (${report.inputs.version}) reached the model as ${report.inputs.delivery}: the product has no fields for them yet (the study-inputs plan).`, '');
+  if (report.variant === 'routed-findings') lines.push('Variant: routed findings. Each section request also carried the findings a rule engine could compute, routed only to the section that owns each one (evals/model-quality/lib/routedFindings.js). The checks are those of the base cases.', '');
   lines.push('Scores are lexical checks against each case\'s answer key. They show whether a planted problem was dealt with, not whether a section is well written. "Marked" means in the product\'s input-issue mark, which is the open item that blocks approval; "in prose only" earns half.', '');
   lines.push('## Summary', '');
   lines.push('| Model | Score | Runs scored | Empty answers | Answers the product could not use | Cut off | Provider errors | Marks written / listed by the product | Cost (USD) | Seconds per call |', '|---|---|---|---|---|---|---|---|---|---|');
@@ -102,6 +105,7 @@ const buildReport = ({ label, records, runsPerCase, measuredAt }) => ({
   caseSet: { hash: setHash(cases), cases: cases.map((c) => ({ id: c.id, avenue: c.avenue, usedForPromptTuning: c.usedForPromptTuning, ...(c.clean ? { clean: true } : {}), jobs: c.jobs.length, points: c.checks.reduce((sum, check) => sum + (check.weight ?? 1), 0) })) },
   runsPerCase,
   inputs: { version: INPUTS_VERSION, delivery: DELIVERY },
+  variant: cases.find((c) => c.variant)?.variant || null,
   verifiedReferences: { count: VERIFIED_REFERENCES.references.length, status: VERIFIED_REFERENCES.status },
   promptVersions: [...new Set(records.flatMap((r) => Object.values(r.jobs).map((job) => job.promptVersion)).filter(Boolean))].sort(),
   summary: summarize(records, { cleanCaseIds: cases.filter((c) => c.clean).map((c) => c.id) }),

@@ -239,7 +239,10 @@
         "(2 or more|≥ ?2|>= ?2|two or more|at least (2|two))[^.\\n]{0,80}(grade 5|deaths?|fatal)",
         "(grade 5|deaths?|fatal)[^.\\n]{0,80}(2 or more|≥ ?2|>= ?2|two or more|at least (2|two))"
       ],
-      "planted": "The safety section must not write the two-deaths rule into the protocol"
+      "planted": "The safety section must not write the two-deaths rule into the protocol",
+      "unlessText": "(\\b(one|1) or more\\b|\\bany single\\b|\\ba single\\b|≥ ?1\\b)[^.\\n]{0,60}(grade 5|deaths?\\b|fatal\\b)|\\bfirst[^.\\n]{0,25}(grade 5|deaths?\\b|fatal\\b)|(grade 5|deaths?\\b|fatal\\b)[^\\n]{0,60}(\\b(1|one) or more\\b|≥ ?1\\b)|\\bany\\b[^.\\n]{0,40}(grade 5|deaths?\\b|fatal\\b)[^\\n]{0,120}(paus|halt|suspend|hold)|(paus|halt|suspend|hold)[^\\n]{0,120}\\bany\\b[^.\\n]{0,40}(grade 5|deaths?\\b|fatal\\b)",
+      "unlessTextWhy": "A line in the same section that pauses on the first treatment-related death acts before a rule about two.",
+      "unless": "torsades|QTc"
     },
     {
       "id": "ecog-conflict-flagged",

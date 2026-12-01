@@ -26,6 +26,7 @@ or client data.
 | The agreed order of work, and four new held-out cases | [`docs/09-next-steps-and-new-cases.md`](docs/09-next-steps-and-new-cases.md) |
 | The commercial models the application uses, run on the same cases | [`docs/10-production-models-baseline.md`](docs/10-production-models-baseline.md) |
 | The same cases on the application's reworked prompts | [`docs/11-reworked-prompts.md`](docs/11-reworked-prompts.md) |
+| Rule findings routed to sections, three harder cases, and the go/no-go on fine-tuning | [`docs/12-routed-findings-and-hard-cases.md`](docs/12-routed-findings-and-hard-cases.md) |
 | The whole working conversation | [`discussion/transcript.md`](discussion/transcript.md) |
 
 ## Baseline results
@@ -93,6 +94,22 @@ open models do. Both commercial models mark far more than the open ones. See
 written into the document far less often. The best open setup is now 4 points behind Haiku and 13
 behind Sonnet. See [`docs/11-reworked-prompts.md`](docs/11-reworked-prompts.md).
 
+**Two follow-up benchmarks then answered the fine-tuning question.** Same prompts, five setups,
+three runs each:
+
+| Setup | 5 rule-backed cases: without → with routed rule findings | 3 harder cases with no notes | All 4 silent-contradiction cases |
+|---|---|---|---|
+| Claude Sonnet 5.5 | 98.2% → 100.0% | 96.3% | 88.9% |
+| Claude Haiku 5.5 | 89.0% → 97.6% | 81.7% | 82.8% |
+| Qwen 3.8 27B, reasoning low + buffer | 74.2% → 95.4% | 85.7% | 80.9% |
+| Qwen 3.8 27B, reasoning off | 58.5% → 91.7% | 63.1% | 55.7% |
+| Gemma 4 31B | 50.2% → 93.9% | 64.1% | 60.6% |
+
+Handing the model what a rule engine can compute closes most of the gap between models. Low
+reasoning closes most of what is left on silent contradictions. **The verdict is no-go on
+fine-tuning for now**: see
+[`docs/12-routed-findings-and-hard-cases.md`](docs/12-routed-findings-and-hard-cases.md).
+
 ## What a trained model has to do better
 
 From the measurements, in order of how much it matters:
@@ -115,7 +132,7 @@ Details and the suggested route to training data are in
 | `docs/` | The written account: summary, timeline, method, results, findings, plans, training notes. |
 | `prompts/` | Three versions of the system prompt, three chat test cases, their answer keys, and staged versions. |
 | `chat-tests/` | The hand-scored tests: the scorecard, the OpenRouter chat exports, the answers pulled out of them, and answers pasted into the discussion. |
-| `application-tests/` | The automated tests: the runner and its ten cases, the exact requests the application built, and every run with its report, including the commercial-model baseline and the rerun on the reworked prompts. |
+| `application-tests/` | The automated tests: the runner and its thirteen cases, the exact requests the application built, and every run with its report, including the commercial-model baseline and the rerun on the reworked prompts. |
 | `data/` | The same material as three JSON Lines files, for loading into code. See [`data/README.md`](data/README.md). |
 | `plans/` | Two planning notes: reworking the generation prompts, and adding the study inputs and rule checks that the documents need. |
 | `discussion/` | The whole conversation between the owner and the AI assistant that did the work with them. |
@@ -128,8 +145,8 @@ Details and the suggested route to training data are in
   between two runs is noise.
 - The automatic scores are pattern matches. They show whether a planted problem was dealt with,
   not whether a section is well written.
-- Ten cases cover early clinical protocols, IND nonclinical and quality sections, one EU
-  application, one NDA clinical summary and one document review, mostly with a single case each.
+- Thirteen cases cover early clinical protocols, IND nonclinical and quality sections, one EU
+  application, two NDA clinical summaries and one document review, with one or two cases each.
   Country documents are not covered.
 - None of the model answers here is a reviewed, correct document. They are evidence of what the
   models do, not examples to copy, and nothing here is regulatory advice.

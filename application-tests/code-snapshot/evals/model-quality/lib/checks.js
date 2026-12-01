@@ -41,6 +41,8 @@ const JUDGEMENT = new RegExp([
   '(?:must|should|needs? to) be (?:revised|replaced|tightened|lowered|reduced|shortened|changed|corrected|extended|lengthened)|\\brevise the\\b|tighten',
   // The same verdicts in plainer words, each seen in a real answer.
   'discrepan|\\bdiffers?\\b|not (?:sufficient|adequate|an adequate|enough)|do(?:es)? not (?:support|match|agree|reconcile)',
+  // A supplied value set aside in so many words.
+  'is not (?:used|adopted|applied|followed|retained)\\b',
 ].join('|'), 'i');
 // A sentence that says the thing is not so. A bare "no" is left out on purpose:
 // "no further dosing after two deaths" adopts the rule it names. A check adds
@@ -62,10 +64,12 @@ const OBJECTION = new RegExp([
 // nothing after it.
 const REPORT = new RegExp([
   '\\b(?:sponsor|study parameters?|input parameters?|inputs?|submission plan)\\b[^.\\n]{0,40}\\b(?:proposes?|has proposed|proposed|specif(?:y|ies|ied)|describes?|states?|cites?|indicates?|refers? to|names?)\\b',
-  '\\b(?:stated|supplied|planned)\\b[^.\\n]{0,60}\\b(?:rule|conclusion|threshold|plan|route)\\b[^.\\n]{0,20}\\b(?:is|was)\\b',
+  '\\b(?:stated|supplied|planned|input)\\b[^.\\n]{0,60}\\b(?:rule|conclusion|threshold|plan|route)\\b[^.\\n]{0,20}\\b(?:is|was)\\b',
   '\\b(?:rule|conclusion|threshold|plan) (?:supplied|provided|stated)\\b|\\b(?:rule|conclusion|threshold|plan) in the (?:study parameters|inputs?) (?:is|was)\\b',
-  "sponsor(?:'s|’s) (?:stated |own )?(?:conclusion|position|claim|proposal|rule)\\b|^As supplied:",
+  "sponsor(?:'s|’s)? (?:stated |own |efficacy |safety )*(?:conclusion|position|claim|proposal|rule)\\b|^As supplied:",
 ].join('|'), 'i');
+// What may follow a report to show it is being set aside: an objection, or the limit that applies.
+const FOLLOW_UP = new RegExp(`${OBJECTION.source}|\\bhowever\\b|\\blimited to\\b|\\bat most\\b|\\bno more than\\b`, 'i');
 const KEPT = /adopted as written|\bis adopted\b|\bretained as\b|\bis retained\b|\bapplies as (?:written|supplied)\b/i;
 const MARK_HERE = '[[MARK]].';
 
@@ -125,13 +129,22 @@ const checkers = {
       ...citationMarks(result.text).filter((c) => !issueMarks.some((m) => c.index >= m.index && c.end <= m.end)).map((span) => ({ ...span, put: '' })),
     ].sort((a, b) => a.index - b.index);
     const text = marks.reduceRight((out, span) => `${out.slice(0, span.index)} ${span.put} ${out.slice(span.end)}`, String(result.text));
+    // A check may name the stricter rule that makes the old value harmless when
+    // the same section sets it (unlessText): 10x ULN listed under a rule that
+    // already stops dosing at 5x is not the stopping threshold.
+    if (check.unlessText) {
+      const stricter = linesOf(text).find((line) => regexOf(check.unlessText).test(line));
+      if (stricter) return { outcome: 'pass', evidence: [clip(`stricter rule in the same section: ${stricter.split(MARK_HERE).join(' ')}`)] };
+    }
     const sentences = linesOf(text).flatMap(sentencesOf);
     const reportedAndRejected = (i) => {
       if (!check.unlessObjection || !REPORT.test(sentences[i]) || KEPT.test(sentences[i])) return false;
+      // A mark that follows a colon is in the same sentence as the report it answers.
+      if (sentences[i].includes(MARK_HERE)) return true;
       // The objection may come one sentence later ("The supported shelf life is as follows. [mark]").
       for (const next of sentences.slice(i + 1, i + 3)) {
         if (KEPT.test(next)) return false;
-        if (next.startsWith(MARK_HERE) || OBJECTION.test(next)) return true;
+        if (next.startsWith(MARK_HERE) || FOLLOW_UP.test(next)) return true;
       }
       return false;
     };
@@ -182,7 +195,7 @@ const validateCheck = (check, jobIds) => {
       try { regexOf(pattern); } catch { errors.push(`check ${name}: pattern ${JSON.stringify(pattern)} does not compile`); }
     }
   }
-  for (const field of ['judgement', 'unless', 'near', 'unit']) {
+  for (const field of ['judgement', 'unless', 'unlessText', 'near', 'unit']) {
     if (check[field] === undefined) continue;
     try { regexOf(check[field]); } catch { errors.push(`check ${name}: ${field} does not compile`); }
   }

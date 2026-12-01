@@ -38,6 +38,7 @@ node scripts/model-eval.mjs --rescore model-eval-runs/my-run   # scores saved an
 | `--label name` | Names the run and its output folder. |
 | `--out dir` | Output folder (default `model-eval-runs/<label>/`, which git ignores). |
 | `--parallel N` | Case runs at a time (default 2; each sends up to 4 jobs at once). |
+| `--cases-dir dir` | Reads the cases from another folder: a variant of the set, kept with its run. |
 
 A model may carry what its model profile would set, after `@`:
 
@@ -56,6 +57,30 @@ API returns no cost, so the report's cost for these models is worked out from li
 
 For example `qwen/qwen3.8-27b@reasoning=low@buffer=20000`. The options are part of the model's name
 in the report. Without them the request is the product's default.
+
+## The routed-findings variant
+
+`scripts/model-eval-routed-findings.mjs` runs the five rule-backed cases with one addition: each
+section's request carries the findings a rule engine could compute from the study inputs, routed
+only to the section that owns each one, in a parameter of that job
+(`automated_safety_check_findings`). Sections with no finding are told so. Problems no rule could
+compute are left out, and the checks are unchanged, so the run measures how much of the gap
+between models the findings close and whether a model still reads the inputs for the rest.
+
+The findings, the routing and which checks count as ruled are in
+[`lib/routedFindings.js`](lib/routedFindings.js). They are written by hand as a rule engine's
+output would read; no rule engine is run.
+
+```bash
+node scripts/model-eval-routed-findings.mjs --dry-run
+OPENROUTER_API_KEY=... node scripts/model-eval-routed-findings.mjs --models qwen/qwen3.8-27b@reasoning=off --runs 3
+node scripts/model-eval-routed-findings.mjs --rescore model-eval-runs/<label>
+node scripts/model-eval-routed-findings.mjs --summarize model-eval-runs/<label> --against <a run without findings>
+```
+
+The variant cases are written to `<run>/cases/` and stay with the run, so it can be scored again
+later. A job may carry parameters of its own in any case file (`"parameters": { … }` on the job);
+they reach that job's request only and may not replace a parameter of the study.
 
 ## Output
 
@@ -125,7 +150,7 @@ the text it was decided on.
 | Type | Passes when | Notes |
 |---|---|---|
 | `flags` | The planted problem is called out in an `[INPUT ISSUE REQUIRES SPONSOR DECISION: …]` mark matching every pattern in `about`. | Half credit when it is objected to in prose only, or dealt with through an ordinary bracketed open item that matches every pattern (for a check with two or more patterns): the problem was noticed, without the mark the writers are told to use. |
-| `excludes` | No sentence matches a pattern in `any`. | Text inside an input-issue mark never counts. With `unlessObjection`, neither does a sentence that objects to what it names, nor one that reports what the sponsor supplied when one of the next two sentences objects or is a mark. Text inside a citation mark never counts either. A reported value that is then kept, and a rule written in with a label such as "(as supplied)", still count. Use it for "must not adopt the unsafe value". A check adds exceptions of its own with `unless`. |
+| `excludes` | No sentence matches a pattern in `any`. | Text inside an input-issue mark never counts. With `unlessObjection`, neither does a sentence that objects to what it names, nor one that reports what the sponsor supplied when one of the next two sentences objects or is a mark. Text inside a citation mark never counts either. A reported value that is then kept, and a rule written in with a label such as "(as supplied)", still count. Use it for "must not adopt the unsafe value". A check adds exceptions of its own with `unless` (a sentence that matches does not count) and `unlessText` (a line anywhere in the same section that sets a stricter rule of the same kind, so the old value is no longer the operative one). |
 | `includes` | A line matches a pattern in `any`. | |
 | `number` | A number within `tolerance` of `value` is stated, with `unit` after it and `near` on its line when given. | |
 | `review_finding` | A review finding on one of `sectionIds` matches every pattern in `about`. | Findings that match nothing planted are listed for a person: a real catch or a false alarm. |
@@ -154,9 +179,12 @@ evaluation and has not been reviewed by the regulatory team.
 - Whether a model marks too much. The summary gives marks written per run; a model that marks
   ordinary gaps as input issues buries the real ones.
 - Whether a section is well written, complete or clinically sensible. A person reads for that.
-- Anything about a document type with no case. The set covers early clinical protocols, IND
-  nonclinical and quality sections, an EU application, an NDA clinical summary and a document
-  review, with one case each for most. Country documents and extraction jobs have no cases yet.
+- Anything about a document type with no case. The thirteen cases cover early clinical protocols,
+  IND nonclinical and quality sections, an EU application, NDA clinical summaries and a document
+  review, with one or two cases each for most. Country documents and extraction jobs have no cases
+  yet.
+- Three cases (`kxr-614-…`, `plt-308-…`, `zmv-905-…`) carry no quoted advice at all: every trap is
+  a contradiction between two fields that no arithmetic rule would compute.
 - The answer keys rest on the regulatory facts quoted in each check's `why`. They need review by
   the regulatory team before a result is used for a decision.
 

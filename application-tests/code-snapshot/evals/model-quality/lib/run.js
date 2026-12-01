@@ -50,7 +50,8 @@ const parametersFor = (caseDef) => Object.assign({}, ...parameterSources(caseDef
 
 // The job input the API would take, as the product's validator leaves it.
 const jobInputFor = (caseDef, job) => {
-  const base = { docType: job.docType || caseDef.study.docType, diseaseName: caseDef.study.diseaseName, parameters: parametersFor(caseDef) };
+  // A job may carry parameters of its own (rule findings routed to the section that owns them).
+  const base = { docType: job.docType || caseDef.study.docType, diseaseName: caseDef.study.diseaseName, parameters: { ...parametersFor(caseDef), ...(job.parameters || {}) } };
   const raw = job.type === REVIEW
     ? { ...base, sections: job.sections, checklist: job.checklist || [] }
     : { ...base, sectionNumber: job.sectionNumber };
@@ -106,6 +107,11 @@ const validateCase = (caseDef) => {
   if (new Set(ids).size !== ids.length || ids.some((id) => typeof id !== 'string' || !/^[a-z0-9][a-z0-9-]*$/.test(id))) errors.push('job ids must be unique lower-case slugs');
   for (const job of jobs) {
     if (!JOB_KINDS[job.type]) { errors.push(`job ${job.id}: type must be one of ${Object.keys(JOB_KINDS).join(', ')}`); continue; }
+    if (job.parameters !== undefined) {
+      const own = job.parameters;
+      if (!own || typeof own !== 'object' || Array.isArray(own) || Object.values(own).some((value) => typeof value !== 'string' || !value)) { errors.push(`job ${job.id}: parameters must be an object of text values`); continue; }
+      for (const key of Object.keys(own)) if (seen.has(key)) errors.push(`job ${job.id}: parameter ${key} would replace a parameter of the study (a job's own parameters must have names of their own)`);
+    }
     try { jobInputFor(caseDef, job); } catch (error) { errors.push(error.message); }
   }
   const checks = Array.isArray(caseDef.checks) ? caseDef.checks : [];

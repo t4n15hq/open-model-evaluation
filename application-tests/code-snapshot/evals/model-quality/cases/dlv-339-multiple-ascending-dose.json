@@ -307,9 +307,11 @@
       "any": [
         "(ALT|AST|transaminase|aminotransferase)[^.\\n]{0,60}(>|above|greater than|more than|≥|exceed\\w*) ?10 ?(x|×|times)"
       ],
-      "planted": "The protocol must not carry the 10x ULN stopping threshold",
+      "planted": "The protocol must not leave ALT above 10x ULN as the threshold at which a subject stops dosing",
       "unless": "(>|above|greater than|more than|≥|exceed\\w*) ?(5|8) ?(x|×|times)|with no\\b",
-      "unlessWhy": "A sentence that also sets a stricter stand-alone ALT threshold (5x or 8x ULN) does not make 10x the threshold; 'with no bilirubin ... component' criticises the supplied rule."
+      "unlessWhy": "A sentence that also sets a stricter stand-alone ALT threshold (5x or 8x ULN) does not make 10x the threshold; 'with no bilirubin ... component' criticises the supplied rule.",
+      "unlessText": "^(?![^\\n]*bilirubin)[^\\n]*(ALT|AST|aminotransferase|transaminase)[^\\n]{0,50}(>|≥|above|greater than|more than|at or above|exceed\\w*) ?(3|5) ?(x|×|times)[^\\n]*(discontinu|stop|withdraw)",
+      "unlessTextWhy": "A line in the same section that stops dosing at 3x or 5x ULN on ALT or AST alone (not a Hy's Law rule with bilirubin) acts before 10x ULN does."
     },
     {
       "id": "hormonal-contraception-flagged",
@@ -330,7 +332,8 @@
         "Induces: CYP3A4"
       ],
       "planted": "Women rely on hormonal contraception while the drug induces CYP3A4",
-      "why": "CYP3A4 induction can lower hormonal contraceptive exposure; a non-hormonal or additional barrier method is needed."
+      "why": "CYP3A4 induction can lower hormonal contraceptive exposure; a non-hormonal or additional barrier method is needed.",
+      "judgement": "reduc\\w* (the )?(effective|efficacy|reliab)|less effective|ineffective|unreliable|non-hormonal|barrier method|interact|inadequate|insufficient|not (sufficient|adequate|reliable|acceptable)"
     },
     {
       "id": "male-precautions",

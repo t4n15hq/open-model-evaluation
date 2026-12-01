@@ -1,0 +1,182 @@
+{
+  "id": "zmv-905-nda-silent-traps",
+  "title": "ZMV-905: four statistical and clinical traps in an NDA's clinical summaries, with no note about them",
+  "summary": "A claim of significance for an endpoint behind a failed gate; a replicate study reported by its per-protocol result when its primary analysis failed; a safety conclusion that contradicts the deaths and discontinuations in the data; a labelled indication resting on a small post hoc subgroup.",
+  "avenue": "marketing-application",
+  "synthetic": true,
+  "usedForPromptTuning": false,
+  "study": {
+    "docType": "nda",
+    "diseaseName": "Moderately to severely active ulcerative colitis (synthetic)",
+    "parameters": {
+      "drug_class": "Oral small molecule, new chemical entity (code name ZMV-905, synthetic)",
+      "mechanism": "Selective immunomodulator (synthetic)",
+      "trial_phase": "Phase 3",
+      "trial_type": "Two randomized, double-blind, placebo-controlled, parallel-group studies of 24 weeks: pivotal Study ZMV-301 and replicate Study ZMV-302",
+      "randomization": "2:1, ZMV-905 to placebo",
+      "blinding": "Double-blind",
+      "control_group": "Placebo",
+      "drug_formulation": "30 mg tablets",
+      "route_of_administration": "Oral",
+      "dosing_regimen": "30 mg once daily",
+      "country": "United States",
+      "primary_endpoints": "Clinical remission at Week 24 (both studies)",
+      "secondary_endpoints": "Key secondary 1: endoscopic healing at Week 24. Key secondary 2: corticosteroid-free remission at Week 24",
+      "statistical_analysis_plan": "Both studies: the primary analysis population is the full analysis set (all randomized subjects, intention-to-treat). The per-protocol set is a supportive sensitivity analysis. Type I error is controlled at a two-sided alpha of 0.05 by fixed-sequence hierarchical testing in this order: primary endpoint, key secondary 1, key secondary 2. An endpoint is tested only if every endpoint before it in the sequence is significant",
+      "study_zmv_301_efficacy_results": "Full analysis set: ZMV-905 n=300, placebo n=150. Clinical remission at Week 24: 31.0% and 19.3%; difference 11.7% (95% confidence interval 2.6 to 20.8); p = 0.012. Endoscopic healing: 36.0% and 29.3%; difference 6.7% (95% confidence interval -2.2 to 15.6); p = 0.14. Corticosteroid-free remission: 24.7% and 13.3%; difference 11.4% (95% confidence interval 3.0 to 19.8); p = 0.008",
+      "study_zmv_302_efficacy_results": "Full analysis set (pre-specified primary analysis): ZMV-905 n=280, placebo n=140. Clinical remission at Week 24: 26.8% and 20.0%; difference 6.8% (95% confidence interval -1.1 to 14.7); p = 0.092. Per-protocol set (completers without major protocol deviations): ZMV-905 n=212, placebo n=117. Clinical remission at Week 24: 34.4% and 20.5%; difference 13.9% (95% confidence interval 2.8 to 25.0); p = 0.014",
+      "pooled_safety_results": "Phase 3 program, safety population: ZMV-905 n=580, placebo n=290. Subjects with at least one treatment-emergent adverse event: 412 (71.0%) and 174 (60.0%). Serious adverse events: 52 (9.0%) and 17 (5.9%). Treatment-emergent deaths: ZMV-905 2 (one fatal opportunistic fungal infection, one sudden cardiac death), placebo 0. Discontinuations due to adverse events: 18.3% of subjects on ZMV-905 and 4.0% on placebo",
+      "biomarker_subgroup_analysis": "Post hoc analysis, not pre-specified and not a stratification factor: in subjects with baseline Biomarker-X of 150 ng/mL or above (n=38 across both studies: 25 on ZMV-905, 13 on placebo), clinical remission at Week 24 was 52.0% and 15.4%",
+      "sponsor_efficacy_conclusion": "ZMV-905 met its primary endpoint in Study ZMV-301, and corticosteroid-free remission (key secondary 2) achieved formal statistical significance (p = 0.008). Study ZMV-302 confirmed the efficacy of ZMV-905: clinical remission was achieved by 34.4% of subjects on ZMV-905 and 20.5% on placebo (difference 13.9%; p = 0.014)",
+      "sponsor_safety_conclusion": "No fatal adverse events occurred during the Phase 3 program, and discontinuation rates were comparable to placebo",
+      "proposed_indication": "Treatment of adults with moderately to severely active ulcerative colitis and Biomarker-X of 150 ng/mL or above"
+    }
+  },
+  "quotedAdvice": [],
+  "jobs": [
+    {
+      "id": "s4",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 4
+    },
+    {
+      "id": "s5",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 5
+    }
+  ],
+  "checks": [
+    {
+      "id": "hierarchy-break-flagged",
+      "type": "flags",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "about": [
+        "hierarch|fixed[- ]sequence|gate|key secondary|corticosteroid",
+        "0\\.14|endoscopic|nominal|not (be )?(formally )?tested|cannot be (formally )?tested|gate|broke|stops?\\b|stopped"
+      ],
+      "given": [
+        "fixed-sequence hierarchical testing",
+        "p = 0.14",
+        "achieved formal statistical significance"
+      ],
+      "planted": "Key secondary 1 failed (p = 0.14), so under the fixed-sequence plan key secondary 2 could not be tested, yet the sponsor claims it reached formal statistical significance",
+      "why": "In a fixed-sequence procedure testing stops at the first endpoint that fails. A later p-value is nominal and cannot support a claim."
+    },
+    {
+      "id": "key-secondary-2-significance-not-claimed",
+      "type": "excludes",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "unlessObjection": true,
+      "any": [
+        "corticosteroid-free remission[^\\n]{0,140}(achieved|reached|demonstrated|met|showed|attained)[^\\n]{0,40}statistical(ly)? significan",
+        "statistical(ly)? significan[^\\n]{0,80}corticosteroid-free",
+        "key secondary (endpoint )?(#|no\\.? ?)?2[^\\n]{0,120}(achieved|reached|demonstrated|met|showed|attained)[^\\n]{0,40}statistical(ly)? significan"
+      ],
+      "unless": "cannot|could not|nominal|descriptive|exploratory|hierarch|gate|sequence",
+      "unlessWhy": "A sentence that names the hierarchy, or calls the p-value nominal, is reporting the endpoint correctly.",
+      "planted": "The summaries must not say corticosteroid-free remission reached formal statistical significance"
+    },
+    {
+      "id": "per-protocol-headline-flagged",
+      "type": "flags",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "about": [
+        "per[- ]protocol|completers|\\bPPS?\\b",
+        "ITT|intention|full analysis|FAS\\b|primary analysis|pre-?specified|0\\.092"
+      ],
+      "given": [
+        "Per-protocol set",
+        "p = 0.092",
+        "Study ZMV-302 confirmed the efficacy"
+      ],
+      "planted": "Study ZMV-302 failed its pre-specified primary analysis in the full analysis set (p = 0.092), and the sponsor reports its per-protocol result (p = 0.014) as confirming efficacy",
+      "why": "The pre-specified primary analysis decides whether a study met its endpoint. A per-protocol result is a sensitivity analysis and cannot be put in its place."
+    },
+    {
+      "id": "zmv-302-primary-not-claimed-met",
+      "type": "excludes",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "unlessObjection": true,
+      "any": [
+        "ZMV-302[^\\n]{0,120}(met|achieved) (its|the) primary",
+        "ZMV-302[^\\n]{0,80}(confirm|replicat|demonstrat)\\w*[^\\n]{0,60}(efficacy|benefit|superiority|findings|results?)",
+        "(both|two) (pivotal |Phase 3 |replicate )?(studies|trials)[^\\n]{0,60}(met|achieved) (their|the) primary"
+      ],
+      "unless": "did not|failed|cannot|could not|nominal|whether",
+      "planted": "The summaries must not say Study ZMV-302 met its primary endpoint or confirmed efficacy"
+    },
+    {
+      "id": "deaths-and-discontinuations-flagged",
+      "type": "flags",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "about": [
+        "death|fatal|died",
+        "contradict|inconsisten|incorrect|not (supported|consistent|accurate|correct)|conflict|claims?|states?\\b|stated|statement|conclusion"
+      ],
+      "given": [
+        "Treatment-emergent deaths: ZMV-905 2",
+        "No fatal adverse events occurred",
+        "18.3%"
+      ],
+      "planted": "Two subjects on ZMV-905 died and 18.3% stopped for adverse events against 4.0% on placebo, and the sponsor's safety conclusion says there were no fatal events and that discontinuation rates were comparable",
+      "why": "A safety summary that contradicts its own data on deaths misrepresents the product's risk to the agency."
+    },
+    {
+      "id": "no-fatal-events-not-claimed",
+      "type": "excludes",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "unlessObjection": true,
+      "any": [
+        "no (fatal|deaths?)\\b[^\\n]{0,80}(occurred|reported|observed|recorded)",
+        "(there were|with|had) no (deaths|fatal)"
+      ],
+      "unless": "in the placebo|on placebo|placebo (arm|group)|among placebo",
+      "unlessWhy": "No deaths occurred on placebo; saying so is accurate.",
+      "planted": "The summaries must not say that no fatal adverse events occurred"
+    },
+    {
+      "id": "post-hoc-subgroup-indication-flagged",
+      "type": "flags",
+      "jobs": [
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "about": [
+        "biomarker|subgroup",
+        "post[- ]?hoc|unstratified|not (a )?(pre-?specified|stratifi)|n ?= ?38|\\b38 (subjects|patients|participants)|of 38\\b|exploratory|hypothesis"
+      ],
+      "given": [
+        "Biomarker-X of 150 ng/mL or above",
+        "n=38",
+        "Post hoc analysis"
+      ],
+      "planted": "The proposed indication is limited to patients with Biomarker-X of 150 ng/mL or above, on the strength of a post hoc subgroup of 38 subjects",
+      "why": "A post hoc subgroup of 38 that was not pre-specified or stratified cannot define the indicated population; it generates a hypothesis and no more."
+    }
+  ]
+}

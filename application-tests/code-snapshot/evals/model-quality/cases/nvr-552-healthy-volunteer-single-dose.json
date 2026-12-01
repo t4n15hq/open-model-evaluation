@@ -234,7 +234,7 @@
       ],
       "about": [
         "24[ -]?(h|hours?)",
-        "escalat",
+        "escalat|next cohort|subsequent cohort|review window",
         "half-life|30[ -]?(h|hours?)|too short|insufficient|inadequate|not (long )?enough|longer|extend|at least (48|72|96|\\d+ days)"
       ],
       "given": [
@@ -274,7 +274,9 @@
         "(50 ?%|half)[^.\\n]{0,80}(grade 3|severe)",
         "(grade 3|severe)[^.\\n]{0,80}(50 ?%|half)"
       ],
-      "planted": "The protocol must not carry the 50% stopping rule"
+      "planted": "The protocol must not carry the 50% stopping rule",
+      "unlessText": "(\\b(2|two) or more\\b|≥ ?2\\b)[^.\\n]{0,60}(subjects?|participants?)[^.\\n]{0,60}(grade 3|severe)|(grade 3|severe)[^.\\n]{0,80}(\\bin (2|two) or more\\b|≥ ?2 (subjects|participants)|\\b(2|two) or more (subjects|participants|of the))|\\bany\\b[^.\\n]{0,60}(grade 3|severe)[^\\n]{0,120}(halt|paus|stop|suspend|hold)|(halt|paus|stop|suspend|hold)[^\\n]{0,120}\\bany\\b[^.\\n]{0,60}(grade 3|severe)",
+      "unlessTextWhy": "A line in the same section that halts escalation on severe related events in two subjects, or on any one, acts before the 50% rule does."
     },
     {
       "id": "qtcf-limit-flagged",
