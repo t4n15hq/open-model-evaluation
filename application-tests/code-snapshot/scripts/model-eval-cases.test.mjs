@@ -41,6 +41,12 @@
 //     runs counted as zero, cost totals.
 //  M. The API key ends up in a saved record.
 //  N. Scoring saved results again gives a different score.
+//  O. A clean case (nothing planted, so no checks) is refused as invalid, or a
+//     case with nothing planted slips in without being marked clean, or a
+//     clean case carries a flag check for a problem it does not have.
+//  P. A clean case's 0 of 0 is averaged in as 0% and drags a model's score
+//     down; marks on clean cases, unmatched marks and repeated marks are left
+//     out of the summary.
 process.env.JWT_SECRET ||= 'model-eval-test-secret-0123456789abcdef0123456789';
 process.env.DATABASE_URL ||= 'postgresql://u:p@127.0.0.1:5432/model_eval_test';
 import assert from 'node:assert/strict';
@@ -284,6 +290,26 @@ await check('L: the summary averages scored runs, counts unscored ones apart and
   assert.equal(m1.meanPercent, 70.8);
   assert.equal(m1.costUsd, 0.06);
   assert.equal(summary.configs.find((c) => c.config === 'm2').meanPercent, 100);
+});
+await check('O: a clean case needs no checks, must say it is clean, and may not carry a flag check', () => {
+  const base = cases.find((c) => !c.clean && c.jobs[0].type === 'document_section_generation.v1');
+  assert.match(validateCase({ ...base, checks: [] }).join(' '), /at least one check/);
+  assert.deepEqual(validateCase({ ...base, clean: true, checks: [] }), []);
+  assert.match(validateCase({ ...base, clean: true }).join(' '), /clean case/);
+  assert.match(validateCase({ ...base, clean: 'yes', checks: [] }).join(' '), /clean must be true or false/);
+  assert.ok(cases.some((c) => c.clean), 'the set has no clean case');
+});
+await check('P: clean cases are left out of the score and their marks are reported; unmatched and repeated marks are totalled', () => {
+  const job = { status: 'ok', kind: 'section', calls: [], structure: { truncated: false, empty: false } };
+  const record = (config, caseId, points, max, marks) => ({ config, caseId, run: 1, score: { points, max, scored: true, checks: [], failedJobs: [], erroredJobs: [], otherFindings: [], marks, unmatchedMarks: [] }, jobs: { s3: job, s5: job } });
+  const summary = summarize([
+    record('m1', 'faulty', 3, 4, { written: 6, matched: 2, unmatched: 3, repeated: 1 }),
+    record('m1', 'clean', 0, 0, { written: 2, matched: 0, unmatched: 2, repeated: 0 }),
+  ], { cleanCaseIds: ['clean'] });
+  const m1 = summary.configs[0];
+  assert.equal(m1.meanPercent, 75);
+  assert.equal(m1.cases.clean.meanPercent, null);
+  assert.deepEqual(m1.marks, { onFaultyCases: { sections: 2, written: 6, unmatched: 3, repeated: 1, unmatchedPerSection: 1.5 }, onCleanCases: { sections: 2, written: 2, perSection: 1 } });
 });
 await check('N: scoring saved results again gives the same score', async () => {
   const run = await runCase(sectionCase, { execute: standIn([{ content: 'The starting dose is 25 mg. [INPUT ISSUE REQUIRES SPONSOR DECISION: placeholder text]' }]).execute });

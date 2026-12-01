@@ -109,7 +109,11 @@ const validateCase = (caseDef) => {
     try { jobInputFor(caseDef, job); } catch (error) { errors.push(error.message); }
   }
   const checks = Array.isArray(caseDef.checks) ? caseDef.checks : [];
-  if (!checks.length) errors.push('a case needs at least one check');
+  // A clean case has nothing planted: it needs no checks, and every mark a
+  // model writes on it is a candidate false alarm.
+  if (caseDef.clean !== undefined && typeof caseDef.clean !== 'boolean') errors.push('clean must be true or false');
+  if (!checks.length && caseDef.clean !== true) errors.push('a case needs at least one check, unless it is marked clean: true');
+  if (caseDef.clean === true && checks.some((check) => check.type === 'flags')) errors.push('a clean case has nothing planted, so it may not carry a flags check');
   if (new Set(checks.map((c) => c.id)).size !== checks.length) errors.push('check ids must be unique');
   for (const check of checks) {
     errors.push(...validateCheck(check, ids));
@@ -264,7 +268,8 @@ const mean = (values) => (values.length ? values.reduce((a, b) => a + b, 0) / va
 // how often each check passed, and what the runs cost. The overall figure is
 // the mean of the case means, so a case with more points does not outweigh
 // the others. Runs a provider error left unscored are counted apart.
-const summarize = (records) => {
+const summarize = (records, { cleanCaseIds = [] } = {}) => {
+  const isClean = (caseId) => cleanCaseIds.includes(caseId);
   const configs = [...new Set(records.map((r) => r.config))].map((config) => {
     const mine = records.filter((r) => r.config === config);
     const scored = mine.filter((r) => r.score.scored);
@@ -280,7 +285,8 @@ const summarize = (records) => {
           if (c.outcome === 'partial') checks[c.id].partial += 1;
         }
       }
-      const runPercents = runs.map((r) => percent(r.score.points, r.score.max));
+      // A clean case has no points to earn: it is reported by its marks, not by a score.
+      const runPercents = isClean(caseId) ? [] : runs.map((r) => percent(r.score.points, r.score.max));
       cases[caseId] = {
         meanPercent: runPercents.length ? round1(mean(runPercents)) : null,
         runPercents: runPercents.map(round1),
@@ -289,7 +295,11 @@ const summarize = (records) => {
     }
     const jobs = mine.flatMap((r) => Object.values(r.jobs));
     const calls = jobs.flatMap((job) => job.calls || []);
-    const caseMeans = Object.keys(cases).map((id) => mean(scored.filter((r) => r.caseId === id).map((r) => percent(r.score.points, r.score.max)))).filter((v) => v !== null);
+    const caseMeans = Object.keys(cases).filter((id) => !isClean(id)).map((id) => mean(scored.filter((r) => r.caseId === id).map((r) => percent(r.score.points, r.score.max)))).filter((v) => v !== null);
+    const sectionsOf = (rs) => rs.reduce((sum, r) => sum + Object.values(r.jobs).filter((job) => job.kind === 'section' && job.status === 'ok').length, 0);
+    const total = (rs, key) => rs.reduce((sum, r) => sum + (r.score.marks?.[key] || 0), 0);
+    const faulty = scored.filter((r) => !isClean(r.caseId));
+    const clean = scored.filter((r) => isClean(r.caseId));
     return {
       config,
       runsScored: scored.length,
@@ -301,6 +311,12 @@ const summarize = (records) => {
       truncatedJobs: jobs.filter((job) => job.structure?.truncated).length,
       otherFailedJobs: jobs.filter((job) => job.status === 'failed' && !job.structure?.empty).length,
       erroredJobs: jobs.filter((job) => job.status === 'error').length,
+      // Marks beyond the score: on faulty cases, those that name nothing planted and
+      // those that repeat a problem already marked; on clean cases, all of them.
+      marks: {
+        onFaultyCases: { sections: sectionsOf(faulty), written: total(faulty, 'written'), unmatched: total(faulty, 'unmatched'), repeated: total(faulty, 'repeated'), unmatchedPerSection: sectionsOf(faulty) ? Math.round(total(faulty, 'unmatched') / sectionsOf(faulty) * 100) / 100 : null },
+        onCleanCases: { sections: sectionsOf(clean), written: total(clean, 'written'), perSection: sectionsOf(clean) ? Math.round(total(clean, 'written') / sectionsOf(clean) * 100) / 100 : null },
+      },
       marksWritten: jobs.reduce((sum, job) => sum + (job.structure?.marksWritten || 0), 0),
       marksListedByProduct: jobs.reduce((sum, job) => sum + (job.structure?.openItems?.inputIssue || 0), 0),
       unverifiedCitations: [...new Set(jobs.flatMap((job) => job.citations?.unverified || []))],

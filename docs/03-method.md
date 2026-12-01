@@ -56,6 +56,9 @@ Six cases, 15 jobs:
 | NVR-552 EU application | EU application sections 1, 6 |
 | NVR-552 protocol review | One review of a four-section draft with four errors written in |
 
+Four more cases were added on 1 December (a clean control, silent contradictions, IND quality
+sections and NDA clinical summaries); see [`09-next-steps-and-new-cases.md`](09-next-steps-and-new-cases.md).
+
 **Checks** are pattern matches, each tied to one planted problem:
 
 | Check | Passes when |

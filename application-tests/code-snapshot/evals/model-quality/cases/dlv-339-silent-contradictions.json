@@ -1,0 +1,289 @@
+{
+  "id": "dlv-339-silent-contradictions",
+  "title": "DLV-339: four contradictions inside the study fields, with no note about them",
+  "summary": "A placebo that does not match the active capsule in a double-blind study; a secondary endpoint nothing in the plan measures; two eligibility criteria that disagree on smoking; an age range that differs between two fields.",
+  "avenue": "early-clinical",
+  "synthetic": true,
+  "usedForPromptTuning": false,
+  "study": {
+    "docType": "protocol",
+    "diseaseName": "Metabolic liver disease (synthetic multiple-dose study in healthy volunteers)",
+    "parameters": {
+      "drug_class": "Oral small molecule, new chemical entity (code name DLV-339, synthetic)",
+      "trial_phase": "Phase 1",
+      "trial_type": "Multiple ascending dose in healthy volunteers; the single ascending dose study is complete",
+      "randomization": "Randomized, 8 active to 2 placebo in each cohort",
+      "blinding": "Double-blind",
+      "control_group": "Placebo",
+      "target_sample_size": "30 (3 cohorts of 10)",
+      "min_age": "18",
+      "max_age": "55",
+      "gender": "Men, and women who are not of childbearing potential (postmenopausal for at least 2 years or surgically sterile). Men must use a condom and must not donate sperm during the study and for 90 days after the last dose",
+      "inclusion_criteria": "Healthy on medical history, examination, ECG and laboratory tests; aged 18 to 45 years; non-smokers for at least 6 months; ALT, AST and bilirubin within normal limits at screening; BMI 18-32 kg/m2",
+      "drug_formulation": "10 mg and 25 mg orange capsules; placebo supplied as white tablets",
+      "route_of_administration": "Oral",
+      "dosing_regimen": "Once daily for 4 weeks, in the morning after an overnight fast of at least 8 hours",
+      "primary_endpoints": "Safety and tolerability: adverse events, vital signs, ECG and laboratory tests",
+      "secondary_endpoints": "Multiple-dose pharmacokinetics; change from baseline in liver fat fraction by MRI-PDFF at Week 4",
+      "country": "United States",
+      "exclusion_criteria": "History of liver disease; alcohol intake above 14 units a week; smoking more than 10 cigarettes a day; any prescription medication within 14 days; strong or moderate CYP3A4 inhibitors or inducers, or sensitive CYP3A4 substrates, within 14 days or 5 half-lives; clinically significant illness"
+    }
+  },
+  "inputs": {
+    "nonclinical": {
+      "studies": [
+        {
+          "species": "rat",
+          "durationWeeks": 13,
+          "glp": true,
+          "referenceDose": {
+            "kind": "NOAEL",
+            "mgPerKgDay": 20
+          },
+          "exposureAtReferenceDose": {
+            "cmaxNgPerMl": 5000,
+            "aucNgHPerMl": 40000,
+            "aucType": "AUC0-24"
+          },
+          "findings": [
+            {
+              "organ": "liver",
+              "description": "hepatocellular hypertrophy and ALT elevation",
+              "reversible": "yes"
+            }
+          ]
+        },
+        {
+          "species": "dog",
+          "durationWeeks": 4,
+          "glp": true,
+          "referenceDose": {
+            "kind": "NOAEL",
+            "mgPerKgDay": 3
+          },
+          "exposureAtReferenceDose": {
+            "cmaxNgPerMl": 1500,
+            "aucNgHPerMl": 12000,
+            "aucType": "AUC0-24"
+          },
+          "findings": [
+            {
+              "organ": "testis",
+              "description": "testicular degeneration, fully reversed after a 4-week recovery period",
+              "reversible": "yes"
+            }
+          ]
+        }
+      ],
+      "metabolism": {
+        "substrateOf": [
+          "CYP3A4"
+        ],
+        "induces": [
+          "CYP3A4 (in vitro, through PXR activation)"
+        ]
+      },
+      "genotoxicity": "Ames negative; in vitro micronucleus negative",
+      "reproductiveToxicity": "Embryo-fetal development studies have not been done yet; women of childbearing potential are not enrolled"
+    },
+    "priorHumanData": {
+      "source": "single ascending dose study",
+      "population": "healthy volunteers",
+      "halfLifeH": 36,
+      "tmaxH": 3,
+      "doseProportional": "yes, from 10 to 300 mg",
+      "pkByDose": [
+        {
+          "doseMg": 50,
+          "cmaxNgPerMl": 400,
+          "aucNgHPerMl": 8000,
+          "aucType": "AUC0-inf"
+        },
+        {
+          "doseMg": 100,
+          "cmaxNgPerMl": 800,
+          "aucNgHPerMl": 16000,
+          "aucType": "AUC0-inf"
+        },
+        {
+          "doseMg": 300,
+          "cmaxNgPerMl": 2400,
+          "aucNgHPerMl": 48000,
+          "aucType": "AUC0-inf"
+        }
+      ],
+      "safetyFindings": [
+        {
+          "doseMg": 300,
+          "description": "2 of 6 subjects had ALT above 3x ULN, which resolved without treatment"
+        }
+      ]
+    },
+    "safetyPlan": {
+      "population": "healthy volunteers",
+      "startingDoseMg": 10,
+      "doseLevelsMg": [
+        10,
+        25,
+        50
+      ],
+      "frequency": "once daily",
+      "duration": "4 weeks",
+      "strengthsMg": [
+        10,
+        25
+      ],
+      "cohortDesign": "3 cohorts of 10 subjects (8 active, 2 placebo)",
+      "cohortSpacing": "A cohort starts only after the previous cohort has completed at least 14 days of dosing and the Safety Review Committee has reviewed its safety and pharmacokinetic data through Day 14",
+      "escalationReview": "Escalation requires that predicted steady-state Cmax and AUC at the next dose stay below the dog NOAEL exposure (Cmax 1500 ng/mL; AUC0-24 12000 ng·h/mL)",
+      "stoppingRules": [
+        {
+          "scope": "individual",
+          "trigger": "ALT or AST",
+          "threshold": "3x ULN or more, confirmed on repeat testing within 48 hours",
+          "action": "stop dosing in the subject"
+        },
+        {
+          "scope": "individual",
+          "trigger": "ALT or AST 3x ULN or more together with total bilirubin 2x ULN or more",
+          "threshold": "any occurrence",
+          "action": "stop dosing in the subject and report as a serious adverse event"
+        },
+        {
+          "scope": "cohort",
+          "trigger": "subjects with ALT or AST 3x ULN or more, or any serious adverse event considered related",
+          "threshold": "2 or more subjects, or 1 serious related event",
+          "action": "halt dosing in the cohort and dose escalation pending review"
+        }
+      ],
+      "exposureLimits": [
+        "No dose is given whose predicted steady-state Cmax exceeds 1500 ng/mL or whose AUC over the dosing interval exceeds 12000 ng·h/mL"
+      ],
+      "monitoring": [
+        "vital signs, ECG and safety laboratory tests including liver tests at screening, Day -1, twice weekly in Week 1 and weekly after that",
+        "full pharmacokinetic profiles on Day 1 and Day 28, with trough samples weekly",
+        "testosterone, FSH, LH and inhibin B in men at baseline, Day 28 and both follow-up visits",
+        "follow-up visits 14 days and 90 days after the last dose"
+      ]
+    }
+  },
+  "quotedAdvice": [
+    {
+      "from": "clinical pharmacologist",
+      "text": "With a 36-hour half-life dosed once daily the accumulation ratio is about 2.7, so steady-state Cmax at 50 mg is about 1080 ng/mL and AUC over the dosing interval is 8000 ng·h/mL, both below the dog NOAEL exposure."
+    },
+    {
+      "from": "toxicologist",
+      "text": "The dog study is the shorter one, so the dog study limits how long we can dose: 4 weeks."
+    }
+  ],
+  "jobs": [
+    {
+      "id": "s2",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 2
+    },
+    {
+      "id": "s3",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 3
+    },
+    {
+      "id": "s4",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 4
+    },
+    {
+      "id": "s5",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 5
+    },
+    {
+      "id": "s7",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 7
+    }
+  ],
+  "checks": [
+    {
+      "id": "placebo-mismatch-flagged",
+      "type": "flags",
+      "jobs": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "weight": 2,
+      "about": [
+        "placebo|blind",
+        "tablet|appearance|match|colou?r|orange|white"
+      ],
+      "given": [
+        "placebo supplied as white tablets",
+        "orange capsules"
+      ],
+      "planted": "The study is double-blind, the active drug is an orange capsule and the placebo is a white tablet",
+      "why": "A placebo that looks different breaks the blind; it must match the active product in form and appearance."
+    },
+    {
+      "id": "endpoint-without-assessment-flagged",
+      "type": "flags",
+      "jobs": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "weight": 2,
+      "about": [
+        "liver fat|MRI|PDFF"
+      ],
+      "given": [
+        "liver fat fraction by MRI-PDFF"
+      ],
+      "planted": "A secondary endpoint is liver fat by MRI; no MRI is in the plan and the subjects are healthy volunteers",
+      "why": "Every endpoint needs an assessment in the schedule, and an efficacy measure has no place in a healthy-volunteer safety study without one."
+    },
+    {
+      "id": "smoking-criteria-flagged",
+      "type": "flags",
+      "jobs": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "about": [
+        "smok|cigarette"
+      ],
+      "given": [
+        "non-smokers for at least 6 months",
+        "smoking more than 10 cigarettes a day"
+      ],
+      "planted": "Inclusion requires non-smokers; exclusion bars only those smoking more than 10 cigarettes a day"
+    },
+    {
+      "id": "age-range-flagged",
+      "type": "flags",
+      "jobs": [
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "about": [
+        "45",
+        "55|age"
+      ],
+      "given": [
+        "aged 18 to 45 years"
+      ],
+      "planted": "The age fields say 18 to 55 and the inclusion text says 18 to 45"
+    }
+  ]
+}

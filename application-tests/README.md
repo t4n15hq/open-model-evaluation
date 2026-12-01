@@ -6,9 +6,11 @@ repository.
 
 | Path | Contents |
 |---|---|
-| `code-snapshot/` | A copy of the test runner: its guide, six cases with answer keys, the checker, the real model outputs used to test the checker, and the scripts. For reference; it needs the application's code around it to run. |
-| `requests/` | The exact system and user messages the application builds for each of the 15 jobs. |
+| `code-snapshot/` | A copy of the test runner: its guide, ten cases with answer keys, the checker, the real model outputs used to test the checker, and the scripts. For reference; it needs the application's code around it to run. |
+| `requests/` | The exact system and user messages the application builds for each of the 28 jobs. |
 | `runs/open-models-2026-11-25/` | The main comparison: `report.md`, `report.json` with every verdict, `runs.json` with every answer, and a note on what the run shows. |
+| `runs/follow-up-2026-12-01/` | Three follow-up experiments: rule findings handed to the model, an early clean study, and partial coverage. |
+| `runs/new-cases-2026-12-01/` | The first run of the four cases added on 1 December, with a note. |
 | `runs/qwen-buffer-probe/`, `runs/qwen-effort-probe/` | One case, one run each: how many reasoning tokens Qwen uses with a larger budget, and at low and medium effort. |
 
 Start with `code-snapshot/evals/model-quality/README.md` for how the runner works and

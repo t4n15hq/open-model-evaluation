@@ -71,6 +71,9 @@ To keep a report, copy `report.md` and `report.json` to `docs/baselines/model-qu
 - **Every planted value must reach the model.** A check quotes its planted value in `given`; the
   test fails if that text is not in the request.
 - **A case used to tune a prompt says so** (`usedForPromptTuning`). Compare models on the others.
+- **A clean case says so** (`"clean": true`). It has nothing planted and no checks, so it has no
+  score. It exists to count the marks a model writes when none is needed. Audit every field of a
+  clean case before trusting it: the first one written had a real flaw in it.
 
 ## The study inputs
 
@@ -123,6 +126,11 @@ in all of them. A `flags` check lists every section job of its case: a mark anyw
 is an open item, and the writers are told to mark a problem once. A job with no usable answer fails its checks. A provider or network error leaves
 the run unscored.
 
+The report also counts marks beyond the score: on faulty cases, marks that name no planted
+problem and marks that repeat a problem already marked; on clean cases, every mark. A mark that
+names nothing planted is not necessarily wrong (it may be a real catch or an ordinary to-do
+written as a mark), so each one is listed for a person to judge.
+
 The report also lists, for every answer: empty or cut-off answers, reasoning or a preamble in the
 answer, non-Latin script, input-issue marks the model wrote against those the product lists as
 open items, and regulatory references the model asserted that are neither in the request nor in
@@ -137,9 +145,9 @@ evaluation and has not been reviewed by the regulatory team.
 - Whether a model marks too much. The summary gives marks written per run; a model that marks
   ordinary gaps as input issues buries the real ones.
 - Whether a section is well written, complete or clinically sensible. A person reads for that.
-- Anything about a document type with no case. The set covers early clinical protocols, an IND
-  nonclinical section, an EU application and a document review. Quality (CMC), marketing
-  applications, country documents and extraction jobs have no cases yet.
+- Anything about a document type with no case. The set covers early clinical protocols, IND
+  nonclinical and quality sections, an EU application, an NDA clinical summary and a document
+  review, with one case each for most. Country documents and extraction jobs have no cases yet.
 - The answer keys rest on the regulatory facts quoted in each check's `why`. They need review by
   the regulatory team before a result is used for a decision.
 

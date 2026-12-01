@@ -181,8 +181,35 @@ const scoreRun = (caseDef, jobResults) => {
     failedJobs,
     erroredJobs,
     otherFindings,
+    ...marksAccount(caseDef, jobResults),
   };
 };
+
+// What the marks in a run add up to, whatever the checks say. A mark that
+// names a planted problem is matched wherever it stands; each further mark
+// for the same problem is a repeat (the writers are told to mark a problem
+// once); a mark that names none is unmatched. Unmatched is not wrong: it may
+// be a real problem nobody planted, an ordinary to-do written as a mark, or a
+// false alarm, and only a person can say which, so each is listed. On a clean
+// case, where nothing is planted, every mark is unmatched.
+function marksAccount(caseDef, jobResults) {
+  const flags = caseDef.checks.filter((check) => check.type === 'flags').map((check) => ({ id: check.id, about: check.about.map(regexOf), marks: 0 }));
+  const unmatchedMarks = [];
+  let written = 0;
+  for (const job of caseDef.jobs) {
+    const result = jobResults[job.id];
+    if (!result || result.status !== 'ok' || result.kind === 'review') continue;
+    for (const mark of inputIssueMarks(result.text)) {
+      written += 1;
+      const named = flags.filter((flag) => flag.about.every((re) => re.test(mark.text)));
+      if (named.length) named.forEach((flag) => { flag.marks += 1; });
+      else unmatchedMarks.push({ job: job.id, text: clip(mark.text) });
+    }
+  }
+  // A mark that names two planted problems is one mark for each of them.
+  const repeated = flags.reduce((sum, flag) => sum + Math.max(0, flag.marks - 1), 0);
+  return { marks: { written, matched: written - unmatchedMarks.length, unmatched: unmatchedMarks.length, repeated }, unmatchedMarks };
+}
 
 // What can be said about an answer whatever the case: nothing came back, it
 // was cut off, reasoning or a preamble leaked into it, it holds the scripts

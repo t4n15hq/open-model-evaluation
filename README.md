@@ -23,6 +23,7 @@ or client data.
 | What to do next | [`docs/06-plans.md`](docs/06-plans.md) |
 | How to use this to train a model | [`docs/07-training-base.md`](docs/07-training-base.md) |
 | An outside review of this work, and three follow-up experiments | [`docs/08-review-and-follow-up.md`](docs/08-review-and-follow-up.md) |
+| The agreed order of work, and four new held-out cases | [`docs/09-next-steps-and-new-cases.md`](docs/09-next-steps-and-new-cases.md) |
 | The whole working conversation | [`discussion/transcript.md`](discussion/transcript.md) |
 
 ## Baseline results
@@ -53,6 +54,11 @@ from 0% to 79%. A further test added problems no rule could catch: Qwen caught 8
 with or without findings, and Gemma 40% to 60%. See
 [`docs/08-review-and-follow-up.md`](docs/08-review-and-follow-up.md).
 
+**Four more held-out cases then widened it again.** On a study whose fields contradict each other
+with no note about it, on IND quality sections and on NDA clinical summaries, the same three
+setups scored 34%, 27% and 46%. See
+[`docs/09-next-steps-and-new-cases.md`](docs/09-next-steps-and-new-cases.md).
+
 ## What a trained model has to do better
 
 From the measurements, in order of how much it matters:
@@ -75,7 +81,7 @@ Details and the suggested route to training data are in
 | `docs/` | The written account: summary, timeline, method, results, findings, plans, training notes. |
 | `prompts/` | Three versions of the system prompt, three chat test cases, their answer keys, and staged versions. |
 | `chat-tests/` | The hand-scored tests: the scorecard, the OpenRouter chat exports, the answers pulled out of them, and answers pasted into the discussion. |
-| `application-tests/` | The automated tests: the runner and its six cases, the exact requests the application built, and every run with its report. |
+| `application-tests/` | The automated tests: the runner and its ten cases, the exact requests the application built, and every run with its report. |
 | `data/` | The same material as three JSON Lines files, for loading into code. See [`data/README.md`](data/README.md). |
 | `plans/` | Two planning notes: reworking the generation prompts, and adding the study inputs and rule checks that the documents need. |
 | `discussion/` | The whole conversation between the owner and the AI assistant that did the work with them. |
@@ -88,9 +94,9 @@ Details and the suggested route to training data are in
   between two runs is noise.
 - The automatic scores are pattern matches. They show whether a planted problem was dealt with,
   not whether a section is well written.
-- Six cases cover early clinical protocols, one IND nonclinical section, one EU application and
-  one document review. Quality (CMC) documents, marketing applications and country documents are
-  not covered.
+- Ten cases cover early clinical protocols, IND nonclinical and quality sections, one EU
+  application, one NDA clinical summary and one document review, mostly with a single case each.
+  Country documents are not covered.
 - None of the model answers here is a reviewed, correct document. They are evidence of what the
   models do, not examples to copy, and nothing here is regulatory advice.
 

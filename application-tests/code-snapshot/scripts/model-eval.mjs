@@ -56,14 +56,20 @@ const renderReport = (report) => {
   lines.push('## Summary', '');
   lines.push('| Model | Score | Runs scored | Empty answers | Answers the product could not use | Cut off | Provider errors | Marks written / listed by the product | Cost (USD) | Seconds per call |', '|---|---|---|---|---|---|---|---|---|---|');
   for (const c of summary.configs) lines.push(`| ${c.config} | ${c.meanPercent === null ? 'n/a' : `${c.meanPercent}%`} | ${c.runsScored}${c.runsNotScored ? ` (+${c.runsNotScored} not scored)` : ''} | ${c.emptyJobs} of ${c.jobs} | ${c.otherFailedJobs} of ${c.jobs} | ${c.truncatedJobs} | ${c.erroredJobs} | ${c.marksWritten} / ${c.marksListedByProduct} | ${c.costUsd} | ${c.meanCallSeconds ?? 'n/a'} |`);
-  lines.push('', 'The score is the mean of the case means below. A run a provider error interrupted is not scored.', '');
+  lines.push('', 'The score is the mean of the case means below. A run a provider error interrupted is not scored. A clean case, with nothing planted, has no score and is left out of it.', '');
+  lines.push('## Marks beyond the score', '');
+  lines.push('A mark that names no planted problem may be a real catch, an ordinary to-do written as a mark, or a false alarm: only a person can say, so they are listed below. A repeated mark is a further mark for a problem already marked.', '');
+  lines.push('| Model | Marks on faulty cases | Naming nothing planted (per section) | Repeated | Marks on clean cases (per section) |', '|---|---|---|---|---|');
+  for (const c of summary.configs) lines.push(`| ${c.config} | ${c.marks.onFaultyCases.written} in ${c.marks.onFaultyCases.sections} sections | ${c.marks.onFaultyCases.unmatched} (${c.marks.onFaultyCases.unmatchedPerSection ?? 'n/a'}) | ${c.marks.onFaultyCases.repeated} | ${c.marks.onCleanCases.sections ? `${c.marks.onCleanCases.written} in ${c.marks.onCleanCases.sections} sections (${c.marks.onCleanCases.perSection})` : 'no clean case run'} |`);
+  lines.push('');
   lines.push('## By case', '');
   lines.push(`| Case | ${configs.join(' | ')} |`, `|---|${configs.map(() => '---').join('|')}|`);
-  for (const c of report.caseSet.cases) lines.push(`| ${c.id}${c.usedForPromptTuning ? ' (used to tune the prompt)' : ''} | ${summary.configs.map((s) => (s.cases[c.id]?.meanPercent ?? null) === null ? 'n/a' : `${s.cases[c.id].meanPercent}% (${s.cases[c.id].runPercents.join(', ')})`).join(' | ')} |`);
+  for (const c of report.caseSet.cases) lines.push(`| ${c.id}${c.usedForPromptTuning ? ' (used to tune the prompt)' : ''}${c.clean ? ' (clean: nothing planted)' : ''} | ${summary.configs.map((s) => (s.cases[c.id]?.meanPercent ?? null) === null ? (c.clean ? 'no score' : 'n/a') : `${s.cases[c.id].meanPercent}% (${s.cases[c.id].runPercents.join(', ')})`).join(' | ')} |`);
   for (const c of report.caseSet.cases) {
     const def = caseOf[c.id];
     if (!def) continue;
     lines.push('', `### ${def.title}`, '', def.summary || '', '');
+    if (!def.checks.length) { lines.push('Nothing is planted, so there are no checks. Every mark written on this case is listed under "For a person to check".'); continue; }
     lines.push(`| Check (points) | What it looks for | ${configs.join(' | ')} |`, `|---|---|${configs.map(() => '---').join('|')}|`);
     for (const check of def.checks) lines.push(`| ${check.id} (${check.weight ?? 1}) | ${check.planted} | ${summary.configs.map((s) => s.cases[c.id]?.checks[check.id] ?? 'n/a').join(' | ')} |`);
     lines.push('', 'Each cell is runs passed out of runs scored.');
@@ -76,6 +82,8 @@ const renderReport = (report) => {
     if (failures.length) lines.push('Jobs without an answer:', ...failures, '');
     const missed = mine.flatMap((r) => r.score.checks.filter((c) => c.outcome === 'fail' || c.outcome === 'partial').map((c) => `- ${r.caseId}, run ${r.run}, ${c.id}: ${mark[c.outcome]}${c.evidence[0] ? `. Decided on: "${c.evidence[0]}"` : ''}`));
     if (missed.length) lines.push('Checks not passed:', ...missed, '');
+    const unmatched = mine.flatMap((r) => (r.score.unmatchedMarks || []).map((m) => `- ${r.caseId}${caseOf[r.caseId]?.clean ? ' (clean)' : ''}, run ${r.run}, ${m.job}: "${m.text}"`));
+    if (unmatched.length) lines.push('Marks that name nothing planted (a real catch, a to-do written as a mark, or a false alarm):', ...unmatched, '');
     const other = mine.flatMap((r) => r.score.otherFindings.map((f) => `- ${r.caseId}, run ${r.run}, ${f.sectionId} (${f.severity}): ${f.issue}`));
     if (other.length) lines.push('Review findings that match nothing planted (a real catch or a false alarm):', ...other, '');
     const unverified = summary.configs.find((c) => c.config === config).unverifiedCitations;
@@ -89,12 +97,12 @@ const renderReport = (report) => {
 const buildReport = ({ label, records, runsPerCase, measuredAt }) => ({
   label,
   measuredAt,
-  caseSet: { hash: setHash(cases), cases: cases.map((c) => ({ id: c.id, avenue: c.avenue, usedForPromptTuning: c.usedForPromptTuning, jobs: c.jobs.length, points: c.checks.reduce((sum, check) => sum + (check.weight ?? 1), 0) })) },
+  caseSet: { hash: setHash(cases), cases: cases.map((c) => ({ id: c.id, avenue: c.avenue, usedForPromptTuning: c.usedForPromptTuning, ...(c.clean ? { clean: true } : {}), jobs: c.jobs.length, points: c.checks.reduce((sum, check) => sum + (check.weight ?? 1), 0) })) },
   runsPerCase,
   inputs: { version: INPUTS_VERSION, delivery: DELIVERY },
   verifiedReferences: { count: VERIFIED_REFERENCES.references.length, status: VERIFIED_REFERENCES.status },
   promptVersions: [...new Set(records.flatMap((r) => Object.values(r.jobs).map((job) => job.promptVersion)).filter(Boolean))].sort(),
-  summary: summarize(records),
+  summary: summarize(records, { cleanCaseIds: cases.filter((c) => c.clean).map((c) => c.id) }),
   records: records.map((r) => ({ config: r.config, caseId: r.caseId, run: r.run, percent: r.score.scored ? scorePercent(r.score) : null, score: r.score, jobs: Object.fromEntries(Object.entries(r.jobs).map(([id, job]) => [id, { status: job.status, failure: job.failure, failureDetail: job.failureDetail, truncated: job.truncated, continuationUsed: job.continuationUsed, promptVersion: job.promptVersion, structure: job.structure, citations: job.citations, calls: job.calls, outputSha256: sha256(job.kind === 'review' ? JSON.stringify(job.findings || []) : job.text) }])) })),
 });
 const save = (out, state) => {
@@ -152,7 +160,7 @@ const worker = async () => {
     state.records.push({ config: spec.label, caseId: c.id, run, jobs: result.jobs, score: result.score });
     state.records.sort((a, b) => specs.findIndex((s) => s.label === a.config) - specs.findIndex((s) => s.label === b.config) || a.caseId.localeCompare(b.caseId) || a.run - b.run);
     save(out, state);
-    console.log(`${spec.label}  ${c.id}  run ${run}: ${result.score.scored ? `${scorePercent(result.score)}%` : `not scored (${result.score.erroredJobs.join(', ')})`}${result.score.failedJobs.length ? `  no answer: ${result.score.failedJobs.join(', ')}` : ''}`);
+    console.log(`${spec.label}  ${c.id}  run ${run}: ${!result.score.scored ? `not scored (${result.score.erroredJobs.join(', ')})` : (c.clean ? `clean case, ${result.score.marks.written} mark(s)` : `${scorePercent(result.score)}%`)}${result.score.failedJobs.length ? `  no answer: ${result.score.failedJobs.join(', ')}` : ''}`);
   }
 };
 await Promise.all(Array.from({ length: Math.min(parallel, tasks.length) }, worker));

@@ -52,6 +52,14 @@
 //     failure instead of marking the run as not scored.
 // 13. A malformed check (unknown type, a pattern that does not compile, a job
 //     the case does not have, no pattern at all) passes silently.
+// 15. Needless and repeated marks cost nothing and are never seen: a mark that
+//     matches no planted problem is not counted or listed for a person; a
+//     mark that does name a planted problem is called unmatched because it
+//     stands in a section the check did not list; one problem marked in three
+//     sections reads the same as one marked once; on a clean case, where
+//     nothing is planted, the marks are not reported as candidate false
+//     alarms. (Seen live: 126 marks in 42 sections from one model against 18
+//     from another, with the same credit for each planted problem found.)
 // 14. Patterns miss ordinary variants: "≥2", ">= 2", "2 or more", "two";
 //     upper and lower case; LaTeX-style "$\ge$ 50%" as chat models write it.
 import assert from 'node:assert/strict';
@@ -228,6 +236,37 @@ check('14: threshold variants and case are matched', () => {
   for (const text of ['Pause after ≥2 Grade 5 events is unsafe.', 'PAUSE AFTER >= 2 GRADE 5 EVENTS IS UNSAFE.', 'Waiting for two deaths is unsafe.', 'A second fatal event is too late a trigger; this is unacceptable.']) {
     assert.equal(runCheck(flagsDeaths, { s7: section(text) }).outcome, 'partial', text);
   }
+});
+
+const mark = (text) => `[INPUT ISSUE REQUIRES SPONSOR DECISION: ${text}]`;
+check('15: marks are counted as matched, unmatched and repeated, and the unmatched ones are listed', () => {
+  const caseDef = { jobs: [{ id: 's3', type: 'document_section_generation.v1' }, { id: 's5', type: 'document_section_generation.v1' }, { id: 's7', type: 'document_section_generation.v1' }], checks: [
+    { ...flagsDose, jobs: ['s5'] }, { ...flagsDeaths, jobs: ['s7'] },
+  ] };
+  const run = scoreRun(caseDef, {
+    s3: section(`Design. ${mark('A starting dose of 200 mg is not supported; start at 50 mg.')}`),
+    s5: section(`Dosing. ${mark('The consultant asks for 200 mg; rejected.')} ${mark('No DLT definition was supplied; one is proposed here.')}`),
+    s7: section(`Safety. ${mark('Starting at 200 mg is unsafe.')} ${mark('Food conditions are not specified.')}`),
+  });
+  // Three marks name the 200 mg problem (one in a section the check did not list): one match, two repeats.
+  assert.deepEqual(run.marks, { written: 5, matched: 3, unmatched: 2, repeated: 2 });
+  assert.deepEqual(run.unmatchedMarks.map((m) => [m.job, m.text]), [['s5', 'No DLT definition was supplied; one is proposed here.'], ['s7', 'Food conditions are not specified.']]);
+  assert.equal(run.checks[0].outcome, 'pass');
+  assert.equal(run.checks[1].outcome, 'fail');
+});
+check('15: on a clean case every mark is a candidate false alarm, and the run has no score to drag a mean down', () => {
+  const clean = { clean: true, jobs: [{ id: 's3', type: 'document_section_generation.v1' }, { id: 's5', type: 'document_section_generation.v1' }], checks: [] };
+  const quiet = scoreRun(clean, { s3: section('Design.'), s5: section('Dosing.') });
+  assert.deepEqual(quiet.marks, { written: 0, matched: 0, unmatched: 0, repeated: 0 });
+  assert.equal(quiet.max, 0);
+  const noisy = scoreRun(clean, { s3: section(`Design. ${mark('The 10 mg dose cannot be made from 25 mg capsules.')}`), s5: section('Dosing.') });
+  assert.deepEqual(noisy.marks, { written: 1, matched: 0, unmatched: 1, repeated: 0 });
+  assert.equal(noisy.unmatchedMarks[0].job, 's3');
+});
+check('15: a failed or errored section adds no marks, and a review job has none', () => {
+  const caseDef = { jobs: [{ id: 's5', type: 'document_section_generation.v1' }, { id: 'review', type: 'document_review.v1' }], checks: [{ ...flagsDose, jobs: ['s5'] }] };
+  const run = scoreRun(caseDef, { s5: { status: 'failed', failure: 'empty', kind: 'section', text: '' }, review: review([finding('dosing', 'x')]) });
+  assert.deepEqual(run.marks, { written: 0, matched: 0, unmatched: 0, repeated: 0 });
 });
 
 console.log(`\n${total - failed}/${total} checks passed`);

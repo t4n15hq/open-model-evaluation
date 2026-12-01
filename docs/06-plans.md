@@ -1,7 +1,8 @@
 # Plans
 
 > Updated by [`08-review-and-follow-up.md`](08-review-and-follow-up.md), which reorders the work after two
-> further experiments: the rule checks come first.
+> further experiments: the rule checks come first. [`09-next-steps-and-new-cases.md`](09-next-steps-and-new-cases.md)
+> has the order of work agreed after that and the first results on four new cases.
 
 Nothing here is scheduled. This is the list of what was agreed, proposed or left open, in the
 order it makes sense to do it.

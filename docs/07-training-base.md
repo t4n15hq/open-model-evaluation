@@ -2,13 +2,14 @@
 
 Read this before loading anything into a training script. Then read
 [`08-review-and-follow-up.md`](08-review-and-follow-up.md): two later experiments narrowed what a trained model
-needs to do.
+needs to do, and [`09-next-steps-and-new-cases.md`](09-next-steps-and-new-cases.md), which adds four held-out
+cases and shows where the open models are weakest.
 
 ## What is here, and what it is good for
 
 | Material | Where | Use it as |
 |---|---|---|
-| Six the application cases with planted problems and answer keys | `data/cases.jsonl`, `application-tests/code-snapshot/evals/model-quality/cases/` | **Held-out test set.** Never train on these. |
+| Ten the application cases with planted problems and answer keys | `data/cases.jsonl`, `application-tests/code-snapshot/evals/model-quality/cases/` | **Held-out test set.** Never train on these. |
 | Three chat cases with 13-task prompts and answer keys | `prompts/` | Held-out test set for the chat format, and examples of how to design a case. |
 | The exact requests the application sends | `application-tests/requests/`, the `messages` field in `data/section_job_runs.jsonl` | The input format a fine-tuned model must be trained on. |
 | 176 section and review answers with automatic verdicts | `data/section_job_runs.jsonl` | A baseline, and a catalogue of failures. Not training targets. |
@@ -21,14 +22,14 @@ needs to do.
 - **No reviewed, correct documents.** Every answer in this repository came from a model under
   test and has known faults. The best chat answer scored 23 of 26. Do not fine-tune on them as
   they are.
-- **Not enough data to train on.** Six cases and 15 distinct prompts. A fine-tune needs hundreds
+- **Not enough data to train on.** Ten cases and 28 distinct prompts. A fine-tune needs hundreds
   to thousands of varied examples.
 - **No baseline for Claude.** It was not run.
 - **No answer key reviewed by a regulatory professional.**
 
 ## Rules for keeping the test honest
 
-1. The six cases and the three chat cases stay out of all training data, including near-copies
+1. The ten cases and the three chat cases stay out of all training data, including near-copies
    (the same drug with a number changed). Once a model has seen them, their scores mean nothing.
 2. Write new held-out cases before each round of training and keep them out too.
 3. Change the checks only after reading the answers by hand, and say what changed.
