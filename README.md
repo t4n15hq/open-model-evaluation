@@ -68,7 +68,7 @@ Details and the suggested route to training data are in
 | `docs/` | The written account: summary, timeline, method, results, findings, plans, training notes. |
 | `prompts/` | Three versions of the system prompt, three chat test cases, their answer keys, and staged versions. |
 | `chat-tests/` | The hand-scored tests: the scorecard, the OpenRouter chat exports, the answers pulled out of them, and answers pasted into the discussion. |
-| `application-tests/` | The automated tests: the runner and its six cases, and every run with its report. |
+| `application-tests/` | The automated tests: the runner and its six cases, the exact requests the application built, and every run with its report. |
 | `data/` | The same material as three JSON Lines files, for loading into code. See [`data/README.md`](data/README.md). |
 | `plans/` | Two planning notes: reworking the generation prompts, and adding the study inputs and rule checks that the documents need. |
 | `discussion/` | The whole conversation between the owner and the AI assistant that did the work with them. |
@@ -87,9 +87,11 @@ Details and the suggested route to training data are in
 - None of the model answers here is a reviewed, correct document. They are evidence of what the
   models do, not examples to copy, and nothing here is regulatory advice.
 
-## What is left out
+## About "the application"
 
-- The name of the application the open models were tested inside, and its internal prompts. The
-  application tests therefore show each answer and its score but not the exact request that
-  produced it. `application-tests/code-snapshot/` is a copy of the test runner for reference; it
-  needs the application's code around it to run.
+Part of the testing was done inside an existing document-generation product. Its name is left out
+and it is called "the application" throughout. The exact requests it built for each test job are
+in `application-tests/requests/`, and beside each answer in `data/section_job_runs.jsonl`: they
+show the input format a fine-tuned model would have to work with.
+`application-tests/code-snapshot/` is a copy of the test runner for reference; it needs the
+application's code around it to run.

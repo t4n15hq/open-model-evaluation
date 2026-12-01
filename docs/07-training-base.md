@@ -8,6 +8,7 @@ Read this before loading anything into a training script.
 |---|---|---|
 | Six the application cases with planted problems and answer keys | `data/cases.jsonl`, `application-tests/code-snapshot/evals/model-quality/cases/` | **Held-out test set.** Never train on these. |
 | Three chat cases with 13-task prompts and answer keys | `prompts/` | Held-out test set for the chat format, and examples of how to design a case. |
+| The exact requests the application sends | `application-tests/requests/`, the `messages` field in `data/section_job_runs.jsonl` | The input format a fine-tuned model must be trained on. |
 | 176 section and review answers with automatic verdicts | `data/section_job_runs.jsonl` | A baseline, and a catalogue of failures. Not training targets. |
 | 23 chat replies with reasoning, and 12 pasted answers | `data/chat_test_replies.jsonl`, `chat-tests/` | The same, with hand scores per case in `chat-tests/scorecard.md`. |
 | System prompt versions 1 to 3 with reference facts | `prompts/` | Evidence of which prompt rules moved scores. |
@@ -70,8 +71,8 @@ A suggested route. None of it has been tried.
    train another model.
 4. **The real request format.** Build each training input with the same code that will build
    requests in production, so the model trains on exactly what it will be sent. If the prompts are
-   about to be reworked, train on the prompt you will ship. (The application's own prompts are not
-   in this repository.)
+   about to be reworked, train on the prompt you will ship. The requests in this repository show
+   the format as it stood during these tests.
 5. **Review examples.** Drafts with errors written in, and the findings in the exact JSON fields.
 6. **A check of the data itself.** Run the automatic checks over the targets. A target that fails
    its own case's checks is a bad target.
@@ -98,9 +99,9 @@ import json
 runs = [json.loads(line) for line in open("data/section_job_runs.jsonl")]
 main = [r for r in runs if r["run_set"] == "open-models-2026-11-25"]
 
-# One record: the answer to one job, and the verdicts on it.
+# One record: the request the application built, the answer, and the verdicts on it.
 r = main[0]
-r["case_id"], r["job_id"]   # which case and section; the case itself is in data/cases.jsonl
+r["messages"]          # [{"role": "system", ...}, {"role": "user", ...}]
 r["output"]            # the section text ("" when the job failed)
 r["checks"]            # [{"id", "outcome": "pass" | "partial" | "fail", "looks_for", "evidence"}]
 r["usage"]             # tokens, cost, seconds

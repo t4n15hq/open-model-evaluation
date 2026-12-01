@@ -19,9 +19,7 @@ The application test cases, as the runner reads them.
 ## `section_job_runs.jsonl` (176 records)
 
 One record per job per run: a section written, or a review, by one model setup, inside the
-application. The request that produced each answer is not included, because it holds the
-application's internal prompts. The case in `cases.jsonl` holds everything that went into it: the
-study, the inputs, the quoted advice and which section was asked for.
+application, with the request that produced it.
 
 | Field | Meaning |
 |---|---|
@@ -30,6 +28,7 @@ study, the inputs, the quoted advice and which section was asked for.
 | `config`, `model` | The setup as named in the reports, for example `qwen/qwen3.8-27b@reasoning=low@buffer=20000`, and the model alone. |
 | `case_id`, `job_id`, `run`, `job_type`, `doc_type`, `section_title` | Which job. |
 | `prompt_version` | The application's prompt version for the request. |
+| `messages` | The system and user messages the application built. The same for every run of a job. |
 | `status` | `ok`, `failed` (no usable answer) or `error` (provider or network). |
 | `failure` | `empty`, `invalid_output` and so on, when not `ok`. |
 | `output` | The section text. Empty for reviews and failed jobs. |

@@ -2,7 +2,7 @@
 
 These are findings about the product, not about the models. Each would limit any model, including
 a fine-tuned one. "The application" is the document-generation product the open models were
-tested inside. Its name and its internal prompts are left out of this repository.
+tested inside. Its name is left out of this repository.
 
 ## 1. The inputs are not enough for most regulatory documents
 

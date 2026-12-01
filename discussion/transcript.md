@@ -1,6 +1,6 @@
 # The full discussion
 
-Everything the user and the assistant wrote to each other, in order, from 25 November to 1 December 2026. Tool calls and their raw output are left out; the files they produced are elsewhere in this repository. The name of the owner's product has been replaced with "the application" throughout, so some sentences read a little oddly. An email address, session links, account names and one automatic internal summary were removed. Screenshots the user sent are not included.
+Everything the user and the assistant wrote to each other, in order, from 25 November to 1 December 2026. Tool calls and their raw output are left out; the files they produced are elsewhere in this repository. The name of the owner's product has been replaced with "the application" throughout, so some sentences read a little oddly. An email address, session links and account names were removed. Screenshots the user sent are not included.
 
 Message numbers are used by `prompts/README.md` and `chat-tests/pasted-outputs/` to point back here.
 
@@ -10384,6 +10384,161 @@ Want me to add the input gaps and the rule-check idea to the GitHub issue, or op
 ## 158. User · 2026-11-25 20:54 UTC
 
 yes please, in another session can you add these details as well
+
+---
+
+## 159. Automatic summary of the earlier part (written by the assistant when the conversation grew too long to keep whole) · 2026-11-25 20:56 UTC
+
+This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+Summary:
+1. Primary Request and Intent:
+   - **Original goal:** The user is evaluating open-weight models (first "Qwen 27B", later also Gemma 4 31B) for regulatory/clinical-trial document drafting, because "we do kind a use it in our current application deployment as well" and "i eventually plan on finetuning my own". They wanted test inputs, prompts, settings, a custom system prompt, and for me to grade each model output they paste/upload.
+   - **Fairness requirements (explicit user feedback):** "nah we need a fair test, give fair system prompt improvements please" — improvements must be general, not built from the answer key; tests on unseen cases; same prompt/settings per model.
+   - **Repo task (explicit):** "Do this task here: 'Add safety and citation rules to doc prompt packs'" — done, committed and pushed.
+   - **Constraint from user:** "nno need to test on sonet please" (do not run tests on Sonnet/production Claude models).
+   - **To-do tracking:** "keeep this in a to do please or later. add to our github w reasoning as to why why we need to do this" → GitHub the prompt-rework plan.
+   - **app-realistic tests:** "should we try out some diff tests that match how we want it to function in case we use it in the application?" then "what do you mean, what do you plan on building" (I explained a runner tool; not yet explicitly approved to build).
+   - **Inputs review:** "also check how the application takes in inputs or what all inputs it takes in. do you think its good enough or even enough?" → analysed; then **most recent request:** "yes please, in another session can you add these details as well" (in reply to my question "Want me to add the input gaps and the rule-check idea to the GitHub issue, or open a separate issue for them?").
+
+2. Key Technical Concepts:
+   - Model evaluation design: planted flaws, answer keys kept out of prompts, hallucination traps, authority/sycophancy traps, calibration tags ([CONFIDENT]/[VERIFY]), Run 0/A/B (no prompt / system prompt / + reference facts), staged (multi-message) runs, self-check pass, practice vs held-out cases, single-run noise (~±1.5 points).
+   - Scoring: 13 tasks × 0/1/2 = 26 points.
+   - Regulatory facts used in keys: ICH S9 (1/10 rodent STD10, 1/6 non-rodent HNSTD; oncology patients only); FDA 2005 MRSD guidance (HED divisors rat 6.2, dog 1.8; Km human 37, rat 6, dog 20; most sensitive species; safety factor ≥10; healthy volunteers); hERG ~30-fold free-Cmax heuristic (ICH S7B); ICH M3(R2) (duration, WOCBP); ICH E14 (concentration-QT alternative to TQT); 21 CFR 312.30 (protocol amendments, no 30-day wait), 312.32 (7/15-day), 312.33 (annual report within 60 days), 312.40 (IND effective after 30 days), 312.42 (clinical hold), Part 50/56; EU CTR 536/2014 (CTIS, Reporting Member State, substantial modification Arts 15–24, Art 42 SUSAR to EudraVigilance, Art 43 DSUR/E2F, Art 52, 54, 37, 38); EMEA/CHMP/SWP/28367/07 Rev.1; EMA/CHMP/205/95; ICH E6(R3); accumulation ratio R = 1/(1−e^(−kτ)).
+   - OpenRouter: provider pinning/quantization (fp4/fp8/bf16), max_tokens vs context ("Filter by Context Length" / "input longer than context" errors), server tools (Fusion/Advisor/Subagent/Web) must be off, reasoning effort (Gemma ignores effort/budget: ~500–800 reasoning tokens regardless), chat exports (orpg.3.0 JSON) parsed with Python.
+   - The application repo (the application's repository monorepo): core-api governed prompt packs, prompt versions with pack digest, promptRegistry, study definition schema/contract, rules engine (studyRules.js), open-item detection (`placeholdersIn` in documentRevision.js), E2E harness with stub model, AGENTS.md testing rules (tests/failure-list first; E2E default; pinned prompt evals allowed).
+
+3. Files and Code Sections:
+   - **Repo changes (commit `193a6eb` "Document writers flag unsafe inputs and mark unverified citations", pushed to the development branch; working tree clean):**
+     - `services/core-api/prompts/documentPromptPack.js`: added
+       ```js
+       const OPEN_ITEM_MARKS = Object.freeze({
+         inputIssue: 'INPUT ISSUE REQUIRES SPONSOR DECISION',
+         citation: 'CITATION REQUIRES VERIFICATION',
+       });
+       const INPUT_SAFETY_AND_CITATION_RULES = `🛡️ INPUT SAFETY REVIEW - MANDATORY. This rule takes precedence over every content boundary, section restriction and length instruction in these instructions: ... 📚 CITATION ACCURACY - MANDATORY: ... 🧮 CALCULATIONS - MANDATORY: ...`;
+       ```
+       inserted `${INPUT_SAFETY_AND_CITATION_RULES}` into `createSystemPrompt` after the CRITICAL LANGUAGE RULE; changed "E6(R2)" → "E6(R3)"; exports now `{ DOCUMENT_REQUIREMENTS, REQUIRED_PARAMETERS, INPUT_SAFETY_AND_CITATION_RULES, OPEN_ITEM_MARKS, createSystemPrompt }`.
+     - `services/core-api/services/documentGeneration.js`: `PACK_VERSION = 'document-generation@1.2.0'`, `PLANNER_VERSION = 'document-planner@1.1.0'`; `projectionSources` now includes `'../prompts/documentPromptPack.js'` (pack source in digest); planner system prompt gained a paragraph telling it to give the affected section an essential element to mark unsafe inputs as `[${OPEN_ITEM_MARKS.inputIssue}: ...]`; section rules gained "EXCEPTION: the INPUT SAFETY REVIEW rule in these instructions takes precedence over these boundaries..."; user message gained "- These restrictions never override the INPUT SAFETY REVIEW rule in your instructions." (The sentence "ONE SPECIFIC SECTION of a(n) X document" must stay: E2E scenarios regex on it.)
+     - `services/core-api/services/jurisdictionDocumentGeneration.js`: `PACK_VERSION = 'jurisdiction-document@1.2.0'`; `packSource` (documentPromptPack.js) added to digest.
+     - `services/core-api/services/protocolWorkflow.js`: comment updated.
+     - `services/core-api/scripts/document-prompt-eval.test.mjs`: rewritten with a 9-item failure-mode list header and new assertions (rules in every section system prompt, not in user message, precedence text, markers recognised by `placeholdersIn`, planner mention, versions).
+     - `services/core-api/scripts/jurisdiction-document-prompt-eval.test.mjs`: asserts rules present and version 1.2.0.
+     - `services/core-api/evals/document-generation-v1.json`: `promptVersion` "document-generation@1.2.0", `protocolContentHash` "463a31ea610d", new "unsafe sponsor input" case.
+     - `services/core-api/scripts/generation-jobs.test.mjs`, `scripts/definition-renderers.test.mjs`, `e2e/scenarios/regulatory-from-definition.spec.mjs`: version pins 1.1.0 → 1.2.0.
+     - Verification: both prompt evals failed before, pass after; 85/86 unit-suite scripts pass (three DB-backed ones run against local Postgres at `/tmp/pg-app-data`, port 5499); `server-boot.test.mjs` fails with or without the change (needs OBJECT_STORE_URL); `npm run guard` passes; E2E suite not run.
+     - Live Qwen check (scratchpad/safety-eval/): dosing section fixed (200 mg start flagged 6/6 after vs. supported before); safety section still copied "pause after ≥2 Grade 5" rule 4/4 before and after; with reasoning default Qwen returned empty sections at the 10,000-token section cap.
+   - **Repo files read (not changed):** `AGENTS.md` (testing rules), `services/core-api/CLAUDE.md`, `services/core-api/services/promptRegistry.js` (20 job types; registry default versions lag code: 1.0.0 vs 1.1.0 — left alone), `services/core-api/services/generationJobSchemas.js` (`sanitizeDocumentInput`: diseaseName ≤500 chars, ≤100 parameters, key regex `^[A-Za-z0-9_ -]{1,100}$`, values ≤4,000 chars), `contracts/study-definition/v1.json` (fields: indication, phase, design, objectives, endpoints, arms, interventions, eligibility, epochs, visits, activities, schedule, dataElements, statistics, decisionRecords, constraints, freeText), `services/core-api/services/studyRules.js` (~40 rule ids), `services/core-api/prompts/definitionProjections.js` (lines ~91–92: "No nonclinical results are given: write every result as a bracketed placeholder..."), `apps/frontend/src/components/Studio/lib/briefModel.js` (`DEFAULT_BRIEF`, `briefToRegulatoryPayload`), `ops/deployment/policies/models/openrouter-v1.yaml` (NIM_MODEL anthropic/claude-sonnet-4.5; "synthetic and internal (tier 0/1) data only; no client PHI"; maxOutputTokens 16384), `docs/baselines/` eval sets (13 cases, all protocols), `e2e/README.md`.
+   - **Scratchpad (not in repo):** `(scratch folder)/scorecard.md` (running scorecard with all runs and a summary table); `scratchpad/runb/` (API Qwen Run B request/response); `scratchpad/safety-eval/` (build.cjs, run.py, outputs; contains a git worktree `before`); `scratchpad/gemma-probe/`; extracted chat exports `case3_qwen.md`, `case2_v3_qwen*.md`, `case2_v3_gemma_staged.md`, `case2_v3_qwen_staged_r1–4.md`, `case3_gemma_staged.md`, `case3_qwen_staged_r1–5.md`.
+   - **Test artefacts given to the user in chat:** custom system prompt v3 (frozen: base rules + scope rule in REGULATORY CITATIONS + traceability table in OUTPUT FORMAT + COVERAGE AND TRACEABILITY / PRECISION / DEPTH + scoped VERIFIED REFERENCE FACTS); Case 1 VTX-418 (oncology FIH, practice), Case 2 NVR-552 (healthy-volunteer SAD; key: dog HED 2.78 mg/kg → max start ≈16.7 mg, hERG margin ≈22.5-fold, Directive 2001/20/EC repealed, 21 CFR 312.40), Case 3 DLV-339 (MAD; key: accumulation 2.70, SS Cmax 1,080/2,160/4,320, SS AUC 8,000/16,000/32,000, dog NOAEL 1,500/12,000, max 4 weeks, hormonal contraception may fail via CYP3A4 induction); four staged messages + self-check message for Cases 2 and 3.
+   - **GitHub:** the prompt-rework plan "Rework the document generation prompts, with tests per document avenue first"; the study-inputs plan "Give document generation the data it needs: nonclinical, prior human data and safety-plan inputs, with rule checks" (created in the last turn; includes current inputs, missing inputs, why, staged proposal, table of deterministic rule checks, fixtures with expected values, build/test notes, checklist).
+   - **Memory:** wrote note `(memory folder)/project_prompt_rework_backlog.md` (name `prompt-rework-backlog`) pointing to the prompt-rework plan; it now appears in the memory index. It does not yet mention the study-inputs plan.
+
+4. Errors and fixes:
+   - User pasted my answer-key hints into Qwen's prompt → results invalid; I flagged it and produced a clean prompt with no hints.
+   - My own data-pack inconsistency ("DLT window: Cycle 1 (21 days)" with 28-day cycles) → acknowledged, later clarified wording.
+   - Qwen "Run B" in the chat UI was actually Run A again (reference block not saved) → verified via API quote test; ran Run B via API myself.
+   - OpenRouter "No endpoints found… Filter by Context Length" → max tokens 1,024,000 too high; set 65,536. Novita "input is longer than the model's context length" on message 4 → lower max tokens or switch to Crusoe.
+   - Background Sonnet+Qwen live eval: user said "nno need to test on sonet please" → stopped the task (TaskStop), re-ran Qwen only; first Qwen outputs were empty (reasoning consumed 10k cap) → re-ran with reasoning disabled.
+   - `rm -rf` in a compound shell command was blocked by the safety check → created a fresh directory instead without removal.
+   - `initdb` cannot run as root → ran as `postgres` user via `su`.
+   - An experimental extra reminder line in the user message of `buildSectionRequest` did not help (0/4) → removed it; a stray blank-line diff → `git checkout --` restored the file to the committed version.
+   - I retracted two of my own conclusions when later data contradicted them: "staging lifts Gemma" (helped Case 2, hurt Case 3) and the 21-vs-28-day "contradiction" (Qwen's reading was fair).
+   - User feedback on approach: wanted fair (non-answer-key) prompt improvements; wanted everything to-do items stored on GitHub with reasoning; did not want Sonnet tested.
+
+5. Problem Solving:
+   - Established stable model profiles: Qwen 3.8 27B — thorough, good at calculations with reasoning, but states wrong regulatory numbers/titles confidently and sometimes invents "corrections" (e.g., "1.8 is the dog's body weight"; four different CFR sections given across runs for the 30-day rule); needs large reasoning budget; ~15× Gemma's cost. Gemma 4 31B — calibrated citations, cheap/fast, but brief, thin monitoring/safeguards, calculation slips (hERG protein binding ignored repeatedly), ignores reasoning-effort settings.
+   - Comparable v3 results: Case 2 single Qwen 20.5 / Gemma 19; Case 2 staged Qwen 21.5 (22 after self-check) / Gemma 21 (21); Case 3 single Qwen 23 / Gemma 21.5; Case 3 staged Qwen 21.5 (21.5) / Gemma 20 (20.5); means 21.6 vs 20.4. Earlier: Case 1 Qwen A 15, Qwen B 17 (API) and 21.5 (UI), Gemma A 18.5, Gemma B 20; Case 2 v2 prompt Qwen 17.5, Gemma 18.
+   - Findings: scoped reference facts fix out-of-scope rule use; traceability table helps; staging gives no reliable score gain; self-checks tidy drafts but are unreliable for safety; several safety flaws are arithmetic and should be deterministic rule checks; the application's input gap (no nonclinical/human/safety-plan/CMC/results inputs) limits quality more than model choice; existing prompt pack is self-contradictory, sends every rule to every section, and invites fabrication.
+
+6. All user messages:
+   - "im testing out qwen 27b capabiltiies give me details for stuff below so i can ask it what to do" + pasted Qwen capability text.
+   - Pasted Qwen's first synopsis output.
+   - "give one big prompt that includes everything"
+   - Pasted Qwen output (twice; second time with the prompt list including my hints).
+   - Pasted Qwen clean-run output (tasks 1–12).
+   - "im tryig this on huggingface chat"
+   - "where else should i try it out for a better output and exprience"
+   - "ok give me one final prompt to test it out im on openrouter now"
+   - Screenshot of OpenRouter server tools.
+   - Screenshot of Advanced settings (Qwen3.8 27B).
+   - "give a custom in detiled prompt please, because we do kind ause it in our current application deployment as well"
+   - Screenshot of sampling parameters.
+   - "do i put this in custom prompt too"
+   - "give prompt again please"
+   - "should i run the same test on any other model while at it?"
+   - "i mean deepseek or any other open source ones, because i eventually plan on finetuning my own"
+   - "but then. on the test earlier we were going by some default system prompt"
+   - "give system prompt and prompt to test for gemma 4 alongwith all other settings please"
+   - Pasted Qwen Run A output ("qwen 27b answer w custom system prompt, token limit 65000. and temp .25").
+   - "why are we limiting tokens to 65k what effect does it have on the output. i can max it up ngl"
+   - "give stuff for run b please"
+   - Pasted "No endpoints found for qwen/qwen3.8-27b…" error.
+   - Pasted "run b qwen 27b w updated system prompt and chat prompt you gave" output.
+   - "i did put the ref prompt in the sys prompt at the end tho"
+   - (mid-turn) "There is no line in my instructions that gives the Km value for dog."
+   - Gemma Run A screenshots + prompt + output.
+   - Gemma settings screenshot (Venice): "anything to change here?"
+   - "give chat prompt for gemma again"
+   - "and system prompt too please run a and run b"
+   - "can i try with w reference prompt directly, the model doesnt save the updated system prompt"
+   - "give sys prompt again please"
+   - "il just use run b sys prompt and the updated chat prompt ok?"
+   - "qwen 27b with reference in sys prompt in a new chat /"
+   - Pasted Qwen Run B (UI) output.
+   - "Do this task here: 'Add safety and citation rules to doc prompt packs'"
+   - (mid-turn) Gemma Run B output ("gemma 4 31b run a with chat prompt and sys prompt including the reference facts").
+   - "nno need to test on sonet please"
+   - (mid-turn) "what did you find wrong in the gemma 4 31b run. is it something we can tweak in the sys prompt ?"
+   - "nah we need a fair test, give fair system prompt improvements please"
+   - "ok updated sys prompt now give chat prompt so we can test again"
+   - Pasted Gemma Case 2 output ("gemma runb").
+   - "give sys prompt agaain please"
+   - "give run for the qwen model please"
+   - Pasted Qwen Case 2 output in 3 chunks.
+   - "yes" (to writing the v3 prompt and Case 3).
+   - Uploaded `case_3_gemma.json` and `case_3_qwen.json`.
+   - "so how can i get gemma to be on the playing field?"
+   - "you know look at my application generation jobs please. we have to write regulatory documents across diff avenues. we also need tests based of that dont you think"
+   - "do you think our exisiting prompt on the application needs work?"
+   - "keeep this in a to do please or later. add to our github w reasoning as to why why we need to do this"
+   - Uploaded `case_2_v3_sys_prompt_qwen.json`; then `case_2_v3_qwen_full_.json`.
+   - "can i ask it why it goes wrong or why it made mistakes?"
+   - Pasted Qwen's answers to the three probes (threshold review, CFR section question, Km 11 false correction).
+   - Uploaded `case_2_v3_gemma_.json`.
+   - "The scorecard is updated. Running Gemma through the staged version … give im going to run it in the same chat tho \"
+   - Pasted Gemma self-check output ("gemma case2 v3").
+   - "what if i do option b in the smae chat"
+   - "(Novita) Invalid request: The input is longer than the model's context length … when i try to put in message 4 option a"
+   - Uploaded `case_2_v3_gemma_staged_.json`.
+   - "give the staged messages for qwen please"
+   - "sure i should change to 32k and not keep it at 65k?"
+   - "this is all in a new chat right"
+   - Uploaded `case_2_v3_qwen_staged_.json`.
+   - "give the staged messages for case 3 please"
+   - Uploaded `c3v3_staged_gemma_.json`.
+   - Uploaded `c3v3_staged_qwen.json`; (mid-turn) "so tell me, should we try out some diff tests that match how we want it to function in case we use it in the application?"
+   - "what do you mean, what do you plan on building"
+   - "also check how the application takes in inputs or what all inputs it takes in. do you think its good enough or even enough?"
+   - "yes please, in another session can you add these details as well"
+
+   Standing constraints to preserve: develop only on branch the development branch; do NOT create a pull request unless the user explicitly asks; never include the user's name/email/project in requests to outside services (email [email removed] is private); GitHub comments must end with the footer `---\n_Generated by [Claude Code](https://claude.ai/code)_`; do not put model identifiers in commits/PRs/code; commit attribution lines are now `Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>` and `Claude-Session: [session link removed]`; follow AGENTS.md testing rules (failure list/tests first; E2E default; no skipping tests); OpenRouter profile is for synthetic/internal data only (no client PHI); user said not to test on Sonnet; a stop hook requires uncommitted repo changes to be committed and pushed.
+
+7. Pending Tasks:
+   - Finish the last request: confirm to the user that the input-gap details are on GitHub (the study-inputs plan created), optionally cross-link from the prompt-rework plan with a comment (tool `mcp__github__add_issue_comment` was just loaded; comment needs the footer), and update the memory note so another session can find the study-inputs plan.
+   - Offers made but not yet approved by the user: build the app-realistic test runner (first item of the prompt-rework plan); run each setup three times via the API to measure run-to-run variation; add a review step and CFR reference facts (e.g., 312.40) to the GitHub issue.
+   - Nothing uncommitted in the repo. Local leftovers: Postgres at `/tmp/pg-app-data` (port 5499) and a git worktree at `scratchpad/safety-eval/before`.
+
+8. Current Work:
+   The user asked me to check the application's inputs; I reported that inputs are good for study-design documents but lack nonclinical results, earlier human data, safety-plan fields, quality data, trial results, regulatory history and source documents, and recommended adding them plus deterministic rule checks, ending with: "Want me to add the input gaps and the rule-check idea to the GitHub issue, or open a separate issue for them? They're a bigger piece of work than the prompt changes." The user replied: "yes please, in another session can you add these details as well". I created a separate, self-contained GitHub issue, the study-inputs plan "Give document generation the data it needs: nonclinical, prior human data and safety-plan inputs, with rule checks", written "so another session can pick it up without the original conversation", and loaded the `mcp__github__add_issue_comment` tool intending to cross-link the prompt-rework plan. I had not yet posted that comment, updated the memory note, or replied to the user.
+
+9. Optional Next Step:
+   Reply to the user confirming the new issue and its contents, post a short cross-link comment on the prompt-rework plan pointing to the study-inputs plan (with the required footer), and append the study-inputs plan to the `prompt-rework-backlog` memory note. Direct quotes: my question — "Want me to add the input gaps and the rule-check idea to the GitHub issue, or open a separate issue for them?" — and the user's answer — "yes please, in another session can you add these details as well". If the user meant something different by "in another session" (for example, that the work itself should be started in a new session), ask briefly; do not start building the runner or the input changes without their go-ahead.
+
+If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: (the session transcript file)
+Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
 
 ---
 
