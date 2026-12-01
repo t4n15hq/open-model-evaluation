@@ -11,7 +11,8 @@ order it makes sense to do it.
 
 - Open models are being evaluated because the owner intends to fine-tune one eventually.
 - Tests must be fair: general prompt improvements only, tested on unseen cases.
-- Do not run tests on Claude models for now.
+- Do not run tests on Claude models for now. (Reversed on 1 December: see
+  [`10-production-models-baseline.md`](10-production-models-baseline.md).)
 - The prompt rework and the missing-inputs work are to-dos for later, tracked on GitHub.
 - This repository is the base for training later.
 
@@ -86,7 +87,8 @@ Discussed on 1 December; nothing was run.
 
 ## Offers the assistant made that were not taken up
 
-- Run the six cases once on Claude Haiku 5.5 for a quality and cost comparison.
+- Run the six cases once on Claude Haiku 5.5 for a quality and cost comparison. (Done later, on
+  all ten cases with Sonnet 5.5 as well.)
 - Check whether OpenRouter's providers serve Qwen at different precisions and run the cases on
   each, as a cheap preview of what 4-bit costs in quality.
 - Build the first slice of the study-inputs plan (new fields and rule checks) in a separate session. A task

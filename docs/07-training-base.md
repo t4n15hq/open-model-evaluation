@@ -24,7 +24,8 @@ cases and shows where the open models are weakest.
   they are.
 - **Not enough data to train on.** Ten cases and 28 distinct prompts. A fine-tune needs hundreds
   to thousands of varied examples.
-- **No baseline for Claude.** It was not run.
+- **A baseline for Claude now exists** (added 1 December): Sonnet 5.5 at 97.8% and Haiku 5.5 at
+  84.0% on the nine scored cases. See [`10-production-models-baseline.md`](10-production-models-baseline.md).
 - **No answer key reviewed by a regulatory professional.**
 
 ## Rules for keeping the test honest

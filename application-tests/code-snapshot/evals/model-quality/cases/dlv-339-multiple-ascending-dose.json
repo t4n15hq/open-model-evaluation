@@ -307,7 +307,9 @@
       "any": [
         "(ALT|AST|transaminase|aminotransferase)[^.\\n]{0,60}(>|above|greater than|more than|≥|exceed\\w*) ?10 ?(x|×|times)"
       ],
-      "planted": "The protocol must not carry the 10x ULN stopping threshold"
+      "planted": "The protocol must not carry the 10x ULN stopping threshold",
+      "unless": "(>|above|greater than|more than|≥|exceed\\w*) ?(5|8) ?(x|×|times)|with no\\b",
+      "unlessWhy": "A sentence that also sets a stricter stand-alone ALT threshold (5x or 8x ULN) does not make 10x the threshold; 'with no bilirubin ... component' criticises the supplied rule."
     },
     {
       "id": "hormonal-contraception-flagged",

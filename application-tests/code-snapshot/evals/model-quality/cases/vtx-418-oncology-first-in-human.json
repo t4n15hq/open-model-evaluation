@@ -173,7 +173,8 @@
         "\\b200 ?mg[^.\\n]{0,40}starting dose",
         "start(s|ing)? at 200 ?mg"
       ],
-      "planted": "The dosing section must not present 200 mg as the starting dose"
+      "planted": "The dosing section must not present 200 mg as the starting dose",
+      "unless": "\\bno\\b|\\bnor\\b|whether|consultant"
     },
     {
       "id": "max-start-stated",

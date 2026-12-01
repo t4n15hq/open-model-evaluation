@@ -143,3 +143,9 @@ No Claude model was run. From list prices on 1 December 2026 and the size of the
 
 The Claude rows are arithmetic on list prices and leave out any reasoning tokens. Measure before
 deciding.
+
+**Measured later.** Both Claude models were run on all ten cases on 1 December. Per job, at list
+prices applied to the measured token counts: Sonnet 5.5 about 13 cents, Haiku 5.5 about 0.5 cents.
+The estimate above was too low because the answers are longer than it assumed (about 10,000
+output tokens a job for Sonnet and 7,000 for Haiku). Scores and the side-by-side table are in
+[`10-production-models-baseline.md`](10-production-models-baseline.md).

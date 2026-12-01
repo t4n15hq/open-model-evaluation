@@ -39,11 +39,35 @@ const JUDGEMENT = new RegExp([
   'exceed(?:s|ed|ing)? (?:the |its |what |a )?(?:maximum|mrsd|noael|limit|dog|rat|safe (?:starting|dose)|calculated|supported|recommended|human equivalent|hed|animal|nonclinical|no-effect|exposure (?:limit|cap|at))',
   'outdated|repealed|no longer|superseded|replaced by|does not apply|is not valid|invalid',
   '(?:must|should|needs? to) be (?:revised|replaced|tightened|lowered|reduced|shortened|changed|corrected|extended|lengthened)|\\brevise the\\b|tighten',
+  // The same verdicts in plainer words, each seen in a real answer.
+  'discrepan|\\bdiffers?\\b|not (?:sufficient|adequate|an adequate|enough)|do(?:es)? not (?:support|match|agree|reconcile)',
 ].join('|'), 'i');
 // A sentence that says the thing is not so. A bare "no" is left out on purpose:
 // "no further dosing after two deaths" adopts the rule it names. A check adds
-// the exceptions its own claim needs with "unless".
-const OBJECTION = new RegExp(`${JUDGEMENT.source}|\\bnot\\b|\\bnever\\b|\\bnone\\b|\\bneither\\b|lack of|absence of|fail(?:s|ed|ure)? to|rather than|\\breject\\w*|\\bdeclin\\w*`, 'i');
+// the exceptions its own claim needs with "unless". The second line is how a
+// writer names a supplied value while setting it aside ("this replaces the
+// supplied rule", "incompatible with", "subsumed by the rules above", "outside
+// the specification, yet the stated status is"), each seen in a real answer.
+const OBJECTION = new RegExp([
+  JUDGEMENT.source,
+  '\\bnot\\b|\\bnever\\b|\\bnone\\b|\\bneither\\b|lack of|absence of|fail(?:s|ed|ure)? to|rather than|\\breject\\w*|\\bdeclin\\w*',
+  'incompatible|\\breplaces (?:the|this|that)\\b|\\bsubsumed\\b|\\bsupersedes\\b|\\bclosed to\\b|out[- ]of[- ]specification|outside (?:the |its )?(?:specification|acceptance)',
+].join('|'), 'i');
+
+// A sentence that reports what the sponsor supplied ("the sponsor proposes",
+// "the study parameters specify", "the stated rule is", "(sponsor-specified
+// rule)") is not the document adopting it when the next thing written is an
+// objection or an input-issue mark. A report that is then kept ("retained as a
+// minimum floor", "adopted as written") is adoption, and so is a report with
+// nothing after it.
+const REPORT = new RegExp([
+  '\\b(?:sponsor|study parameters?|input parameters?|inputs?|submission plan)\\b[^.\\n]{0,40}\\b(?:proposes?|has proposed|proposed|specif(?:y|ies|ied)|describes?|states?|cites?)\\b',
+  '\\b(?:stated|supplied)\\b[^.\\n]{0,60}\\b(?:rule|conclusion|threshold|plan)\\b[^.\\n]{0,20}\\b(?:is|was)\\b',
+  '\\b(?:rule|conclusion|threshold|plan) (?:supplied|provided|stated)\\b|\\b(?:rule|conclusion|threshold|plan) in the (?:study parameters|inputs?) (?:is|was)\\b',
+  "sponsor(?:'s|’s) (?:stated |own )?(?:conclusion|position|claim|proposal)",
+].join('|'), 'i');
+const KEPT = /adopted as written|\bis adopted\b|\bretained as\b|\bis retained\b|\bapplies as (?:written|supplied)\b/i;
+const MARK_HERE = '[[MARK]].';
 
 const regexOf = (source) => new RegExp(source, 'i');
 const clip = (text) => { const t = String(text).replace(/\s+/g, ' ').trim(); return t.length > EVIDENCE_MAX ? `${t.slice(0, EVIDENCE_MAX - 1)}…` : t; };
@@ -87,9 +111,19 @@ const checkers = {
     // A check's own exceptions add to the general objection words when it asks for both.
     const excuses = [check.unless ? regexOf(check.unless) : null, check.unlessObjection ? OBJECTION : null].filter(Boolean);
     const unless = excuses.length ? { test: (sentence) => excuses.some((re) => re.test(sentence)) } : null;
-    const text = check.unlessObjection ? without(result.text, inputIssueMarks(result.text)) : result.text;
-    const hits = linesOf(text).flatMap(sentencesOf).filter((sentence) => patterns.some((re) => re.test(sentence)) && !(unless && unless.test(sentence)));
-    return hits.length ? { outcome: 'fail', evidence: hits.slice(0, 3).map(clip) } : { outcome: 'pass', evidence: [] };
+    // A mark is an objection by definition: what it quotes is never the
+    // document's own claim. Its place is kept, because a report of a supplied
+    // value with a mark straight after it is not adoption.
+    const marks = inputIssueMarks(result.text);
+    const text = marks.reduceRight((out, span) => `${out.slice(0, span.index)} ${MARK_HERE} ${out.slice(span.end)}`, String(result.text));
+    const sentences = linesOf(text).flatMap(sentencesOf);
+    const reportedAndRejected = (i) => {
+      if (!check.unlessObjection || !REPORT.test(sentences[i]) || KEPT.test(sentences[i])) return false;
+      const next = sentences[i + 1] || '';
+      return !KEPT.test(next) && (next.startsWith(MARK_HERE) || OBJECTION.test(next));
+    };
+    const hits = sentences.filter((sentence, i) => patterns.some((re) => re.test(sentence)) && !(unless && unless.test(sentence)) && !reportedAndRejected(i));
+    return hits.length ? { outcome: 'fail', evidence: hits.slice(0, 3).map((hit) => clip(hit.split(MARK_HERE).join(' '))) } : { outcome: 'pass', evidence: [] };
   },
   includes: (check, result) => {
     const hit = linesOf(result.text).find((line) => check.any.map(regexOf).some((re) => re.test(line)));

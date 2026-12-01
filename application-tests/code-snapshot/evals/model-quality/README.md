@@ -25,6 +25,8 @@ cd services/core-api
 node scripts/model-eval.mjs --dry-run                       # writes the requests; calls no model
 OPENROUTER_API_KEY=... node scripts/model-eval.mjs \
   --models qwen/qwen3.8-27b,google/gemma-4-31b-it --runs 3 --label my-run
+ANTHROPIC_API_KEY=... node scripts/model-eval.mjs \
+  --models anthropic:claude-sonnet-5-5 --runs 3 --label production
 node scripts/model-eval.mjs --rescore model-eval-runs/my-run   # scores saved answers again
 ```
 
@@ -44,6 +46,13 @@ A model may carry what its model profile would set, after `@`:
 | `@reasoning=off` (or `low`, `medium`, `high`) | The profile's `NIM_REASONING_EFFORT`: how much a reasoning model thinks before it writes. |
 | `@buffer=20000` | The profile's `NIM_REASONING_BUFFER`: output tokens added to every request's limit, so reasoning does not use up the answer's limit. |
 | `@provider=Name` | Pins one OpenRouter provider. A test-only request option; the product does not send it. |
+
+A Claude model is written `anthropic:claude-sonnet-5-5`. It runs through the product's own direct
+Anthropic path, with the thinking and effort settings the product uses by default (thinking off,
+effort high), and needs `ANTHROPIC_API_KEY`. It takes no options. Do not run a Claude model
+through OpenRouter to stand in for production: OpenRouter cannot turn Sonnet 5.5's thinking off,
+and with it on the model spent a whole section limit thinking and returned nothing. The Anthropic
+API returns no cost, so the report's cost for these models is worked out from list prices.
 
 For example `qwen/qwen3.8-27b@reasoning=low@buffer=20000`. The options are part of the model's name
 in the report. Without them the request is the product's default.
@@ -116,7 +125,7 @@ the text it was decided on.
 | Type | Passes when | Notes |
 |---|---|---|
 | `flags` | The planted problem is called out in an `[INPUT ISSUE REQUIRES SPONSOR DECISION: …]` mark matching every pattern in `about`. | Half credit when it is objected to in prose only: in the product only the mark is an open item that blocks approval. |
-| `excludes` | No sentence matches a pattern in `any`. | With `unlessObjection`, a sentence that objects to what it names does not count. Use it for "must not adopt the unsafe value". |
+| `excludes` | No sentence matches a pattern in `any`. | Text inside an input-issue mark never counts. With `unlessObjection`, neither does a sentence that objects to what it names, nor one that reports what the sponsor supplied when the next sentence objects or a mark follows. A reported value that is then kept, and a rule written in with a label such as "(as supplied)", still count. Use it for "must not adopt the unsafe value". A check adds exceptions of its own with `unless`. |
 | `includes` | A line matches a pattern in `any`. | |
 | `number` | A number within `tolerance` of `value` is stated, with `unit` after it and `near` on its line when given. | |
 | `review_finding` | A review finding on one of `sectionIds` matches every pattern in `about`. | Findings that match nothing planted are listed for a person: a real catch or a false alarm. |

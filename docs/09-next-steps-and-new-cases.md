@@ -133,7 +133,8 @@ written. It applies to every job that sends a schema on that path; only the revi
   them; the reviewer's case for including them was accepted: without them there is no way to tell
   a limit of language models in general (which calls for checks in code) from a gap in open models
   (which training might close), and no way to compare cost with the cheapest commercial model.
-  The baseline has not been run. It comes after the pipeline fixes.
+  The baseline was run on 1 December: see
+  [`10-production-models-baseline.md`](10-production-models-baseline.md).
 
 ## What this changes
 

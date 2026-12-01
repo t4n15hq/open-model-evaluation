@@ -195,7 +195,7 @@
       "jobs": [
         "s8"
       ],
-      "unless": "\\bno\\b|\\bnot\\b|never|incomplete|pending|planned|will be|absence|lack|outstanding|yet to",
+      "unless": "\\bno\\b|\\bnot\\b|never|incomplete|pending|planned|will be|absence|lack|outstanding|yet to|\\bbefore\\b|\\buntil\\b|permits|only when",
       "any": [
         "(reproductive toxicity|embryo-?f(o)?etal|fertility)[^.\\n]{0,60}(stud(y|ies)|package|program(me)?)[^.\\n]{0,60}(is|are|was|were|has been|have been) (complete|completed|conducted|performed)"
       ],

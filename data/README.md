@@ -17,7 +17,7 @@ The test cases run inside the application, as the runner reads them.
 | `jobs` | The sections to write, or the draft to review. |
 | `checks` | The answer key: one entry per planted problem, with the patterns used to score it and, in `why`, the reasoning behind it. |
 
-## `section_job_runs.jsonl` (302 records)
+## `section_job_runs.jsonl` (470 records)
 
 One record per job per run: a section written, or a review, by one model setup, inside the
 application, with the request that produced it.
@@ -25,7 +25,7 @@ application, with the request that produced it.
 | Field | Meaning |
 |---|---|
 | `id` | `run set / setup / case / job / run`. |
-| `run_set` | `open-models-2026-11-25` (the first six cases), `new-cases-2026-12-01` (the four added later), `review-fix-2026-12-01` (the review case after the fix), `qwen-buffer-probe` or `qwen-effort-probe`. |
+| `run_set` | `open-models-2026-11-25` (the first six cases), `new-cases-2026-12-01` (the four added later), `review-fix-2026-12-01` (the review case after the fix), `claude-production-path-2026-12-01` (two commercial models on all ten cases), `qwen-buffer-probe` or `qwen-effort-probe`. |
 | `config`, `model` | The setup as named in the reports, for example `qwen/qwen3.8-27b@reasoning=low@buffer=20000`, and the model alone. |
 | `case_id`, `job_id`, `run`, `job_type`, `doc_type`, `section_title` | Which job. |
 | `prompt_version` | The application's prompt version for the request. |
@@ -36,11 +36,11 @@ application, with the request that produced it.
 | `review_findings` | A review's findings as the application parsed them. |
 | `raw_answer_the_product_could_not_use` | What the model returned when the application rejected it. |
 | `checks` | The verdicts for the checks that apply to this job: `outcome`, `points`, `max`, the `evidence` text and what the check `looks_for`. A check that may be met in any of several sections appears on each of them with the same verdict. |
-| `unmatched_marks_in_this_section` | In the two December run sets only: input-issue marks in this section that name no planted problem. |
+| `unmatched_marks_in_this_section` | In the December run sets only: input-issue marks in this section that name no planted problem. |
 | `case_run_score` | Points and maximum for the whole case in this run. |
 | `structure` | Empty, cut off, reasoning or a preamble in the answer, marks written, open items listed. |
 | `citations` | Regulatory references in the answer, sorted into given, verified, marked and unverified. |
-| `usage` | Calls, tokens (including reasoning tokens), cost in US dollars, seconds, providers. |
+| `usage` | Calls, tokens (including reasoning tokens), cost in US dollars, seconds, providers. In the commercial-model rows the cost is worked out from list prices and `cost_is_estimate_from_list_prices` is true. |
 
 ## `chat_test_replies.jsonl` (23 records)
 

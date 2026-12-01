@@ -36,6 +36,9 @@ application" here, which writes these documents with commercial models today.
 - With a good system prompt the two are close in the chat tests (21.6 against 20.4 out of 26).
 - With the application's real prompts both do much worse than in the chat tests, and the gap between
   them is larger (69% against 38% at Qwen's best setting).
+- The commercial models the application uses were run on the same cases afterwards: Sonnet 5.5
+  scored 97.8% and Haiku 5.5 84.0%, against 76.3% for the best open setup. See
+  [`10-production-models-baseline.md`](10-production-models-baseline.md).
 
 **About prompts**
 

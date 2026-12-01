@@ -9,9 +9,11 @@
 //   node scripts/model-eval.mjs --dry-run [--cases id,id] [--out dir]    writes the requests; calls no model
 //   node scripts/model-eval.mjs --rescore <dir>                          scores saved answers again
 //
-// A model may carry test-only request options the product does not send:
-// "qwen/qwen3.8-27b@reasoning=off", "...@provider=Name". Without them the
-// request is exactly the product's. No model is run unless it is named.
+// A model on OpenRouter may carry what its profile would set, after "@":
+// "qwen/qwen3.8-27b@reasoning=low@buffer=20000". "anthropic:claude-sonnet-5-5"
+// runs a Claude model through the product's own direct Anthropic path, with
+// the product's thinking and effort settings (needs ANTHROPIC_API_KEY). No
+// model is run unless it is named.
 //
 // Only cases marked synthetic are sent: OpenRouter is a third-party router
 // (ops/deployment/policies/models/openrouter-v1.yaml).
@@ -24,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const runLib = (await import('../evals/model-quality/lib/run.js')).default;
 const checksLib = (await import('../evals/model-quality/lib/checks.js')).default;
-const { loadCases, validateCase, runCase, summarize, parseModelSpec, openRouterExecute, requestTextFor, setHash, DELIVERY, INPUTS_VERSION, VERIFIED_REFERENCES } = runLib;
+const { loadCases, validateCase, runCase, summarize, parseModelSpec, openRouterExecute, anthropicExecute, requestTextFor, setHash, DELIVERY, INPUTS_VERSION, VERIFIED_REFERENCES } = runLib;
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const has = (name) => process.argv.includes(name);
@@ -141,7 +143,13 @@ if (has('--dry-run')) {
 
 const specs = (arg('--models') || '').split(',').filter(Boolean).map(parseModelSpec);
 if (!specs.length) fail('name the models to run with --models, for example --models qwen/qwen3.8-27b,google/gemma-4-31b-it');
-const apiKey = process.env.OPENROUTER_API_KEY || fail('OPENROUTER_API_KEY is required');
+// Each provider's key is needed only when one of its models is named. A model written
+// "anthropic:<model>" goes through the product's direct Anthropic path.
+const keys = {
+  openrouter: specs.some((s) => s.provider === 'openrouter') ? (process.env.OPENROUTER_API_KEY || fail('OPENROUTER_API_KEY is required')) : null,
+  anthropic: specs.some((s) => s.provider === 'anthropic') ? (process.env.ANTHROPIC_API_KEY || fail('ANTHROPIC_API_KEY is required for an anthropic: model')) : null,
+};
+const executeFor = (spec) => (spec.provider === 'anthropic' ? anthropicExecute({ ...spec, apiKey: keys.anthropic }) : openRouterExecute({ ...spec, apiKey: keys.openrouter }));
 const runs = Math.max(1, Number.parseInt(arg('--runs', '3'), 10) || 3);
 const parallel = Math.max(1, Number.parseInt(arg('--parallel', '2'), 10) || 2);
 
@@ -152,7 +160,7 @@ const worker = async () => {
   for (let index = next; index < tasks.length; index = next) {
     next += 1;
     const { spec, c, run } = tasks[index];
-    const result = await runCase(c, { execute: openRouterExecute({ ...spec, apiKey }) });
+    const result = await runCase(c, { execute: executeFor(spec) });
     for (const [id, job] of Object.entries(result.jobs)) {
       const body = job.status !== 'ok' ? '' : (job.kind === 'review' ? JSON.stringify(job.findings || [], null, 2) : job.text);
       write(path.join(out, 'outputs', slug(spec.label), c.id, `${id}.run${run}.${job.kind === 'review' && job.status === 'ok' ? 'json' : 'md'}`), body || `(no usable answer: ${job.failure}: ${job.failureDetail})\n${job.rawAnswer ? `\nWhat the model returned:\n\n${job.rawAnswer}\n` : ''}`);

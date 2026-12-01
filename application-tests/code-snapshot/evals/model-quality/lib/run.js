@@ -138,6 +138,7 @@ const callRecord = (request, generated, measuredMs) => ({
   completionTokens: generated.response?.usage?.completion_tokens ?? null,
   reasoningTokens: generated.raw?.usage?.completion_tokens_details?.reasoning_tokens ?? null,
   costUsd: generated.raw?.usage?.cost ?? null,
+  ...(generated.raw?.costIsEstimate ? { costEstimated: true } : {}),
   provider: generated.raw?.provider ?? null,
   servedModel: generated.provenance?.servedModel ?? null,
 });
@@ -219,8 +220,16 @@ const runCase = async (caseDef, { execute, concurrency = 4 }) => {
 // with none of them sends exactly the product's default request.
 const REASONING = Object.freeze(['off', 'low', 'medium', 'high']);
 const parseModelSpec = (spec) => {
-  const [model, ...rest] = String(spec).trim().split('@');
-  if (!model) throw new Error('a model is required');
+  const [name, ...rest] = String(spec).trim().split('@');
+  if (!name) throw new Error('a model is required');
+  // "anthropic:<model>" runs a Claude model through the product's own direct
+  // Anthropic path, with the product's thinking and effort settings. The
+  // options below belong to the OpenAI-compatible profile and do not apply.
+  if (name.startsWith('anthropic:')) {
+    if (rest.length) throw new Error('an anthropic: model takes no options; it runs with the product\'s own settings');
+    return { label: name, provider: 'anthropic', model: name.slice('anthropic:'.length), options: {}, extras: {}, profile: {} };
+  }
+  const model = name;
   const options = {};
   const extras = {};
   const profile = {};
@@ -241,7 +250,7 @@ const parseModelSpec = (spec) => {
     } else throw new Error(`unknown model option ${key}; use reasoning, provider or buffer`);
     options[key] = value;
   }
-  return { label: String(spec).trim(), model, options, extras, profile };
+  return { label: String(spec).trim(), provider: 'openrouter', model, options, extras, profile };
 };
 
 // The product's executor, pointed at OpenRouter with one model for every
@@ -257,6 +266,35 @@ const openRouterExecute = ({ model, extras = {}, profile = {}, apiKey, axios, ti
     const config = { AI_PROVIDER: 'openai-compatible', NIM_API_URL: OPENROUTER_URL, NIM_API_KEY: apiKey, NIM_MODEL: model, NIM_MODEL_PREMIUM: model, NIM_MODEL_CHAT: model, NIM_TEMPERATURE: 0.2, ...profile, UPSTREAM_TIMEOUT_MS: timeoutMs, axios: wrapped, withRetry: axios ? undefined : withOpenAIRetry };
     const generated = await executeRequest(request, { signal, profile: { kind: 'evaluation', ref: model, config } });
     return { ...generated, raw: { usage: raw?.usage || null, provider: raw?.provider || null } };
+  };
+};
+
+// A Claude model through the product's own Anthropic path: the provider
+// configuration the product would use (thinking off and effort as its
+// defaults set them), with the model under test on every tier. The API
+// returns no cost, so one is worked out from list prices (US dollars per
+// million tokens, 1 December 2026) and marked as an estimate.
+const ANTHROPIC_LIST_PRICES = Object.freeze({ 'claude-sonnet-5-5': [2, 10], 'claude-haiku-5-5': [0.1, 0.5], 'claude-opus-5-5': [4, 20] });
+const anthropicExecute = ({ model, apiKey, axios, timeoutMs = 900_000 }) => {
+  const { executeRequest } = require('../../../services/generationJobExecutor');
+  const { getProviderConfig } = require('../../../services/providerConfig');
+  const client = axios || require('../../../lib/upstreamAxios');
+  const { withOpenAIRetry } = require('../../../lib/retry');
+  return async (request, { signal } = {}) => {
+    let raw = null;
+    const wrapped = { post: async (url, body, options) => { const response = await client.post(url, body, options); raw = response.data; return response; } };
+    const defaults = getProviderConfig();
+    const config = {
+      AI_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: apiKey, ANTHROPIC_BASE_URL: 'https://api.anthropic.com/v1/messages', ANTHROPIC_VERSION: defaults.ANTHROPIC_VERSION || '2023-06-01',
+      ANTHROPIC_MODEL_DEFAULT: model, ANTHROPIC_MODEL_PREMIUM: model, ANTHROPIC_MODEL_CHAT: model,
+      FOUNDRY_EFFORT: 'high', FOUNDRY_DISABLE_THINKING: true, ANTHROPIC_EFFORT_PREMIUM: 'medium',
+      UPSTREAM_TIMEOUT_MS: timeoutMs, axios: wrapped, withRetry: axios ? undefined : withOpenAIRetry,
+    };
+    const generated = await executeRequest(request, { signal, profile: { kind: 'evaluation', ref: model, config } });
+    const price = ANTHROPIC_LIST_PRICES[model];
+    const usage = raw?.usage || {};
+    const cost = price && Number.isFinite(usage.input_tokens) && Number.isFinite(usage.output_tokens) ? Math.round((usage.input_tokens * price[0] + usage.output_tokens * price[1])) / 1e6 : null;
+    return { ...generated, raw: { usage: { ...usage, cost }, provider: 'Anthropic API', costIsEstimate: true } };
   };
 };
 
@@ -331,5 +369,5 @@ const summarize = (records, { cleanCaseIds = [] } = {}) => {
 
 module.exports = {
   AVENUES, CASES_DIR, DELIVERY, INPUTS_VERSION, OPENROUTER_URL, REVIEW, SECTION, VERIFIED_REFERENCES,
-  answerKeyLeaks, jobInputFor, loadCases, openRouterExecute, parametersFor, parseModelSpec, plantedInputsMissing, requestTextFor, runCase, runJob, setHash, summarize, validateCase,
+  answerKeyLeaks, anthropicExecute, jobInputFor, loadCases, openRouterExecute, parametersFor, parseModelSpec, plantedInputsMissing, requestTextFor, runCase, runJob, setHash, summarize, validateCase,
 };

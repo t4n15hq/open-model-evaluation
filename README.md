@@ -24,6 +24,7 @@ or client data.
 | How to use this to train a model | [`docs/07-training-base.md`](docs/07-training-base.md) |
 | An outside review of this work, and three follow-up experiments | [`docs/08-review-and-follow-up.md`](docs/08-review-and-follow-up.md) |
 | The agreed order of work, and four new held-out cases | [`docs/09-next-steps-and-new-cases.md`](docs/09-next-steps-and-new-cases.md) |
+| The commercial models the application uses, run on the same cases | [`docs/10-production-models-baseline.md`](docs/10-production-models-baseline.md) |
 | The whole working conversation | [`discussion/transcript.md`](discussion/transcript.md) |
 
 ## Baseline results
@@ -45,8 +46,8 @@ Two kinds of test were run. They use different scales and should not be compared
 | Qwen 3.8 27B, reasoning low + 20,000-token buffer | 69% | 0 of 42 | 2 cents |
 | Qwen 3.8 27B, with the application's default request | 0% | 24 of 24 | 2 cents |
 
-The bar a fine-tuned model has to beat is the third row. No commercial model was run, so there is
-no measured comparison with one yet.
+Among open setups the third row is the best. The commercial models were run later: see the table
+at the end of this section.
 
 **A later experiment changed the picture.** When the findings a rule engine would compute were
 handed to the model, Qwen with reasoning off went from 23% to 97% on the hardest case, and Gemma
@@ -59,6 +60,22 @@ with no note about it, on IND quality sections and on NDA clinical summaries, th
 setups scored 37%, 36% and 58%. The document review job, which had failed on every open model,
 was fixed and now scores 92% to 100%. See
 [`docs/09-next-steps-and-new-cases.md`](docs/09-next-steps-and-new-cases.md).
+
+**The commercial models the application uses were then run on all ten cases.** Mean of the nine
+scored cases, three runs each (the first six cases for the open models are the runs above; the
+review case is the run after its fix):
+
+| Setup | Score | Cost per job | Marks per section on a clean study |
+|---|---|---|---|
+| Claude Sonnet 5.5 (thinking off) | 97.8% | 13 cents | 4.2 |
+| Claude Haiku 5.5 (thinking off) | 84.0% | 0.5 cents | 4.3 |
+| Qwen 3.8 27B, reasoning low + buffer | 76.3% | 1.75 cents | 0.5 |
+| Qwen 3.8 27B, reasoning off | 57.0% | 0.6 cents | 0 |
+| Gemma 4 31B | 48.8% | 0.1 cents | 0 |
+
+Sonnet is the bar. Haiku finds the problems but often writes the unsafe value in anyway, as the
+open models do. Both commercial models mark far more than the open ones. See
+[`docs/10-production-models-baseline.md`](docs/10-production-models-baseline.md).
 
 ## What a trained model has to do better
 
@@ -82,7 +99,7 @@ Details and the suggested route to training data are in
 | `docs/` | The written account: summary, timeline, method, results, findings, plans, training notes. |
 | `prompts/` | Three versions of the system prompt, three chat test cases, their answer keys, and staged versions. |
 | `chat-tests/` | The hand-scored tests: the scorecard, the OpenRouter chat exports, the answers pulled out of them, and answers pasted into the discussion. |
-| `application-tests/` | The automated tests: the runner and its ten cases, the exact requests the application built, and every run with its report. |
+| `application-tests/` | The automated tests: the runner and its ten cases, the exact requests the application built, and every run with its report, including the commercial-model baseline. |
 | `data/` | The same material as three JSON Lines files, for loading into code. See [`data/README.md`](data/README.md). |
 | `plans/` | Two planning notes: reworking the generation prompts, and adding the study inputs and rule checks that the documents need. |
 | `discussion/` | The whole conversation between the owner and the AI assistant that did the work with them. |

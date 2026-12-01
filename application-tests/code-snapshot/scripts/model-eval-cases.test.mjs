@@ -37,6 +37,11 @@
 //  K. A test-only request option (reasoning off, a pinned provider) is added
 //     without being asked for, or is asked for and not recorded; an unknown
 //     option is ignored.
+//  K2. A production Claude model is run through some other path than the
+//     product's own (a router that cannot turn thinking off sent Sonnet 5.5
+//     thinking through a whole section limit), or with settings the product
+//     does not use, or an OpenAI-compatible profile option is applied to it
+//     silently; its cost, which the API does not return, is left at zero.
 //  L. The summary is wrong: means over runs, per-check pass counts, unscored
 //     runs counted as zero, cost totals.
 //  M. The API key ends up in a saved record.
@@ -57,7 +62,7 @@ const revision = (await import('../services/documentRevision.js')).default;
 const checksLib = (await import('../evals/model-quality/lib/checks.js')).default;
 
 const { validateStudyInputs, studyInputsToParameters } = inputsLib;
-const { loadCases, validateCase, jobInputFor, runJob, runCase, summarize, parseModelSpec, openRouterExecute, plantedInputsMissing, answerKeyLeaks } = runLib;
+const { loadCases, validateCase, jobInputFor, runJob, runCase, summarize, parseModelSpec, openRouterExecute, anthropicExecute, plantedInputsMissing, answerKeyLeaks } = runLib;
 let total = 0; let failed = 0;
 const check = async (name, fn) => { total += 1; try { await fn(); console.log(`PASS ${name}`); } catch (e) { failed += 1; console.log(`FAIL ${name}\n  ${e.message}`); } };
 
@@ -237,7 +242,7 @@ await check('I: a provider error is recorded as an error, leaves the run unscore
   assert.equal(Object.values(run.jobs).filter((j) => j.status === 'ok').length, sectionCase.jobs.length - 1);
 });
 await check('K: test-only request options are sent only when asked for, and recorded', async () => {
-  assert.deepEqual(parseModelSpec('google/gemma-4-31b-it'), { label: 'google/gemma-4-31b-it', model: 'google/gemma-4-31b-it', options: {}, extras: {}, profile: {} });
+  assert.deepEqual(parseModelSpec('google/gemma-4-31b-it'), { label: 'google/gemma-4-31b-it', provider: 'openrouter', model: 'google/gemma-4-31b-it', options: {}, extras: {}, profile: {} });
   const spec = parseModelSpec('qwen/qwen3.8-27b@reasoning=off@provider=Crusoe');
   assert.deepEqual(spec.options, { reasoning: 'off', provider: 'Crusoe' });
   // Reasoning effort and the reasoning buffer are the product's own profile settings; pinning a provider is a test-only request option.
@@ -262,6 +267,35 @@ await check('K: test-only request options are sent only when asked for, and reco
   assert.equal(posted[2].body.max_tokens, 20010);
   assert.equal(posted[0].body.max_tokens, 10);
   assert.deepEqual(posted[1].body.provider, { order: ['Crusoe'], allow_fallbacks: false });
+});
+await check('K2: a production Claude model goes through the product\'s own Anthropic path with the product\'s settings', async () => {
+  const sonnet = parseModelSpec('anthropic:claude-sonnet-5-5');
+  assert.deepEqual([sonnet.provider, sonnet.model, sonnet.label], ['anthropic', 'claude-sonnet-5-5', 'anthropic:claude-sonnet-5-5']);
+  assert.equal(parseModelSpec('google/gemma-4-31b-it').provider, 'openrouter');
+  assert.throws(() => parseModelSpec('anthropic:claude-sonnet-5-5@reasoning=off'), /anthropic/);
+  assert.throws(() => parseModelSpec('anthropic:claude-sonnet-5-5@buffer=1000'), /anthropic/);
+  const posted = [];
+  const axios = { post: async (url, body, options) => { posted.push({ url, body, options }); return { data: { id: 'msg_1', model: body.model, content: [{ type: 'text', text: 'Section text.' }], stop_reason: 'end_turn', usage: { input_tokens: 6000, output_tokens: 3000 } } }; } };
+  const request = { messages: [{ role: 'system', content: 'You write sections.' }, { role: 'user', content: 'Write it.' }], max_tokens: 10000, tier: 'default', governance: { workload: 'document_generation' } };
+  const out = await anthropicExecute({ ...sonnet, apiKey: 'sk-ant-secret', axios })(request);
+  const { url, body, options } = posted[0];
+  assert.match(url, /^https:\/\/api\.anthropic\.com\/v1\/messages/);
+  assert.equal(body.model, 'claude-sonnet-5-5');
+  assert.equal(body.max_tokens, 10000);
+  assert.ok(!('temperature' in body), 'Claude Sonnet 5.5 refuses sampling parameters');
+  // The product's defaults: thinking off (the form Sonnet 5.5 accepts) at high effort.
+  assert.deepEqual(body.thinking, { type: 'between_tools' });
+  assert.equal(body.output_config.effort, 'high');
+  assert.equal(options.headers['x-api-key'], 'sk-ant-secret');
+  assert.equal(out.response.choices[0].message.content, 'Section text.');
+  // The API returns no cost: it is worked out from list prices and marked as an estimate.
+  assert.equal(out.raw.usage.cost, 0.042);
+  assert.equal(out.raw.costIsEstimate, true);
+  assert.equal(out.raw.provider, 'Anthropic API');
+  const run = await runCase(sectionCase, { execute: anthropicExecute({ ...parseModelSpec('anthropic:claude-haiku-5-5'), apiKey: 'sk-ant-secret', axios }) });
+  assert.equal(JSON.stringify(run).includes('sk-ant-secret'), false);
+  assert.equal(posted[1].body.model, 'claude-haiku-5-5');
+  assert.equal(Object.values(run.jobs)[0].calls[0].costEstimated, true);
 });
 await check('M: the API key is in no saved record', async () => {
   const axios = { post: async (url, body) => ({ data: { model: body.model, provider: 'P', choices: [{ message: { content: 'Section text.' }, finish_reason: 'stop' }], usage: { prompt_tokens: 1, completion_tokens: 1, cost: 0.002 } } }) };
