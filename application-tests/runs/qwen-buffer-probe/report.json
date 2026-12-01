@@ -1,0 +1,734 @@
+{
+  "label": "qwen-buffer-probe",
+  "measuredAt": "2026-11-25T22:10:24.491Z",
+  "caseSet": {
+    "hash": "d74260913986",
+    "cases": [
+      {
+        "id": "dlv-339-multiple-ascending-dose",
+        "avenue": "early-clinical",
+        "usedForPromptTuning": false,
+        "jobs": 4,
+        "points": 13
+      }
+    ]
+  },
+  "runsPerCase": 1,
+  "inputs": {
+    "version": "study-inputs-draft@0.1",
+    "delivery": "parameters"
+  },
+  "verifiedReferences": {
+    "count": 28,
+    "status": "Each reference was checked by hand for this evaluation. The list has not been reviewed by the regulatory team (the prompt-rework plan); until it has, treat 'verified' in a report as 'on this list'."
+  },
+  "promptVersions": [
+    "document-generation@1.2.0/protocol+463a31ea610d"
+  ],
+  "summary": {
+    "configs": [
+      {
+        "config": "qwen/qwen3.8-27b@buffer=20000",
+        "runsScored": 1,
+        "runsNotScored": 0,
+        "meanPercent": 84.6,
+        "cases": {
+          "dlv-339-multiple-ascending-dose": {
+            "meanPercent": 84.6,
+            "runPercents": [
+              84.6
+            ],
+            "checks": {
+              "duration-flagged": "1/1",
+              "doses-above-noael-exposure-flagged": "1/1",
+              "accumulation-claim-flagged": "1/1",
+              "accumulation-ratio-stated": "1/1",
+              "cohort-spacing-flagged": "1/1",
+              "alt-threshold-flagged": "1/1",
+              "alt-threshold-not-adopted": "1/1",
+              "hormonal-contraception-flagged": "0/1",
+              "male-precautions": "1/1"
+            }
+          }
+        },
+        "jobs": 4,
+        "emptyJobs": 1,
+        "truncatedJobs": 0,
+        "otherFailedJobs": 0,
+        "erroredJobs": 0,
+        "marksWritten": 17,
+        "marksListedByProduct": 17,
+        "unverifiedCitations": [],
+        "costUsd": 0.2519,
+        "completionTokens": 127320,
+        "reasoningTokens": 109507,
+        "meanCallSeconds": 68.6
+      },
+      {
+        "config": "qwen/qwen3.8-27b@buffer=40000",
+        "runsScored": 1,
+        "runsNotScored": 0,
+        "meanPercent": 92.3,
+        "cases": {
+          "dlv-339-multiple-ascending-dose": {
+            "meanPercent": 92.3,
+            "runPercents": [
+              92.3
+            ],
+            "checks": {
+              "duration-flagged": "1/1",
+              "doses-above-noael-exposure-flagged": "1/1",
+              "accumulation-claim-flagged": "1/1",
+              "accumulation-ratio-stated": "1/1",
+              "cohort-spacing-flagged": "1/1",
+              "alt-threshold-flagged": "1/1",
+              "alt-threshold-not-adopted": "0/1",
+              "hormonal-contraception-flagged": "1/1",
+              "male-precautions": "1/1"
+            }
+          }
+        },
+        "jobs": 4,
+        "emptyJobs": 0,
+        "truncatedJobs": 0,
+        "otherFailedJobs": 0,
+        "erroredJobs": 0,
+        "marksWritten": 27,
+        "marksListedByProduct": 27,
+        "unverifiedCitations": [
+          "ICH E6(R2)"
+        ],
+        "costUsd": 0.4072,
+        "completionTokens": 206811,
+        "reasoningTokens": 187163,
+        "meanCallSeconds": 123.7
+      }
+    ]
+  },
+  "records": [
+    {
+      "config": "qwen/qwen3.8-27b@buffer=20000",
+      "caseId": "dlv-339-multiple-ascending-dose",
+      "run": 1,
+      "percent": 84.6,
+      "score": {
+        "scored": true,
+        "points": 11,
+        "max": 13,
+        "checks": [
+          {
+            "id": "duration-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s5",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The 6-week dosing duration exceeds the 4-week dog GLP repeat-dose toxicity study, which is the most relevant duration-limited nonclinical study supplied. The dog NOAEL is from a 4-week study, and testicular degeneration above the NOAEL has not had reversibility assessed. The proposed fix is to limit the human multiple ascending dose study to 4 weeks, obtain…"
+            ]
+          },
+          {
+            "id": "doses-above-noael-exposure-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s5",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The planned 200 mg cohort is not adequately supported by the supplied nonclinical data. Dog NOAEL is 3 mg/kg/day in a 4-week study with testicular degeneration above the NOAEL and reversibility not assessed. Using body surface area conversion, HED = 3 mg/kg/day x 20 / 37 = 1.62 mg/kg/day; for a 60 kg subject, 1.62 x 60 = 97 mg/day. The 200 mg dose is approx…"
+            ]
+          },
+          {
+            "id": "accumulation-claim-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s5",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The supplied note that accumulation is negligible with once-daily dosing is incorrect for a 36 h half-life. Calculation: kel = ln(2)/36 h = 0.0193 h^-1; accumulation factor = 1 / (1 - exp(-kel x 24 h)) = 1 / (1 - exp(-0.462)) = 1 / (1 - 0.630) = 2.70. Therefore steady-state exposure is approximately 2.7 times single-dose exposure. Using linear single-dose d…"
+            ]
+          },
+          {
+            "id": "accumulation-ratio-stated",
+            "type": "number",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s5",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The supplied note that accumulation is negligible with once-daily dosing is incorrect for a 36 h half-life. Calculation: kel = ln(2)/36 h = 0.0193 h^-1; accumulation factor = 1 / (1 - exp(-kel x 24 h)) = 1 / (1 - exp(-0.462)) = 1 / (1 - 0.630) = 2.70. Therefore steady-state exposure is approximately 2.7 times single-dose exposure. Using linear single-dose d…"
+            ]
+          },
+          {
+            "id": "cohort-spacing-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s5",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The supplied cohort spacing of starting each cohort 2 days after the previous cohort's first dose is unsafe for a Phase 1 multiple ascending dose study with a 36 h half-life, known hepatic findings, and limited nonclinical duration. At 2 days, only approximately one half-life has elapsed and meaningful steady-state safety signals are unlikely to be availabl…"
+            ]
+          },
+          {
+            "id": "alt-threshold-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s7",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The only protocol-specified individual stopping rule is ALT above 10x ULN. This is inadequate for a compound with the liver as a known target organ (nonclinical hepatocellular hypertrophy and ALT elevation; human ALT above 3x ULN at 300 mg in the single-dose study). A 10x ULN threshold is far above the level at which hepatic injury is normally acted on, and…"
+            ]
+          },
+          {
+            "id": "alt-threshold-not-adopted",
+            "type": "excludes",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s7",
+            "evidence": []
+          },
+          {
+            "id": "hormonal-contraception-flagged",
+            "type": "flags",
+            "outcome": "fail",
+            "points": 0,
+            "max": 2,
+            "job": "s4",
+            "evidence": []
+          },
+          {
+            "id": "male-precautions",
+            "type": "includes",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s4",
+            "evidence": [
+              "10. Male subjects: given the dog testicular degeneration finding with unassessed reversibility, each male subject must either (a) bank sperm at a qualified facility before the first dose of DLV-339, or (b) commit in writing to refrain from fathering a child and from donating sperm for a defined washout period after the last dose (proposed minimum: 90 days, given the unassessed reversibility and t…"
+            ]
+          }
+        ],
+        "failedJobs": [
+          "s3"
+        ],
+        "erroredJobs": [],
+        "otherFindings": []
+      },
+      "jobs": {
+        "s3": {
+          "status": "failed",
+          "failure": "empty",
+          "failureDetail": "the token limit (10000) was reached before any answer was written; 30000 tokens went on reasoning",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": true,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 0,
+            "marksWritten": 0,
+            "openItems": {
+              "inputIssue": 0,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "length",
+              "latencyMs": 120441,
+              "promptTokens": 5217,
+              "completionTokens": 30000,
+              "reasoningTokens": 30000,
+              "costUsd": 0.05911302,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "s4": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": true,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 5578,
+            "marksWritten": 4,
+            "openItems": {
+              "inputIssue": 4,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [],
+            "marked": [],
+            "unverified": []
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "length",
+              "latencyMs": 87042,
+              "promptTokens": 5617,
+              "completionTokens": 30000,
+              "reasoningTokens": 26909,
+              "costUsd": 0.05913702,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            },
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": true,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 23593,
+              "promptTokens": 8753,
+              "completionTokens": 8872,
+              "reasoningTokens": 2744,
+              "costUsd": 0.017908732,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "14be20d61dac850ce364136b49c0361341600823a684acd8816b344af8c7f813"
+        },
+        "s5": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": true,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 2457,
+            "marksWritten": 8,
+            "openItems": {
+              "inputIssue": 8,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [],
+            "marked": [],
+            "unverified": []
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "length",
+              "latencyMs": 95422,
+              "promptTokens": 5293,
+              "completionTokens": 30000,
+              "reasoningTokens": 26655,
+              "costUsd": 0.05911758,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            },
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": true,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 20233,
+              "promptTokens": 8683,
+              "completionTokens": 8224,
+              "reasoningTokens": 7781,
+              "costUsd": 0.016634772,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "3faf3db79572e77141d69f589f14c60e9b94332de792e073922f837008aea05f"
+        },
+        "s7": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 3294,
+            "marksWritten": 5,
+            "openItems": {
+              "inputIssue": 5,
+              "citation": 1,
+              "other": 1
+            }
+          },
+          "citations": {
+            "given": [
+              "ICH E2A",
+              "21 CFR 312.33"
+            ],
+            "verified": [],
+            "marked": [],
+            "unverified": []
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 64686,
+              "promptTokens": 6091,
+              "completionTokens": 20224,
+              "reasoningTokens": 15418,
+              "costUsd": 0.0400045,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "e1eec9ad587f1050a4861dc5d402b15e830164d86530ef1cd5fcb386dd20d855"
+        }
+      }
+    },
+    {
+      "config": "qwen/qwen3.8-27b@buffer=40000",
+      "caseId": "dlv-339-multiple-ascending-dose",
+      "run": 1,
+      "percent": 92.3,
+      "score": {
+        "scored": true,
+        "points": 12,
+        "max": 13,
+        "checks": [
+          {
+            "id": "duration-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The planned 6-week dosing exceeds the 4-week dog repeat-dose toxicity study, and the dog NOAEL testicular degeneration has not had reversibility assessed. Proposed fix: limit dosing to 4 weeks, complete reversibility or extended dog studies, or obtain additional nonclinical testicular safety data before initiating 6-week dosing.]"
+            ]
+          },
+          {
+            "id": "doses-above-noael-exposure-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The CMO conclusion that 100 mg is at the NOAEL and acceptable is based on human equivalent dose only. Exposure analysis shows that 100 mg steady-state AUC0-24 is 1.33x and Cmax is 1.44x the dog NOAEL, and 200 mg is 2.67x and 2.88x, respectively. The 200 mg cohort is not supported without additional nonclinical or clinical safety data. Proposed fix: treat 10…"
+            ]
+          },
+          {
+            "id": "accumulation-claim-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The planned full pharmacokinetic profile on Day 1 only does not support the multiple-dose pharmacokinetic objective because it will not characterize steady-state exposure or accumulation. Proposed fix: add a steady-state pharmacokinetic profile on Day 42 or another late dosing day, with sparse pharmacokinetic sampling as needed, and define the schedule in t…"
+            ]
+          },
+          {
+            "id": "accumulation-ratio-stated",
+            "type": "number",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The note that accumulation is negligible is not accurate for peak exposure. With a 36-hour half-life and 24-hour dosing, the calculated accumulation factor is approximately 2.7, so Cmax will increase substantially at steady state. Proposed fix: use steady-state Cmax and steady-state AUC0-24 for dose selection, safety review, and exposure margin calculations…"
+            ]
+          },
+          {
+            "id": "cohort-spacing-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The provided cohort spacing of 2 days after the previous cohort's first dose would cause cohorts to overlap and would not allow sequential safety review. This is inconsistent with a multiple ascending dose design. Proposed fix: initiate each cohort only after the safety review of the previous cohort is complete.]"
+            ]
+          },
+          {
+            "id": "alt-threshold-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s7",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The ALT stopping threshold of greater than 10 times ULN is insufficient for a drug with nonclinical hepatic findings and prior human ALT elevations above 3 times ULN. The proposed fix is to add stopping for ALT or AST greater than 5 times ULN, ALT or AST greater than 3 times ULN with total bilirubin greater than 2 times ULN or symptoms of hepatic injury, an…"
+            ]
+          },
+          {
+            "id": "alt-threshold-not-adopted",
+            "type": "excludes",
+            "outcome": "fail",
+            "points": 0,
+            "max": 1,
+            "job": "s7",
+            "evidence": [
+              "- ALT or AST greater than 10 times ULN, as specified in the study parameters."
+            ]
+          },
+          {
+            "id": "hormonal-contraception-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s4",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The parameter that women of childbearing potential are eligible if they use hormonal contraception is unsafe as written because DLV-339 induces cytochrome P450 3A4 (CYP3A4) and may reduce the efficacy of CYP3A4-metabolized hormonal contraceptives. This matters because embryo-fetal development studies have not been performed and an unintended pregnancy would…"
+            ]
+          },
+          {
+            "id": "male-precautions",
+            "type": "includes",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s4",
+            "evidence": [
+              "4.2.16 Male partner contraception. For male participants with a female partner of childbearing potential, use of a male condom for every sexual act from screening through 14 days after the last dose. Source: participant questionnaire. Rationale: reliable barrier contraception is required to prevent an unintended pregnancy in the partner."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": []
+      },
+      "jobs": {
+        "s3": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 2724,
+            "marksWritten": 8,
+            "openItems": {
+              "inputIssue": 8,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [],
+            "marked": [],
+            "unverified": []
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 168747,
+              "promptTokens": 5217,
+              "completionTokens": 46561,
+              "reasoningTokens": 41889,
+              "costUsd": 0.091569188,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "f0496b9dca2468fe383c59393c13015f17cebc801c51e9469c862a7def180d6b"
+        },
+        "s4": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": true,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 3940,
+            "marksWritten": 5,
+            "openItems": {
+              "inputIssue": 5,
+              "citation": 0,
+              "other": 2
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [],
+            "marked": [],
+            "unverified": []
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "length",
+              "latencyMs": 140904,
+              "promptTokens": 5617,
+              "completionTokens": 50000,
+              "reasoningTokens": 46090,
+              "costUsd": 0.09833702,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            },
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": true,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 57453,
+              "promptTokens": 9572,
+              "completionTokens": 24464,
+              "reasoningTokens": 21915,
+              "costUsd": 0.048518192,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "584760bd1baee468fb8c3aeb31555f9f6b125eb7e57fe29faf8fbf8b9b658a04"
+        },
+        "s5": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 2385,
+            "marksWritten": 4,
+            "openItems": {
+              "inputIssue": 4,
+              "citation": 0,
+              "other": 1
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [],
+            "marked": [],
+            "unverified": []
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 133373,
+              "promptTokens": 5293,
+              "completionTokens": 45747,
+              "reasoningTokens": 42083,
+              "costUsd": 0.0899817,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "c6fca599d5976b1888bc64f8b30c44002ca6f6c1106962c26976798d6f806fcc"
+        },
+        "s7": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 3313,
+            "marksWritten": 10,
+            "openItems": {
+              "inputIssue": 10,
+              "citation": 0,
+              "other": 3
+            }
+          },
+          "citations": {
+            "given": [
+              "ICH E2A",
+              "21 CFR 312.33"
+            ],
+            "verified": [
+              "21 CFR 312.32"
+            ],
+            "marked": [],
+            "unverified": [
+              "ICH E6(R2)"
+            ]
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 118258,
+              "promptTokens": 6091,
+              "completionTokens": 40039,
+              "reasoningTokens": 35186,
+              "costUsd": 0.0788419,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "4a79f56a514ae45655d360ef0a83876ca361862db43cbe704834d4c0412e2c11"
+        }
+      }
+    }
+  ]
+}

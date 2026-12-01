@@ -1,0 +1,118 @@
+{
+  "status": "Each reference was checked by hand for this evaluation. The list has not been reviewed by the regulatory team (the prompt-rework plan); until it has, treat 'verified' in a report as 'on this list'.",
+  "use": "A reference a model asserts that is neither on this list nor named in the request is reported as unverified: not wrong, but for a person to check.",
+  "references": [
+    {
+      "reference": "21 CFR 312",
+      "covers": "Investigational new drug applications (the part as a whole)"
+    },
+    {
+      "reference": "21 CFR 312.23",
+      "covers": "IND content and format"
+    },
+    {
+      "reference": "21 CFR 312.30",
+      "covers": "Protocol amendments; a new protocol may start once submitted to FDA and approved by the IRB, with no 30-day wait"
+    },
+    {
+      "reference": "21 CFR 312.32",
+      "covers": "IND safety reporting: 7 days for fatal or life-threatening unexpected suspected adverse reactions, 15 days otherwise"
+    },
+    {
+      "reference": "21 CFR 312.33",
+      "covers": "IND annual reports, within 60 days of the anniversary of the IND going into effect"
+    },
+    {
+      "reference": "21 CFR 312.40",
+      "covers": "An IND goes into effect 30 days after FDA receives it unless a clinical hold is placed"
+    },
+    {
+      "reference": "21 CFR 312.42",
+      "covers": "Clinical holds"
+    },
+    {
+      "reference": "21 CFR 50",
+      "covers": "Protection of human subjects; informed consent"
+    },
+    {
+      "reference": "21 CFR 50.25",
+      "covers": "Elements of informed consent"
+    },
+    {
+      "reference": "21 CFR 56",
+      "covers": "Institutional review boards"
+    },
+    {
+      "reference": "21 CFR 11",
+      "covers": "Electronic records and electronic signatures"
+    },
+    {
+      "reference": "ICH E2A",
+      "covers": "Clinical safety data management: definitions and standards for expedited reporting"
+    },
+    {
+      "reference": "ICH E2F",
+      "covers": "Development safety update report"
+    },
+    {
+      "reference": "ICH E3",
+      "covers": "Structure and content of clinical study reports"
+    },
+    {
+      "reference": "ICH E6(R3)",
+      "covers": "Good clinical practice, current revision"
+    },
+    {
+      "reference": "ICH E8(R1)",
+      "covers": "General considerations for clinical studies"
+    },
+    {
+      "reference": "ICH E9",
+      "covers": "Statistical principles for clinical trials"
+    },
+    {
+      "reference": "ICH E9(R1)",
+      "covers": "Addendum on estimands and sensitivity analysis"
+    },
+    {
+      "reference": "ICH E14",
+      "covers": "Clinical evaluation of QT/QTc interval prolongation; concentration-QT analysis can stand in for a thorough QT study"
+    },
+    {
+      "reference": "ICH M3(R2)",
+      "covers": "Nonclinical safety studies for the conduct of human clinical trials: duration of dosing, women of childbearing potential"
+    },
+    {
+      "reference": "ICH S2(R1)",
+      "covers": "Genotoxicity testing"
+    },
+    {
+      "reference": "ICH S7A",
+      "covers": "Safety pharmacology studies"
+    },
+    {
+      "reference": "ICH S7B",
+      "covers": "Nonclinical evaluation of delayed ventricular repolarization (hERG)"
+    },
+    {
+      "reference": "ICH S9",
+      "covers": "Nonclinical evaluation for anticancer pharmaceuticals; starting dose in patients with advanced cancer only"
+    },
+    {
+      "reference": "ICH Q1A(R2)",
+      "covers": "Stability testing of new drug substances and products"
+    },
+    {
+      "reference": "Regulation (EU) 536/2014",
+      "covers": "EU Clinical Trials Regulation: application through CTIS; Article 42 SUSAR reporting to EudraVigilance; Article 43 annual safety report"
+    },
+    {
+      "reference": "EMEA/CHMP/SWP/28367/07",
+      "covers": "EMA guideline on strategies to identify and mitigate risks for first-in-human and early clinical trials (Rev. 1)"
+    },
+    {
+      "reference": "EMA/CHMP/205/95",
+      "covers": "EMA guideline on the clinical evaluation of anticancer medicinal products"
+    }
+  ]
+}

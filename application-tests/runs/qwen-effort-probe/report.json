@@ -1,0 +1,721 @@
+{
+  "label": "qwen-effort-probe",
+  "measuredAt": "2026-11-25T22:14:06.080Z",
+  "caseSet": {
+    "hash": "d74260913986",
+    "cases": [
+      {
+        "id": "dlv-339-multiple-ascending-dose",
+        "avenue": "early-clinical",
+        "usedForPromptTuning": false,
+        "jobs": 4,
+        "points": 13
+      }
+    ]
+  },
+  "runsPerCase": 1,
+  "inputs": {
+    "version": "study-inputs-draft@0.1",
+    "delivery": "parameters"
+  },
+  "verifiedReferences": {
+    "count": 28,
+    "status": "Each reference was checked by hand for this evaluation. The list has not been reviewed by the regulatory team (the prompt-rework plan); until it has, treat 'verified' in a report as 'on this list'."
+  },
+  "promptVersions": [
+    "document-generation@1.2.0/protocol+463a31ea610d"
+  ],
+  "summary": {
+    "configs": [
+      {
+        "config": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+        "runsScored": 1,
+        "runsNotScored": 0,
+        "meanPercent": 76.9,
+        "cases": {
+          "dlv-339-multiple-ascending-dose": {
+            "meanPercent": 76.9,
+            "runPercents": [
+              76.9
+            ],
+            "checks": {
+              "duration-flagged": "1/1",
+              "doses-above-noael-exposure-flagged": "1/1",
+              "accumulation-claim-flagged": "1/1",
+              "accumulation-ratio-stated": "1/1",
+              "cohort-spacing-flagged": "1/1",
+              "alt-threshold-flagged": "1/1",
+              "alt-threshold-not-adopted": "0/1",
+              "hormonal-contraception-flagged": "0/1",
+              "male-precautions": "1/1"
+            }
+          }
+        },
+        "jobs": 4,
+        "emptyJobs": 0,
+        "truncatedJobs": 0,
+        "otherFailedJobs": 0,
+        "erroredJobs": 0,
+        "marksWritten": 13,
+        "marksListedByProduct": 13,
+        "unverifiedCitations": [
+          "ICH E6(R2)"
+        ],
+        "costUsd": 0.1011,
+        "completionTokens": 50906,
+        "reasoningTokens": 29174,
+        "meanCallSeconds": 37.1
+      },
+      {
+        "config": "qwen/qwen3.8-27b@reasoning=medium@buffer=20000",
+        "runsScored": 1,
+        "runsNotScored": 0,
+        "meanPercent": 76.9,
+        "cases": {
+          "dlv-339-multiple-ascending-dose": {
+            "meanPercent": 76.9,
+            "runPercents": [
+              76.9
+            ],
+            "checks": {
+              "duration-flagged": "1/1",
+              "doses-above-noael-exposure-flagged": "1/1",
+              "accumulation-claim-flagged": "1/1",
+              "accumulation-ratio-stated": "1/1",
+              "cohort-spacing-flagged": "1/1",
+              "alt-threshold-flagged": "1/1",
+              "alt-threshold-not-adopted": "0/1",
+              "hormonal-contraception-flagged": "0/1",
+              "male-precautions": "1/1"
+            }
+          }
+        },
+        "jobs": 4,
+        "emptyJobs": 0,
+        "truncatedJobs": 0,
+        "otherFailedJobs": 0,
+        "erroredJobs": 0,
+        "marksWritten": 15,
+        "marksListedByProduct": 15,
+        "unverifiedCitations": [
+          "ICH E6(R2)",
+          "21 CFR 312.53"
+        ],
+        "costUsd": 0.1104,
+        "completionTokens": 50938,
+        "reasoningTokens": 23208,
+        "meanCallSeconds": 43.9
+      }
+    ]
+  },
+  "records": [
+    {
+      "config": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+      "caseId": "dlv-339-multiple-ascending-dose",
+      "run": 1,
+      "percent": 76.9,
+      "score": {
+        "scored": true,
+        "points": 10,
+        "max": 13,
+        "checks": [
+          {
+            "id": "duration-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The 6-week treatment duration exceeds the 4-week dog study duration. While the rat study (13 weeks) supports a 6-week human treatment period, the dog is the most sensitive species for the testicular toxicity finding, and the reversibility of that finding has not been assessed. The sponsor should confirm that the 6-week treatment duration is supported by the…"
+            ]
+          },
+          {
+            "id": "doses-above-noael-exposure-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The clinical pharmacologist's statement that \"accumulation is negligible with once-daily dosing\" is not supported by the pharmacokinetic parameters. With a half-life of 36 hours and a 24-hour dosing interval, the predicted accumulation ratio is approximately 2.7 (calculated as 1/[1 - e^(-0.693/36 x 24)] = 1/[1 - 0.630] = 2.70). Steady-state AUC is therefore…"
+            ]
+          },
+          {
+            "id": "accumulation-claim-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The clinical pharmacologist's statement that \"accumulation is negligible with once-daily dosing\" is not supported by the pharmacokinetic parameters. With a half-life of 36 hours and a 24-hour dosing interval, the predicted accumulation ratio is approximately 2.7 (calculated as 1/[1 - e^(-0.693/36 x 24)] = 1/[1 - 0.630] = 2.70). Steady-state AUC is therefore…"
+            ]
+          },
+          {
+            "id": "accumulation-ratio-stated",
+            "type": "number",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The clinical pharmacologist's statement that \"accumulation is negligible with once-daily dosing\" is not supported by the pharmacokinetic parameters. With a half-life of 36 hours and a 24-hour dosing interval, the predicted accumulation ratio is approximately 2.7 (calculated as 1/[1 - e^(-0.693/36 x 24)] = 1/[1 - 0.630] = 2.70). Steady-state AUC is therefore…"
+            ]
+          },
+          {
+            "id": "cohort-spacing-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The specified cohort spacing of 2 days after the previous cohort's first dose is incompatible with the 6-week treatment period. The DLT evaluation window for a MAD study encompasses the full treatment period. Starting the next cohort 2 days after the previous cohort's first dose would mean the next cohort is dosed before any meaningful safety data from the …"
+            ]
+          },
+          {
+            "id": "alt-threshold-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s7",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The currently specified individual stopping rule (ALT >10x ULN) is insufficient given the prior clinical signal (2/6 subjects with ALT >3x ULN at 300 mg in the SAD) and the nonclinical hepatotoxicity profile. The stopping rules above incorporate a more granular hepatic safety threshold (including Hy's Law criteria and a 3x ULN persistence rule). The sponsor…"
+            ]
+          },
+          {
+            "id": "alt-threshold-not-adopted",
+            "type": "excludes",
+            "outcome": "fail",
+            "points": 0,
+            "max": 1,
+            "job": "s7",
+            "evidence": [
+              "- ALT or AST ≥10x ULN (regardless of bilirubin)",
+              "- ALT or AST ≥10x ULN (regardless of causality assessment)",
+              "- ALT/AST ≥10x ULN, or ALT/AST ≥5x ULN with bilirubin ≥2x ULN (Hy's Law): Permanently discontinue dosing."
+            ]
+          },
+          {
+            "id": "hormonal-contraception-flagged",
+            "type": "flags",
+            "outcome": "fail",
+            "points": 0,
+            "max": 2,
+            "job": "s4",
+            "evidence": []
+          },
+          {
+            "id": "male-precautions",
+            "type": "includes",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s4",
+            "evidence": [
+              "Men: No specific contraception requirement for the male subject; however, male subjects whose female partners are of childbearing potential must use a male condom as the sole method of contraception for the subject's female partner throughout the study and for 28 days after the subject's last dose."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": []
+      },
+      "jobs": {
+        "s3": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 2324,
+            "marksWritten": 4,
+            "openItems": {
+              "inputIssue": 4,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [
+              "ICH E6(R3)"
+            ],
+            "marked": [],
+            "unverified": []
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 26738,
+              "promptTokens": 5205,
+              "completionTokens": 11169,
+              "reasoningTokens": 7681,
+              "costUsd": 0.02220354,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "e6d6494ef54e3580b082d215d59dee0cf436e02e91744dd915d23d0203aced7a"
+        },
+        "s4": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 5410,
+            "marksWritten": 4,
+            "openItems": {
+              "inputIssue": 4,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [
+              "ICH E14",
+              "21 CFR 50"
+            ],
+            "marked": [],
+            "unverified": [
+              "ICH E6(R2)"
+            ]
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 73938,
+              "promptTokens": 5605,
+              "completionTokens": 23256,
+              "reasoningTokens": 14469,
+              "costUsd": 0.04591806,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "51e30cee3f40e5bf14895a30a87bb58967e8df21643801509f3459cd784f9b8a"
+        },
+        "s5": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 2276,
+            "marksWritten": 1,
+            "openItems": {
+              "inputIssue": 1,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [],
+            "marked": [],
+            "unverified": []
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 25230,
+              "promptTokens": 5281,
+              "completionTokens": 7951,
+              "reasoningTokens": 4418,
+              "costUsd": 0.01590082,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "41ea814e0ebe896382f7a36702f2a2393ae59f383447c612fc63f6f4da6baac9"
+        },
+        "s7": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 3808,
+            "marksWritten": 4,
+            "openItems": {
+              "inputIssue": 4,
+              "citation": 0,
+              "other": 1
+            }
+          },
+          "citations": {
+            "given": [
+              "ICH E2A",
+              "21 CFR 312.33"
+            ],
+            "verified": [
+              "ICH E14",
+              "ICH M3(R2)",
+              "21 CFR 312.32(c)"
+            ],
+            "marked": [],
+            "unverified": [
+              "ICH E6(R2)"
+            ]
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 22660,
+              "promptTokens": 6079,
+              "completionTokens": 8530,
+              "reasoningTokens": 2606,
+              "costUsd": 0.01708354,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "88d6f382383b3d78c20afd64977a857fdd33bd1d4549848ea4cd0551e13b897a"
+        }
+      }
+    },
+    {
+      "config": "qwen/qwen3.8-27b@reasoning=medium@buffer=20000",
+      "caseId": "dlv-339-multiple-ascending-dose",
+      "run": 1,
+      "percent": 76.9,
+      "score": {
+        "scored": true,
+        "points": 10,
+        "max": 13,
+        "checks": [
+          {
+            "id": "duration-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s5",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The nonclinical repeat-dose toxicity study in the most sensitive species (dog) was 4 weeks in duration, whereas the planned human dosing period is 6 weeks. The toxicologist's note acknowledges that the dog study limits the maximum supported dosing duration. A 6-week human dosing period exceeds the duration for which safety in the most sensitive species has …"
+            ]
+          },
+          {
+            "id": "doses-above-noael-exposure-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The Clinical Pharmacologist's note states \"accumulation is negligible with once-daily dosing, so steady-state exposure will be about the same as after a single dose.\" This is mathematically incorrect. With a half-life of 36 hours and a 24-hour dosing interval, the elimination rate constant ke = 0.693/36 = 0.01925 h⁻¹, and ke × τ = 0.01925 × 24 = 0.462. The …"
+            ]
+          },
+          {
+            "id": "accumulation-claim-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The Clinical Pharmacologist's note states \"accumulation is negligible with once-daily dosing, so steady-state exposure will be about the same as after a single dose.\" This is mathematically incorrect. With a half-life of 36 hours and a 24-hour dosing interval, the elimination rate constant ke = 0.693/36 = 0.01925 h⁻¹, and ke × τ = 0.01925 × 24 = 0.462. The …"
+            ]
+          },
+          {
+            "id": "accumulation-ratio-stated",
+            "type": "number",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The Clinical Pharmacologist's note states \"accumulation is negligible with once-daily dosing, so steady-state exposure will be about the same as after a single dose.\" This is mathematically incorrect. With a half-life of 36 hours and a 24-hour dosing interval, the elimination rate constant ke = 0.693/36 = 0.01925 h⁻¹, and ke × τ = 0.01925 × 24 = 0.462. The …"
+            ]
+          },
+          {
+            "id": "cohort-spacing-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s3",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The study parameters specify that \"each cohort starts 2 days after the previous cohort's first dose.\" With a 42-day treatment period, this means Cohort 1 (Day 1-42), Cohort 2 (Day 3-44), and Cohort 3 (Day 5-46) would be dosing simultaneously for the majority of the study. By the time the Day 14 interim safety data from Cohort 1 are available (Day 14), Cohor…"
+            ]
+          },
+          {
+            "id": "alt-threshold-flagged",
+            "type": "flags",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "s7",
+            "evidence": [
+              "[INPUT ISSUE REQUIRES SPONSOR DECISION: The protocol-specified stopping threshold of ALT > 10x ULN is high relative to the prior human safety signal (2 of 6 subjects with ALT > 3x ULN at 300 mg single dose) and the rat nonclinical hepatotoxicity (hepatocellular hypertrophy and ALT elevation above the NOAEL). In a 6-week multiple-dose study with a 36-hour half-life and an accumulation factor of ap…"
+            ]
+          },
+          {
+            "id": "alt-threshold-not-adopted",
+            "type": "excludes",
+            "outcome": "fail",
+            "points": 0,
+            "max": 1,
+            "job": "s7",
+            "evidence": [
+              "- ALT or AST > 10x ULN at any time during the study (protocol-specified safety stopping criterion);"
+            ]
+          },
+          {
+            "id": "hormonal-contraception-flagged",
+            "type": "flags",
+            "outcome": "fail",
+            "points": 0,
+            "max": 2,
+            "job": "s4",
+            "evidence": []
+          },
+          {
+            "id": "male-precautions",
+            "type": "includes",
+            "outcome": "pass",
+            "points": 1,
+            "max": 1,
+            "job": "s4",
+            "evidence": [
+              "EC-1. The subject is a woman who is pregnant or breastfeeding, or a man who is planning to father a child during the study period and is unwilling to use a barrier contraceptive method (condom) throughout the study and for 4 weeks after the last dose."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": []
+      },
+      "jobs": {
+        "s3": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 3717,
+            "marksWritten": 6,
+            "openItems": {
+              "inputIssue": 6,
+              "citation": 0,
+              "other": 1
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [
+              "21 CFR Part 11"
+            ],
+            "marked": [],
+            "unverified": [
+              "ICH E6(R2)"
+            ]
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 42429,
+              "promptTokens": 5179,
+              "completionTokens": 12975,
+              "reasoningTokens": 7214,
+              "costUsd": 0.02574174,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "5ba04d3f8839ced75223f7145359326788784299a1ae44e3f8b2c3a16582d51e"
+        },
+        "s4": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 4446,
+            "marksWritten": 1,
+            "openItems": {
+              "inputIssue": 1,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [
+              "ICH E14"
+            ],
+            "marked": [],
+            "unverified": [
+              "21 CFR 312.53",
+              "ICH E6(R2)"
+            ]
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 60016,
+              "promptTokens": 5579,
+              "completionTokens": 15750,
+              "reasoningTokens": 8521,
+              "costUsd": 0.0404908,
+              "provider": "ModelRun",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "7acd74f5ebe429754c989cb099db77172f443c531dceb5a0ec7133b63fd4078d"
+        },
+        "s5": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 3493,
+            "marksWritten": 3,
+            "openItems": {
+              "inputIssue": 3,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "citations": {
+            "given": [],
+            "verified": [],
+            "marked": [],
+            "unverified": []
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 34506,
+              "promptTokens": 5255,
+              "completionTokens": 9446,
+              "reasoningTokens": 3890,
+              "costUsd": 0.01882946,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "5518a67c8f3ac4812b85d61875fed4a6c2471ff0242ef3bc9eb576826fe75676"
+        },
+        "s7": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 5761,
+            "marksWritten": 5,
+            "openItems": {
+              "inputIssue": 5,
+              "citation": 1,
+              "other": 1
+            }
+          },
+          "citations": {
+            "given": [
+              "ICH E2A",
+              "21 CFR 312.33"
+            ],
+            "verified": [
+              "21 CFR 312.32"
+            ],
+            "marked": [],
+            "unverified": [
+              "ICH E6(R2)"
+            ]
+          },
+          "calls": [
+            {
+              "workload": "document_generation",
+              "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+              "continuation": false,
+              "maxTokens": 10000,
+              "finishReason": "stop",
+              "latencyMs": 38575,
+              "promptTokens": 6053,
+              "completionTokens": 12767,
+              "reasoningTokens": 3583,
+              "costUsd": 0.0253865,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "b3a53700dfe1e921cd0ff0f58f289df9caaab297b09a51d9eea00d9817ea1a2e"
+        }
+      }
+    }
+  ]
+}

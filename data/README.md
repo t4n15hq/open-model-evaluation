@@ -1,0 +1,59 @@
+# Data files
+
+JSON Lines: one JSON object per line. All synthetic.
+
+## `cases.jsonl` (6 records)
+
+The application test cases, as the runner reads them.
+
+| Field | Meaning |
+|---|---|
+| `id`, `title`, `summary`, `avenue` | What the case is. `summary` describes the planted problems. |
+| `usedForPromptTuning` | True for the one case whose problems the prompt rules were written from. |
+| `study` | Document type, disease name and the study-brief parameters. |
+| `inputs` | Nonclinical results, earlier human data and the safety plan, in the shape the study-inputs plan proposes. |
+| `quotedAdvice` | Notes from team members, some right and some wrong. |
+| `jobs` | The sections to write, or the draft to review. |
+| `checks` | The answer key: one entry per planted problem, with the patterns used to score it and, in `why`, the reasoning behind it. |
+
+## `section_job_runs.jsonl` (176 records)
+
+One record per job per run: a section written, or a review, by one model setup, inside the
+application. The request that produced each answer is not included, because it holds the
+application's internal prompts. The case in `cases.jsonl` holds everything that went into it: the
+study, the inputs, the quoted advice and which section was asked for.
+
+| Field | Meaning |
+|---|---|
+| `id` | `run set / setup / case / job / run`. |
+| `run_set` | `open-models-2026-11-25` (the main comparison), `qwen-buffer-probe` or `qwen-effort-probe`. |
+| `config`, `model` | The setup as named in the reports, for example `qwen/qwen3.8-27b@reasoning=low@buffer=20000`, and the model alone. |
+| `case_id`, `job_id`, `run`, `job_type`, `doc_type`, `section_title` | Which job. |
+| `prompt_version` | The application's prompt version for the request. |
+| `status` | `ok`, `failed` (no usable answer) or `error` (provider or network). |
+| `failure` | `empty`, `invalid_output` and so on, when not `ok`. |
+| `output` | The section text. Empty for reviews and failed jobs. |
+| `review_findings` | A review's findings as the application parsed them. |
+| `raw_answer_the_product_could_not_use` | What the model returned when the application rejected it. |
+| `checks` | The verdicts for the checks that apply to this job: `outcome`, `points`, `max`, the `evidence` text and what the check `looks_for`. A check that may be met in any of several sections appears on each of them with the same verdict. |
+| `case_run_score` | Points and maximum for the whole case in this run. |
+| `structure` | Empty, cut off, reasoning or a preamble in the answer, marks written, open items listed. |
+| `citations` | Regulatory references in the answer, sorted into given, verified, marked and unverified. |
+| `usage` | Calls, tokens (including reasoning tokens), cost in US dollars, seconds, providers. |
+
+## `chat_test_replies.jsonl` (23 records)
+
+One record per model reply in the nine OpenRouter chat exports.
+
+| Field | Meaning |
+|---|---|
+| `id`, `export_file`, `chat_title` | Which chat and which turn. |
+| `model`, `provider_setting`, `sampling`, `max_tokens` | Settings from the export. |
+| `system_prompt` | The system prompt in force (version 3 in all nine). |
+| `turn`, `user_message` | The message this reply answers. In staged chats, earlier turns are context. |
+| `reasoning` | The model's reasoning text, where the export has it. |
+| `answer` | The reply. |
+| `output_tokens`, `cost_usd`, `seconds` | From the export. |
+
+Hand scores for these chats are per case, not per reply: see `../chat-tests/scorecard.md`.
+Answers from earlier runs were pasted into the discussion and are in `../chat-tests/pasted-outputs/`.

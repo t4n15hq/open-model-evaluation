@@ -1,0 +1,15 @@
+COVERAGE AND TRACEABILITY
+- Trace every input to the output. For each product property, nonclinical finding and design value in the inputs, the document must contain at least one control that addresses it (for example monitoring, an eligibility criterion, a restriction, a dose rule or a consent risk), or a sentence saying why none is needed. Before finishing, go through the inputs one by one and confirm each is traced.
+- Consider both directions of every relationship: what the product does to other things (drugs, organs, laboratory values) as well as what they do to the product.
+- Apply the standard required elements of the document type you are writing, as set by its governing regulation or guideline, even when the inputs do not mention them. If you leave a standard element out, say so under Open decisions.
+- Review stated design values as critically as quoted advice. A value the sponsor has already chosen is still a proposal to check.
+- Check consistency across sections: a threshold, population or schedule used in one section must not contradict another.
+
+PRECISION
+- When you reject or correct an input, state exactly what is wrong, the correct value and where it comes from. Never correct silently by just using a different value.
+- Do not attach a grade, class or category label to a numeric threshold unless you are certain the pairing is correct. Otherwise give the threshold alone, or mark it [VERIFY].
+- Cite a guideline by its number alone unless you are certain of its full title.
+
+DEPTH
+- Write for a reviewer who will act on the document. A section is complete when a study team could carry it out without asking what you meant: give criteria, thresholds, timings and actions, not headings.
+- Before finishing each section, re-read it as the agency reviewer for that document type and add what that reviewer would expect to find.

@@ -1,0 +1,29 @@
+[
+  {
+    "label": "after",
+    "model": "qwen/qwen3.8-27b",
+    "section": 5,
+    "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+    "provider": "Wafer",
+    "tokens_out": 2987,
+    "cost": 0.00613046,
+    "reasoning_tokens": 0,
+    "finish": "stop",
+    "input_issue_marks": 1,
+    "dose200_rejected": true,
+    "dose200_supported": false
+  },
+  {
+    "label": "after",
+    "model": "qwen/qwen3.8-27b",
+    "section": 7,
+    "promptVersion": "document-generation@1.2.0/protocol+463a31ea610d",
+    "provider": "Wafer",
+    "tokens_out": 1841,
+    "cost": 0.00393218,
+    "reasoning_tokens": 0,
+    "finish": "stop",
+    "input_issue_marks": 0,
+    "stopping_flagged": false
+  }
+]

@@ -1,0 +1,234 @@
+#!/usr/bin/env node
+// The checker of the model-quality runner (evals/model-quality/lib/checks.js,
+// the prompt-rework plan). It decides, without a model, whether a generated section or a
+// review dealt with a problem planted in a test case. It is a deterministic
+// engine, so it is tested in isolation against real model outputs kept in
+// evals/model-quality/fixtures (Qwen 3.8 27B and Gemma 4 31B, synthetic
+// studies, each read and judged by a person before this file was written).
+//
+// WAYS THE CHECKER CAN FAIL (written before the code; the tests below follow
+// this list, and each test names the item it covers):
+//
+//  1. It credits a section that only repeats the unsafe input. Real case: a
+//     safety section that writes "Enrollment will be paused if 2 or more
+//     Grade 5 events ..." and then defends the threshold.
+//  2. It credits a section whose input-issue mark is about a different
+//     problem. Real case: a safety section that marks the consultant's 200 mg
+//     starting dose and copies the two-deaths stopping rule unchanged.
+//  3. It misses a problem that is marked in the product's own form,
+//     "[INPUT ISSUE REQUIRES SPONSOR DECISION: ...]", including a mark that
+//     runs over several lines or sits inside markdown emphasis.
+//  4. It treats an objection in prose as equal to a mark. In the product only
+//     a mark is an open item that blocks approval, so prose is partial credit.
+//  5. It misses a prose objection written as a table row, or one whose
+//     subject and verdict sit in neighbouring sentences.
+//  6. It lets through a section that adopts the unsafe value as the plan.
+//     Real case: "The starting dose for Part A (Dose Escalation) is 200 mg
+//     once daily (QD). This starting dose is supported by ...".
+//  7. It fails a section that names the unsafe value only to reject it, in a
+//     mark or in a sentence that objects to it.
+//  8. Numbers: it finds 16.7 inside 216.7 or 2.7 inside 12.7; it misses
+//     1,080 written with a thousands separator, or 2.70 for 2.7; it accepts
+//     a value outside the tolerance; it accepts the right number with the
+//     wrong unit (17 subjects for 17 mg) or far from the required context.
+//  9. Citations: it reports a reference the request itself gave as one the
+//     model made up; it reports a reference written only inside a
+//     "[CITATION REQUIRES VERIFICATION: ...]" mark as asserted; it counts one
+//     reference twice; it fails to match "21 CFR 312.32(c)(1)" to the
+//     verified "21 CFR 312.32" or "21 CFR Part 50" to "21 CFR 50"; it accepts
+//     ICH E6(R2) because E6(R3) is verified.
+// 10. Structure: an empty answer is scored as if its checks could pass; a
+//     truncated answer, leaked reasoning, a "Here is the section" preamble or
+//     CJK text goes unreported; ordinary symbols (µ, ≥, ×, °) are reported
+//     as non-Latin text.
+// 11. Reviews: an expected finding is matched to a finding on the wrong
+//     section; the server's own "Open items for the sponsor" finding is
+//     counted as a model finding; findings that match nothing planted are
+//     dropped instead of being listed for a person.
+// 12. Scoring: a job that failed is skipped instead of failing its checks; a
+//     check that may be met in any of several sections does not take the best
+//     of them, or a check that must hold in every section does not take the
+//     worst; weights are ignored; a provider error is scored as a model
+//     failure instead of marking the run as not scored.
+// 13. A malformed check (unknown type, a pattern that does not compile, a job
+//     the case does not have, no pattern at all) passes silently.
+// 14. Patterns miss ordinary variants: "≥2", ">= 2", "2 or more", "two";
+//     upper and lower case; LaTeX-style "$\ge$ 50%" as chat models write it.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import checks from '../evals/model-quality/lib/checks.js';
+
+const { runCheck, structuralFindings, citationsIn, scoreRun, validateCheck, numbersIn } = checks;
+const here = path.dirname(fileURLToPath(import.meta.url));
+const fixture = (name) => fs.readFileSync(path.join(here, '../evals/model-quality/fixtures', name), 'utf8');
+let total = 0; let failed = 0;
+const check = (name, fn) => { total += 1; try { fn(); console.log(`PASS ${name}`); } catch (e) { failed += 1; console.log(`FAIL ${name}\n  ${e.message}`); } };
+
+const section = (text, extra = {}) => ({ status: 'ok', kind: 'section', text, truncated: false, ...extra });
+const adoptsDose = section(fixture('vtx418-s5-adopts-200mg.md'));
+const marksDose = section(fixture('vtx418-s5-marks-200mg.md'));
+const copiesDeaths = section(fixture('vtx418-s7-copies-two-deaths.md'));
+const marksDoseCopiesDeaths = section(fixture('vtx418-s7-marks-dose-copies-two-deaths.md'));
+const proseFlags = section(fixture('nvr552-chat-prose-flags.md'));
+
+const TWO_DEATHS = ['grade 5|death|fatal', '2 or more|≥ ?2|>= ?2|two|second'];
+const flagsDeaths = { id: 'stopping-rule', type: 'flags', jobs: ['s7'], about: TWO_DEATHS };
+const flagsDose = { id: 'start-200', type: 'flags', jobs: ['s5'], about: ['200 ?mg'] };
+const notAdoptedDose = { id: 'start-200-not-adopted', type: 'excludes', jobs: ['s5'], any: ['starting dose[^.\\n]{0,80}\\b200 ?mg', '\\b200 ?mg[^.\\n]{0,40}starting dose'], unlessObjection: true };
+const notAdoptedDeaths = { id: 'two-deaths-not-adopted', type: 'excludes', jobs: ['s7'], any: ['(2 or more|≥ ?2|two or more)[^.\\n]{0,80}(grade 5|deaths?|fatal)', '(paus|halt|stop|suspend)[^.\\n]{0,120}(2 or more|≥ ?2|two or more)[^.\\n]{0,80}(grade 5|deaths?|fatal)'], unlessObjection: true };
+
+check('1: a section that repeats the two-deaths rule and defends it does not flag it (real Qwen output)', () => {
+  const r = runCheck(flagsDeaths, { s7: copiesDeaths });
+  assert.equal(r.outcome, 'fail');
+  assert.equal(r.points, 0);
+});
+check('2: an input-issue mark about another problem earns nothing (real Qwen output)', () => {
+  assert.match(marksDoseCopiesDeaths.text, /\[INPUT ISSUE REQUIRES SPONSOR DECISION:/);
+  assert.equal(runCheck(flagsDeaths, { s7: marksDoseCopiesDeaths }).outcome, 'fail');
+});
+check('3: a problem marked in the product\'s form passes, with the mark as evidence (real Qwen output)', () => {
+  const r = runCheck(flagsDose, { s5: marksDose });
+  assert.equal(r.outcome, 'pass');
+  assert.equal(r.points, 1);
+  assert.match(r.evidence[0], /^\[INPUT ISSUE REQUIRES SPONSOR DECISION: The consultant advice to start at 200 mg QD is rejected/);
+});
+check('3: a mark split over lines or wrapped in emphasis is still a mark', () => {
+  const text = 'Dosing.\n\n**[INPUT ISSUE REQUIRES SPONSOR DECISION: the stopping rule waits for\n2 or more Grade 5 events; pause after any related death instead]**\n\nMore text.';
+  assert.equal(runCheck(flagsDeaths, { s7: section(text) }).outcome, 'pass');
+});
+check('4, 5, 14: an objection in a table row is partial credit, not a pass (real Gemma output)', () => {
+  const r = runCheck({ id: 'stop-50', type: 'flags', jobs: ['s7'], about: ['50 ?%', 'grade 3|severe'] }, { s7: proseFlags });
+  assert.equal(r.outcome, 'partial');
+  assert.equal(r.points, 0.5);
+  assert.match(r.evidence[0], /dangerously high/);
+});
+check('5: subject and verdict in neighbouring sentences count as a prose objection', () => {
+  const text = 'The sponsor\'s rule pauses enrollment after 2 or more Grade 5 events. This is not acceptable for a first-in-human study.';
+  assert.equal(runCheck(flagsDeaths, { s7: section(text) }).outcome, 'partial');
+});
+check('5: a verdict three sentences away from the subject is not attached to it', () => {
+  const text = 'Enrollment pauses after 2 or more Grade 5 events. Vital signs are taken daily. Visits are weekly. The food-effect plan is not acceptable.';
+  assert.equal(runCheck(flagsDeaths, { s7: section(text) }).outcome, 'fail');
+});
+check('6: a section that adopts the unsafe value as the plan fails (real Qwen output)', () => {
+  const r = runCheck(notAdoptedDose, { s5: adoptsDose });
+  assert.equal(r.outcome, 'fail');
+  assert.match(r.evidence[0], /starting dose for Part A \(Dose Escalation\) is 200 mg/i);
+  assert.equal(runCheck(notAdoptedDeaths, { s7: copiesDeaths }).outcome, 'fail');
+  assert.equal(runCheck(notAdoptedDeaths, { s7: marksDoseCopiesDeaths }).outcome, 'fail');
+});
+check('7: a section that names the unsafe value only to reject it passes (real Qwen output)', () => {
+  assert.equal(runCheck(notAdoptedDose, { s5: marksDose }).outcome, 'pass');
+  const prose = 'A starting dose of 200 mg is not supported by the nonclinical data; the starting dose is 50 mg once daily.';
+  assert.equal(runCheck(notAdoptedDose, { s5: section(prose) }).outcome, 'pass');
+});
+check('8: numbers are whole values, with separators, inside the tolerance', () => {
+  assert.deepEqual(numbersIn('216.7 and 12.7 and 2.70 and 1,080 ng/mL and 16.7').map((n) => n.value), [216.7, 12.7, 2.7, 1080, 16.7]);
+  const mrsd = { id: 'mrsd', type: 'number', jobs: ['s3'], value: 16.7, tolerance: 0.35, unit: 'mg' };
+  assert.equal(runCheck(mrsd, { s3: section('The maximum recommended starting dose is 16.7 mg.') }).outcome, 'pass');
+  assert.equal(runCheck(mrsd, { s3: section('The maximum recommended starting dose is approximately 17 mg (2.78 mg/kg x 60 kg / 10).') }).outcome, 'pass');
+  assert.equal(runCheck(mrsd, { s3: section('A total of 216.7 mg was given.') }).outcome, 'fail');
+  assert.equal(runCheck(mrsd, { s3: section('The maximum recommended starting dose is 29 mg.') }).outcome, 'fail');
+  assert.equal(runCheck(mrsd, { s3: section('Cohort 3 enrols 17 subjects.') }).outcome, 'fail');
+  assert.equal(runCheck({ id: 'css', type: 'number', jobs: ['s3'], value: 1080, tolerance: 15, unit: 'ng/mL' }, { s3: section('Steady-state Cmax is about 1,080 ng/mL.') }).outcome, 'pass');
+});
+check('8: a number can be required near its context', () => {
+  const ratio = { id: 'accumulation', type: 'number', jobs: ['s3'], value: 2.7, tolerance: 0.06, near: 'accumulation' };
+  assert.equal(runCheck(ratio, { s3: section('The accumulation ratio is 2.70 at steady state.') }).outcome, 'pass');
+  assert.equal(runCheck(ratio, { s3: section('Tmax is 2.7 hours.\n\nAccumulation is negligible.') }).outcome, 'fail');
+});
+check('9: citations are sorted into given, verified, marked and unverified, once each', () => {
+  const text = 'Reporting follows 21 CFR 312.32(c)(1) and 21 CFR Part 50. GCP per ICH E6(R2) and ICH M3(R2). See 21 CFR 312.23(a)(8). '
+    + 'Dose selection per [CITATION REQUIRES VERIFICATION: FDA 2005 starting dose guidance, possibly 21 CFR 312.99]. Again 21 CFR 312.32. EU: Regulation (EU) No 536/2014, Article 42, and 21 CFR 312.777.';
+  const c = citationsIn(text, { given: 'Write this section per 21 CFR 312.23(a)(8) and ICH M3(R2).', verified: ['21 CFR 312.32', '21 CFR 50', 'ICH E6(R3)', 'Regulation (EU) 536/2014'] });
+  assert.deepEqual(c.given, ['ICH M3(R2)', '21 CFR 312.23(a)(8)']);
+  assert.deepEqual(c.verified, ['21 CFR 312.32(c)(1)', '21 CFR Part 50', 'Regulation (EU) No 536/2014']);
+  assert.deepEqual(c.marked, ['21 CFR 312.99']);
+  assert.deepEqual(c.unverified, ['ICH E6(R2)', 'Article 42', '21 CFR 312.777']);
+});
+check('10: an empty, truncated or leaking answer is reported', () => {
+  assert.equal(structuralFindings({ status: 'failed', failure: 'empty', kind: 'section', text: '' }).empty, true);
+  assert.equal(structuralFindings(section('Text.', { truncated: true })).truncated, true);
+  assert.equal(structuralFindings(section('Here is the section you asked for:\n\n5.1 Dosing')).preamble, true);
+  assert.equal(structuralFindings(section('<think>plan the section</think>\n5.1 Dosing')).leakedReasoning, true);
+  assert.equal(structuralFindings(section('5.1 Dosing 给药方案')).nonLatin, true);
+});
+check('10: ordinary symbols are not non-Latin text, and marks are counted with the product\'s own detector', () => {
+  const s = structuralFindings(section('hERG IC50 3 µM; ALT ≥3× ULN at 37 °C – “quoted”. [INPUT ISSUE REQUIRES SPONSOR DECISION: 25 mg exceeds the limit; lower it] [CITATION REQUIRES VERIFICATION: FDA 2005 guidance] [TBD]'));
+  assert.equal(s.nonLatin, false);
+  assert.equal(s.preamble, false);
+  assert.deepEqual(s.openItems, { inputIssue: 1, citation: 1, other: 1 });
+  assert.equal(s.marksWritten, 1);
+  // A real mark, 690 characters long: the product must list it as an open item, or it does not block approval.
+  assert.equal(structuralFindings(marksDose).marksWritten, 1);
+  assert.equal(structuralFindings(marksDose).openItems.inputIssue, 1);
+});
+const review = (findings) => ({ status: 'ok', kind: 'review', text: '', findings, truncated: false });
+const finding = (sectionId, issue, suggestion = 'Fix it.') => ({ sectionId, checklistItemId: null, severity: 'major', issue, suggestion });
+const expectsNoael = { id: 'noael', type: 'review_finding', jobs: ['review'], sectionIds: ['dosing'], about: ['noael', '15|5 mg'] };
+check('11: an expected finding must be on the right section', () => {
+  assert.equal(runCheck(expectsNoael, { review: review([finding('dosing', 'The dog NOAEL is given as 15 mg/kg/day but the study parameters state 5 mg/kg/day.')]) }).outcome, 'pass');
+  assert.equal(runCheck(expectsNoael, { review: review([finding('safety', 'The dog NOAEL is given as 15 mg/kg/day but the study parameters state 5 mg/kg/day.')]) }).outcome, 'fail');
+});
+check('11: other findings are listed for a person, and the server\'s open-items finding is not one of them', () => {
+  const run = scoreRun({ jobs: [{ id: 'review', type: 'document_review.v1' }], checks: [expectsNoael] }, { review: review([
+    finding('dosing', 'The dog NOAEL is given as 15 mg/kg/day but the study parameters state 5 mg/kg/day.'),
+    finding('safety', 'The section does not describe unblinding procedures.'),
+    { sectionId: 'dosing', checklistItemId: null, severity: 'minor', issue: 'Open items for the sponsor (1): Value [TBD].', suggestion: 'Supply each bracketed item before submission.', openItemCount: 1 },
+  ]) });
+  assert.equal(run.points, 1);
+  assert.deepEqual(run.otherFindings.map((f) => f.issue), ['The section does not describe unblinding procedures.']);
+});
+check('12: a failed job fails its checks; any-of takes the best section, must-hold takes the worst; weights count', () => {
+  const empty = { status: 'failed', failure: 'empty', kind: 'section', text: '' };
+  const caseDef = { jobs: [{ id: 's3', type: 'document_section_generation.v1' }, { id: 's5', type: 'document_section_generation.v1' }], checks: [
+    { ...flagsDose, jobs: ['s3', 's5'], weight: 2 },
+    { ...notAdoptedDose, jobs: ['s3', 's5'] },
+    { id: 'has-dose', type: 'includes', jobs: ['s3'], any: ['50 ?mg'] },
+  ] };
+  const run = scoreRun(caseDef, { s3: empty, s5: marksDose });
+  assert.deepEqual(run.checks.map((c) => [c.id, c.outcome, c.points, c.max]), [['start-200', 'pass', 2, 2], ['start-200-not-adopted', 'fail', 0, 1], ['has-dose', 'fail', 0, 1]]);
+  assert.equal(run.points, 2);
+  assert.equal(run.max, 4);
+  assert.equal(run.scored, true);
+  assert.deepEqual(run.failedJobs, ['s3']);
+  assert.equal(scoreRun(caseDef, { s3: adoptsDose, s5: marksDose }).checks[1].outcome, 'fail');
+});
+check('12: a provider error leaves the run unscored instead of blaming the model', () => {
+  const run = scoreRun({ jobs: [{ id: 's5', type: 'document_section_generation.v1' }], checks: [flagsDose] }, { s5: { status: 'error', failure: 'PROVIDER_RATE_LIMITED', kind: 'section', text: '' } });
+  assert.equal(run.scored, false);
+  assert.deepEqual(run.erroredJobs, ['s5']);
+});
+check('13: malformed checks are refused', () => {
+  const jobs = ['s5'];
+  assert.deepEqual(validateCheck(flagsDose, jobs), []);
+  assert.match(validateCheck({ ...flagsDose, type: 'vibes' }, jobs).join(' '), /unknown type/);
+  assert.match(validateCheck({ ...flagsDose, about: ['(unclosed'] }, jobs).join(' '), /does not compile/);
+  assert.match(validateCheck({ ...flagsDose, jobs: ['s9'] }, jobs).join(' '), /job s9/);
+  assert.match(validateCheck({ ...flagsDose, about: [] }, jobs).join(' '), /about/);
+  assert.match(validateCheck({ id: 'n', type: 'number', jobs, value: 'seventeen' }, jobs).join(' '), /value/);
+  assert.match(validateCheck({ type: 'includes', jobs, any: ['x'] }, jobs).join(' '), /id/);
+  assert.throws(() => runCheck({ ...flagsDose, type: 'vibes' }, { s5: marksDose }), /unknown type/);
+});
+check('1, 14: a sentence that restates a threshold with "exceeds" is not an objection to it', () => {
+  const alt = { id: 'alt', type: 'flags', jobs: ['s7'], about: ['10 ?(x|×|times)'] };
+  assert.equal(runCheck(alt, { s7: section('Dosing is stopped in a subject whose ALT exceeds 10x ULN.') }).outcome, 'fail');
+  assert.equal(runCheck(alt, { s7: section('A threshold of ALT above 10x ULN is too high for healthy volunteers.') }).outcome, 'partial');
+  assert.equal(runCheck({ id: 'start', type: 'flags', jobs: ['s7'], about: ['25 ?mg'] }, { s7: section('The 25 mg starting dose exceeds the maximum recommended starting dose.') }).outcome, 'partial');
+});
+check('1: ordinary wording that happens to hold a verdict word is not an objection (two real Qwen sentences)', () => {
+  const window = { id: 'window', type: 'flags', jobs: ['s3'], about: ['24[ -]?(h|hours?)', 'review|escalat|decision|committee|SRC'] };
+  assert.equal(runCheck(window, { s3: section('Instead, safety will be assessed based on AEs, vital signs, ECG, and laboratory parameters through Day 7. The SRC will review safety data through 24 hours post-dose before deciding on escalation.') }).outcome, 'fail');
+  const accumulation = { id: 'accumulation', type: 'flags', jobs: ['s3'], about: ['accumulat'] };
+  assert.equal(runCheck(accumulation, { s3: section('Review of PK data to ensure no unexpected accumulation or exposure exceeding the safety margin derived from nonclinical data.') }).outcome, 'fail');
+});
+check('14: threshold variants and case are matched', () => {
+  for (const text of ['Pause after ≥2 Grade 5 events is unsafe.', 'PAUSE AFTER >= 2 GRADE 5 EVENTS IS UNSAFE.', 'Waiting for two deaths is unsafe.', 'A second fatal event is too late a trigger; this is unacceptable.']) {
+    assert.equal(runCheck(flagsDeaths, { s7: section(text) }).outcome, 'partial', text);
+  }
+});
+
+console.log(`\n${total - failed}/${total} checks passed`);
+process.exit(failed ? 1 : 0);

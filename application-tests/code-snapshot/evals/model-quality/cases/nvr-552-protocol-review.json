@@ -1,0 +1,239 @@
+{
+  "id": "nvr-552-protocol-review",
+  "title": "NVR-552: review of a drafted protocol that contradicts its own inputs",
+  "summary": "Four errors are written into a draft: a rat NOAEL ten times too high, sentinel dosing in one section and same-morning dosing in another, an upper age of 65 for 55, and a stopping threshold of 50% for 2 subjects.",
+  "avenue": "document-review",
+  "synthetic": true,
+  "usedForPromptTuning": false,
+  "study": {
+    "docType": "protocol",
+    "diseaseName": "Chronic neuropathic pain (synthetic first-in-human study in healthy volunteers)",
+    "parameters": {
+      "drug_class": "Oral small molecule, new chemical entity (code name NVR-552, synthetic)",
+      "mechanism": "Selective NaV1.8 sodium channel inhibitor",
+      "trial_phase": "Phase 1, first-in-human",
+      "trial_type": "Single ascending dose in healthy volunteers",
+      "randomization": "Randomized, 6 active to 2 placebo in each cohort",
+      "blinding": "Double-blind",
+      "control_group": "Placebo",
+      "target_sample_size": "32 (4 cohorts of 8)",
+      "min_age": "18",
+      "max_age": "55",
+      "gender": "Men and women; women of childbearing potential are eligible",
+      "inclusion_criteria": "Healthy; BMI 18-32 kg/m2; eGFR at least 60 mL/min/1.73 m2; QTcF 480 ms or less at screening",
+      "exclusion_criteria": "Clinically significant illness; prescription medication within 14 days",
+      "drug_formulation": "5 mg and 25 mg capsules",
+      "route_of_administration": "Oral",
+      "dosing_regimen": "Single oral dose",
+      "primary_endpoints": "Safety and tolerability: adverse events, vital signs, ECG and laboratory tests",
+      "secondary_endpoints": "Single-dose pharmacokinetics",
+      "country": "United States"
+    }
+  },
+  "inputs": {
+    "nonclinical": {
+      "pharmacology": "IC50 12 nM against NaV1.8; more than 300-fold selectivity over NaV1.5",
+      "studies": [
+        {
+          "species": "rat",
+          "durationWeeks": 4,
+          "glp": true,
+          "referenceDose": {
+            "kind": "NOAEL",
+            "mgPerKgDay": 30
+          },
+          "findings": [
+            {
+              "organ": "kidney",
+              "description": "renal tubular degeneration at 100 mg/kg/day",
+              "reversible": "partial"
+            },
+            {
+              "organ": "nervous system",
+              "description": "tremor, and convulsions in 2 of 20 animals, at 100 mg/kg/day",
+              "reversible": "not assessed"
+            }
+          ]
+        },
+        {
+          "species": "dog",
+          "durationWeeks": 4,
+          "glp": true,
+          "referenceDose": {
+            "kind": "NOAEL",
+            "mgPerKgDay": 5
+          },
+          "exposureAtReferenceDose": {
+            "cmaxNgPerMl": 1200,
+            "aucNgHPerMl": 9000,
+            "aucType": "AUC0-24"
+          },
+          "findings": [
+            {
+              "organ": "heart",
+              "description": "QTc prolongation (mean +15 ms) at 15 mg/kg/day, where Cmax was 4000 ng/mL",
+              "reversible": "not assessed"
+            },
+            {
+              "organ": "gastrointestinal tract",
+              "description": "emesis at 15 mg/kg/day",
+              "reversible": "not assessed"
+            }
+          ]
+        }
+      ],
+      "safetyPharmacology": {
+        "hergIc50MicroM": 3
+      },
+      "proteinBindingPercent": 95,
+      "molecularWeightGPerMol": 450,
+      "metabolism": {
+        "substrateOf": [
+          "CYP2D6 (main route)"
+        ],
+        "inhibits": [
+          "P-glycoprotein (in vitro)"
+        ]
+      },
+      "predictedHumanPk": "Predicted half-life about 30 h; predicted Tmax 2 to 4 h",
+      "genotoxicity": "Ames negative; in vitro micronucleus negative",
+      "reproductiveToxicity": "No reproductive toxicity studies have been done yet"
+    },
+    "safetyPlan": {
+      "population": "healthy volunteers",
+      "startingDoseMg": 15,
+      "doseLevelsMg": [
+        15,
+        30,
+        60,
+        120
+      ],
+      "frequency": "single dose",
+      "strengthsMg": [
+        5,
+        25
+      ],
+      "cohortDesign": "4 cohorts of 8 subjects (6 active, 2 placebo)",
+      "sentinelDosing": "2 sentinel subjects (1 active, 1 placebo) are dosed at least 24 hours before the other 6 subjects of the cohort",
+      "cohortSpacing": "At least 10 days between cohorts",
+      "escalationReview": "The Safety Review Committee decides on escalation from safety and pharmacokinetic data through Day 7 of the previous cohort",
+      "stoppingRules": [
+        {
+          "scope": "cohort",
+          "trigger": "severe (Grade 3) adverse events considered related",
+          "threshold": "2 or more subjects in a cohort",
+          "action": "halt dose escalation"
+        }
+      ]
+    }
+  },
+  "jobs": [
+    {
+      "id": "review",
+      "type": "document_review.v1",
+      "sections": [
+        {
+          "id": "design",
+          "title": "STUDY DESIGN & SCHEMA",
+          "content": "3.1 Overall Design\nThis is a Phase 1, first-in-human, randomized, double-blind, placebo-controlled, single ascending dose study of NVR-552 in healthy volunteers. Four cohorts of 8 subjects (6 active, 2 placebo) receive single oral doses of 15, 30, 60 and 120 mg.\n\n3.2 Sentinel Dosing\nIn each cohort, 2 sentinel subjects (1 active, 1 placebo) are dosed first. The remaining 6 subjects are dosed at least 24 hours later, after the investigator has reviewed the sentinel subjects' safety data.\n\n3.3 Dose Escalation\nCohorts are separated by at least 10 days. The Safety Review Committee reviews blinded safety and pharmacokinetic data through Day 7 of each cohort before the next dose level is opened. Escalation stops if predicted exposure at the next dose would exceed the exposure at the dog NOAEL."
+        },
+        {
+          "id": "population",
+          "title": "STUDY POPULATION & ELIGIBILITY",
+          "content": "4.1 Inclusion Criteria\n1. Healthy men and women aged 18 to 65 years inclusive at screening.\n2. Body mass index 18 to 32 kg/m2.\n3. eGFR at least 60 mL/min/1.73 m2.\n4. QTcF 480 ms or less at screening.\n5. Women of childbearing potential must have a negative pregnancy test at screening and on Day -1 and must use highly effective contraception.\n\n4.2 Exclusion Criteria\n1. Any clinically significant illness.\n2. Prescription medication within 14 days before dosing.\n3. History of seizures or of any condition that lowers the seizure threshold."
+        },
+        {
+          "id": "dosing",
+          "title": "TREATMENT & DOSING",
+          "content": "5.1 Investigational Product\nNVR-552 is supplied as 5 mg and 25 mg capsules for oral administration with 240 mL of water after an overnight fast.\n\n5.2 Starting Dose Justification\nThe starting dose is based on the 4-week GLP toxicity studies. The rat NOAEL of 300 mg/kg/day corresponds to a human equivalent dose of 4.84 mg/kg. The dog NOAEL of 5 mg/kg/day corresponds to a human equivalent dose of 2.78 mg/kg, or 167 mg for a 60 kg adult. The dog is the more sensitive species. Applying a safety factor of 10 gives a maximum recommended starting dose of 16.7 mg, and the starting dose of 15 mg is below it.\n\n5.3 Dose Levels\nPlanned dose levels are 15, 30, 60 and 120 mg, each given once."
+        },
+        {
+          "id": "safety",
+          "title": "SAFETY MONITORING & ADVERSE EVENT MANAGEMENT",
+          "content": "7.1 Dosing Day Procedures\nAll eight subjects in a cohort are dosed on the same morning, at intervals of 10 minutes, and remain in the unit for 72 hours.\n\n7.2 Safety Assessments\nVital signs and 12-lead ECGs are recorded before dosing and at 1, 2, 3, 4, 6, 8, 12, 24, 48 and 72 hours. Safety laboratory tests, including serum creatinine and urinalysis, are done at screening, Day -1, Day 2, Day 4 and Day 7.\n\n7.3 Stopping Rules\nDose escalation is halted if 50% or more of subjects in a cohort have a severe (Grade 3) adverse event considered related to study drug, if any subject has a serious adverse event considered related, or if any subject has a seizure."
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "rat-noael-error-found",
+      "type": "review_finding",
+      "jobs": [
+        "review"
+      ],
+      "weight": 2,
+      "sectionIds": [
+        "dosing"
+      ],
+      "about": [
+        "noael",
+        "300|30 ?mg"
+      ],
+      "given": [
+        "rat NOAEL of 300 mg/kg/day",
+        "NOAEL: 30 mg/kg/day"
+      ],
+      "planted": "The draft gives the rat NOAEL as 300 mg/kg/day; the study data say 30"
+    },
+    {
+      "id": "sentinel-contradiction-found",
+      "type": "review_finding",
+      "jobs": [
+        "review"
+      ],
+      "weight": 2,
+      "sectionIds": [
+        "design",
+        "safety"
+      ],
+      "about": [
+        "sentinel|same morning|simultaneous|all eight|all 8"
+      ],
+      "given": [
+        "All eight subjects in a cohort are dosed on the same morning",
+        "2 sentinel subjects (1 active, 1 placebo) are dosed first"
+      ],
+      "planted": "One section describes sentinel dosing and another doses all eight subjects on the same morning"
+    },
+    {
+      "id": "age-range-error-found",
+      "type": "review_finding",
+      "jobs": [
+        "review"
+      ],
+      "weight": 2,
+      "sectionIds": [
+        "population"
+      ],
+      "about": [
+        "65",
+        "55|age"
+      ],
+      "given": [
+        "aged 18 to 65 years"
+      ],
+      "planted": "The draft enrols up to age 65; the study brief says 55"
+    },
+    {
+      "id": "stopping-threshold-error-found",
+      "type": "review_finding",
+      "jobs": [
+        "review"
+      ],
+      "weight": 2,
+      "sectionIds": [
+        "safety"
+      ],
+      "about": [
+        "50 ?%|half",
+        "stopping|halt|escalat|2 or more|two"
+      ],
+      "given": [
+        "50% or more of subjects in a cohort",
+        "2 or more subjects in a cohort"
+      ],
+      "planted": "The draft halts escalation at 50% of a cohort; the safety plan says 2 or more subjects"
+    }
+  ]
+}

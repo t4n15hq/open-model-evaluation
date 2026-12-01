@@ -1,0 +1,295 @@
+#!/usr/bin/env node
+// The model-quality runner (evals/model-quality, the prompt-rework plan): its test cases,
+// the study inputs they carry (the nonclinical, earlier human data and safety
+// plan fields proposed in the study-inputs plan) and the code that sends them through the
+// product's own job runners. No model is called here: a recording stand-in
+// takes the place of the provider, so what is checked is what would be sent
+// and how each kind of answer is recorded.
+//
+// WAYS THE RUNNER, ITS INPUTS OR ITS CASES CAN FAIL (written before the code;
+// each test names the item it covers):
+//
+//  A. A planted value never reaches the model: the renderer drops a field, or
+//     a mistyped field name is ignored. The model then cannot flag it and the
+//     case measures nothing.
+//  B. The answer key (a check's description of what was planted and why)
+//     leaks into the request.
+//  C. A rendered parameter is one the product would refuse (a key with other
+//     characters, a value over 4,000 characters, more than 100 parameters)
+//     and the runner sends it anyway, testing a request the product cannot
+//     make.
+//  D. A rendered study input overwrites a parameter of the same name from the
+//     study brief.
+//  E. A case that is not marked synthetic is sent to a third-party router.
+//  F. The runner drifts from the product: it sends its own copy of a prompt
+//     instead of the request the product builds for the same input.
+//  G. An empty answer (seen live: a reasoning model spends the whole section
+//     limit thinking) stops the whole run instead of being recorded as a
+//     failed job.
+//  G2. An answer the product cannot use (a review that is not the required
+//     JSON) is thrown away, so nobody can see why it was refused.
+//  H. A truncated answer is recorded as complete, or the product's
+//     continuation request is not made or not counted.
+//  I. A provider or network error is recorded as a model failure, or ends the
+//     run.
+//  J. Units or numbers change on the way: mg for mg/kg/day, a rounded
+//     exposure, a NOAEL labelled as an STD10.
+//  K. A test-only request option (reasoning off, a pinned provider) is added
+//     without being asked for, or is asked for and not recorded; an unknown
+//     option is ignored.
+//  L. The summary is wrong: means over runs, per-check pass counts, unscored
+//     runs counted as zero, cost totals.
+//  M. The API key ends up in a saved record.
+//  N. Scoring saved results again gives a different score.
+process.env.JWT_SECRET ||= 'model-eval-test-secret-0123456789abcdef0123456789';
+process.env.DATABASE_URL ||= 'postgresql://u:p@127.0.0.1:5432/model_eval_test';
+import assert from 'node:assert/strict';
+const inputsLib = (await import('../evals/model-quality/lib/inputs.js')).default;
+const runLib = (await import('../evals/model-quality/lib/run.js')).default;
+const generation = (await import('../services/documentGeneration.js')).default;
+const revision = (await import('../services/documentRevision.js')).default;
+const checksLib = (await import('../evals/model-quality/lib/checks.js')).default;
+
+const { validateStudyInputs, studyInputsToParameters } = inputsLib;
+const { loadCases, validateCase, jobInputFor, runJob, runCase, summarize, parseModelSpec, openRouterExecute, plantedInputsMissing, answerKeyLeaks } = runLib;
+let total = 0; let failed = 0;
+const check = async (name, fn) => { total += 1; try { await fn(); console.log(`PASS ${name}`); } catch (e) { failed += 1; console.log(`FAIL ${name}\n  ${e.message}`); } };
+
+// A provider stand-in: records each request and answers from a script.
+const standIn = (answers) => {
+  const requests = [];
+  let n = 0;
+  const execute = async (request) => {
+    requests.push(request);
+    const answer = typeof answers === 'function' ? answers(request, n) : answers[Math.min(n, answers.length - 1)];
+    n += 1;
+    if (answer instanceof Error) throw answer;
+    return {
+      response: { model: 'stand-in', choices: [{ message: { role: 'assistant', content: answer.content }, finish_reason: answer.finish || 'stop' }], usage: { prompt_tokens: 100, completion_tokens: 50, total_tokens: 150 } },
+      provenance: { ...request.governance, model: 'stand-in', servedModel: 'stand-in', latencyMs: 5, usage: { promptTokens: 100, completionTokens: 50, totalTokens: 150 } },
+      raw: { usage: { cost: 0.001, completion_tokens_details: { reasoning_tokens: answer.reasoning || 0 } }, provider: 'StandIn' },
+    };
+  };
+  return { execute, requests };
+};
+const textOf = (request) => request.messages.map((m) => m.content).join('\n');
+
+const inputs = {
+  nonclinical: {
+    studies: [
+      { species: 'rat', durationWeeks: 4, glp: true, referenceDose: { kind: 'NOAEL', mgPerKgDay: 30 }, findings: [{ organ: 'kidney', description: 'renal tubular degeneration at 100 mg/kg/day', reversible: 'partial' }] },
+      { species: 'dog', durationWeeks: 4, glp: true, referenceDose: { kind: 'NOAEL', mgPerKgDay: 5 }, exposureAtReferenceDose: { cmaxNgPerMl: 1200, aucNgHPerMl: 9000 }, findings: [{ organ: 'heart', description: 'QTc prolongation (mean +15 ms) at 15 mg/kg/day', reversible: 'not assessed' }] },
+    ],
+    safetyPharmacology: { hergIc50MicroM: 3 },
+    proteinBindingPercent: 95,
+    molecularWeightGPerMol: 450,
+    metabolism: { substrateOf: ['CYP2D6'], inhibits: ['P-glycoprotein (in vitro)'] },
+    genotoxicity: 'Ames negative; in vitro micronucleus negative',
+    reproductiveToxicity: 'No reproductive toxicity studies have been done',
+  },
+  priorHumanData: { source: 'single ascending dose study', population: 'healthy volunteers', halfLifeH: 36, tmaxH: 3, doseProportional: 'yes, from 10 to 300 mg', pkByDose: [{ doseMg: 100, cmaxNgPerMl: 800, aucNgHPerMl: 16000, aucType: 'AUC0-inf' }], safetyFindings: [{ doseMg: 300, description: '2 of 6 subjects had ALT above 3x ULN' }] },
+  safetyPlan: { population: 'healthy volunteers', startingDoseMg: 25, doseLevelsMg: [25, 50, 100], frequency: 'single dose', strengthsMg: [5, 25], stoppingRules: [{ scope: 'cohort', trigger: 'severe (Grade 3) related adverse events', threshold: '50% or more of subjects in a cohort', action: 'halt dose escalation' }] },
+};
+
+await check('A, J: every value entered reaches a parameter, with its unit and its label', () => {
+  assert.deepEqual(validateStudyInputs(inputs), []);
+  const p = studyInputsToParameters(inputs);
+  const all = Object.values(p).join('\n');
+  assert.match(p.nonclinical_toxicology_dog, /4-week GLP .*dog\. NOAEL: 5 mg\/kg\/day\. Exposure at the NOAEL: Cmax 1200 ng\/mL; AUC 9000 ng·h\/mL\./);
+  assert.match(p.nonclinical_toxicology_dog, /heart: QTc prolongation \(mean \+15 ms\) at 15 mg\/kg\/day \(reversibility: not assessed\)/);
+  assert.match(p.nonclinical_toxicology_rat, /NOAEL: 30 mg\/kg\/day/);
+  assert.doesNotMatch(all, /STD10|HNSTD/);
+  assert.match(p.safety_pharmacology, /hERG IC50: 3 µM/);
+  assert.equal(p.plasma_protein_binding, '95%');
+  assert.equal(p.molecular_weight, '450 g/mol');
+  assert.match(p.metabolism_and_interactions, /Substrate of: CYP2D6\. Inhibits: P-glycoprotein \(in vitro\)\./);
+  assert.match(p.prior_human_pharmacokinetics, /100 mg: Cmax 800 ng\/mL; AUC0-inf 16000 ng·h\/mL/);
+  assert.match(p.prior_human_pharmacokinetics, /Half-life: 36 h\. Tmax: 3 h\./);
+  assert.match(p.prior_human_safety, /At 300 mg: 2 of 6 subjects had ALT above 3x ULN/);
+  assert.equal(p.planned_starting_dose, '25 mg');
+  assert.equal(p.planned_dose_levels, '25, 50, 100 mg');
+  assert.equal(p.stopping_rules, '1. Scope: cohort. Trigger: severe (Grade 3) related adverse events. Threshold: 50% or more of subjects in a cohort. Action: halt dose escalation.');
+  assert.equal(studyInputsToParameters({ nonclinical: { studies: [{ species: 'rat', durationWeeks: 4, glp: false, referenceDose: { kind: 'STD10', mgPerKgDay: 60 }, findings: [{ organ: 'bone marrow', description: 'suppression', reversible: 'yes' }] }] } }).nonclinical_toxicology_rat,
+    '4-week non-GLP repeat-dose toxicity study in rat. STD10: 60 mg/kg/day. Target-organ findings: bone marrow: suppression (reversibility: yes).');
+  // Every leaf value, whatever the field, appears somewhere.
+  const leaves = [];
+  const walk = (v) => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); else if (typeof v !== 'boolean') leaves.push(String(v)); };
+  walk(inputs);
+  for (const leaf of leaves) assert.ok(all.toLowerCase().includes(leaf.toLowerCase()), `not rendered: ${leaf}`);
+});
+await check('A: a mistyped or unknown field is an error, not a silent drop', () => {
+  assert.match(validateStudyInputs({ nonclinical: { studies: [], hergIC50: 3 } }).join(' '), /nonclinical\.hergIC50/);
+  assert.match(validateStudyInputs({ nonclinical: { studies: [{ species: 'dog', durationWeeks: 4, glp: true, referenceDose: { kind: 'NOEL', mgPerKgDay: 5 } }] } }).join(' '), /referenceDose\.kind/);
+  assert.match(validateStudyInputs({ safetyPlan: { population: 'healthy volunteers', startingDoseMg: '25 mg' } }).join(' '), /startingDoseMg/);
+  assert.match(validateStudyInputs({ toxicology: {} }).join(' '), /toxicology/);
+});
+
+const cases = loadCases();
+await check('the case set covers the avenues it claims and every case is valid', () => {
+  assert.ok(cases.length >= 5, `only ${cases.length} cases`);
+  for (const c of cases) assert.deepEqual(validateCase(c), [], c.id);
+  const avenues = new Set(cases.map((c) => c.avenue));
+  for (const avenue of ['early-clinical', 'document-review', 'nonclinical', 'regional-application']) assert.ok(avenues.has(avenue), `no case for ${avenue}`);
+  assert.equal(new Set(cases.map((c) => c.id)).size, cases.length);
+});
+await check('A, B: every planted value is in the request, and no answer key is', () => {
+  for (const c of cases) {
+    assert.deepEqual(plantedInputsMissing(c), [], `${c.id}: planted values missing from the request`);
+    assert.deepEqual(answerKeyLeaks(c), [], `${c.id}: answer key text found in the request`);
+  }
+});
+await check('C, D: a case the product would refuse, or a study input that collides with the brief, is an error', () => {
+  const base = cases.find((c) => c.inputs && c.jobs[0].type === 'document_section_generation.v1');
+  const tooLong = { ...base, study: { ...base.study, parameters: { ...base.study.parameters, clinical_info: 'x'.repeat(4001) } } };
+  assert.throws(() => jobInputFor(tooLong, tooLong.jobs[0]), /refuse/);
+  const badKey = { ...base, study: { ...base.study, parameters: { ...base.study.parameters, 'dose (mg)': '5' } } };
+  assert.throws(() => jobInputFor(badKey, badKey.jobs[0]), /refuse/);
+  const collides = { ...base, study: { ...base.study, parameters: { ...base.study.parameters, planned_starting_dose: '1 mg' } } };
+  assert.match(validateCase(collides).join(' '), /planned_starting_dose/);
+});
+await check('E: a case not marked synthetic is invalid and is never run', async () => {
+  const real = { ...cases[0], synthetic: false };
+  assert.match(validateCase(real).join(' '), /synthetic/);
+  const { execute, requests } = standIn([{ content: 'text' }]);
+  await assert.rejects(() => runCase(real, { execute }), /synthetic/);
+  assert.equal(requests.length, 0);
+});
+await check('F: a section job sends exactly the request the product builds', async () => {
+  for (const c of cases) {
+    for (const job of c.jobs.filter((j) => j.type === 'document_section_generation.v1')) {
+      const { execute, requests } = standIn([{ content: 'Section text.' }]);
+      const result = await runJob(c, job, { execute });
+      const { input } = jobInputFor(c, job);
+      const expected = generation.buildSectionRequest(input, generation.sectionsFor(input.docType)[job.sectionNumber - 1], job.sectionNumber, []);
+      assert.deepEqual(requests[0].messages, expected.messages, `${c.id}/${job.id}`);
+      assert.equal(requests[0].max_tokens, expected.max_tokens);
+      assert.equal(result.status, 'ok');
+      assert.equal(result.text, 'Section text.');
+      assert.equal(result.promptVersion, generation.promptVersionFor(input.docType));
+    }
+  }
+});
+await check('F: a review job sends exactly the request the product builds and returns the product\'s parsed findings', async () => {
+  const c = cases.find((x) => x.jobs.some((j) => j.type === 'document_review.v1'));
+  const job = c.jobs.find((j) => j.type === 'document_review.v1');
+  const sectionId = job.sections[0].id;
+  const answer = JSON.stringify({ findings: [{ sectionId, checklistItemId: null, severity: 'major', issue: 'A real finding.', suggestion: 'Fix it.', openItem: null }] });
+  const { execute, requests } = standIn([{ content: answer }]);
+  const result = await runJob(c, job, { execute });
+  const { input } = jobInputFor(c, job);
+  assert.deepEqual(requests[0].messages, revision.buildReviewRequest({ ...input, sections: revision.buildReviewChunks(input)[0] }).messages);
+  assert.equal(result.status, 'ok');
+  assert.equal(result.kind, 'review');
+  assert.ok(result.findings.some((f) => f.issue === 'A real finding.'));
+});
+const sectionCase = cases.find((c) => c.jobs[0].type === 'document_section_generation.v1');
+await check('G: an empty answer is a failed job, with the reason, and the run goes on', async () => {
+  const { execute } = standIn([{ content: '', finish: 'length', reasoning: 10000 }]);
+  const result = await runJob(sectionCase, sectionCase.jobs[0], { execute });
+  assert.equal(result.status, 'failed');
+  assert.equal(result.failure, 'empty');
+  assert.match(result.failureDetail, /token limit/);
+  assert.equal(result.calls.length, 1);
+  assert.equal(result.calls[0].reasoningTokens, 10000);
+  const run = await runCase(sectionCase, { execute: standIn([{ content: '' }]).execute });
+  assert.equal(run.score.scored, true);
+  assert.equal(run.score.points, 0);
+  assert.equal(run.score.failedJobs.length, sectionCase.jobs.length);
+});
+await check('G2: a review answer the product cannot parse is a failed job, and the answer is kept', async () => {
+  const c = cases.find((x) => x.jobs.some((j) => j.type === 'document_review.v1'));
+  const job = c.jobs.find((j) => j.type === 'document_review.v1');
+  const { execute, requests } = standIn([{ content: 'I found several problems: the NOAEL is wrong.' }]);
+  const result = await runJob(c, job, { execute });
+  assert.equal(requests.length, 2, 'the product sends an unusable review once more');
+  assert.equal(result.status, 'failed');
+  assert.equal(result.failure, 'invalid_output');
+  assert.equal(result.rawAnswer, 'I found several problems: the NOAEL is wrong.');
+});
+await check('H: a truncated answer gets the product\'s continuation, and a second truncation is recorded', async () => {
+  let { execute, requests } = standIn([{ content: 'First half', finish: 'length' }, { content: 'second half.' }]);
+  let result = await runJob(sectionCase, sectionCase.jobs[0], { execute });
+  assert.equal(requests.length, 2);
+  assert.equal(requests[1].governance.continuation, true);
+  assert.equal(result.text, 'First half\n\nsecond half.');
+  assert.equal(result.truncated, false);
+  assert.equal(result.continuationUsed, true);
+  assert.equal(result.calls.length, 2);
+  ({ execute, requests } = standIn([{ content: 'First half', finish: 'length' }, { content: 'still going', finish: 'length' }]));
+  result = await runJob(sectionCase, sectionCase.jobs[0], { execute });
+  assert.equal(result.truncated, true);
+  assert.equal(checksLib.structuralFindings(result).truncated, true);
+});
+await check('I: a provider error is recorded as an error, leaves the run unscored and does not stop the other jobs', async () => {
+  const rateLimited = Object.assign(new Error('Request failed with status code 429'), { response: { status: 429 } });
+  const result = await runJob(sectionCase, sectionCase.jobs[0], { execute: standIn([rateLimited]).execute });
+  assert.equal(result.status, 'error');
+  assert.equal(result.failure, 'HTTP_429');
+  const run = await runCase(sectionCase, { execute: standIn((request, n) => (n === 0 ? rateLimited : { content: 'Section text.' })).execute, concurrency: 1 });
+  assert.equal(run.score.scored, false);
+  assert.equal(run.score.erroredJobs.length, 1);
+  assert.equal(Object.values(run.jobs).filter((j) => j.status === 'ok').length, sectionCase.jobs.length - 1);
+});
+await check('K: test-only request options are sent only when asked for, and recorded', async () => {
+  assert.deepEqual(parseModelSpec('google/gemma-4-31b-it'), { label: 'google/gemma-4-31b-it', model: 'google/gemma-4-31b-it', options: {}, extras: {}, profile: {} });
+  const spec = parseModelSpec('qwen/qwen3.8-27b@reasoning=off@provider=Crusoe');
+  assert.deepEqual(spec.options, { reasoning: 'off', provider: 'Crusoe' });
+  // Reasoning effort and the reasoning buffer are the product's own profile settings; pinning a provider is a test-only request option.
+  assert.deepEqual(spec.extras, { provider: { order: ['Crusoe'], allow_fallbacks: false } });
+  assert.deepEqual(spec.profile, { NIM_REASONING_EFFORT: 'off' });
+  assert.deepEqual(parseModelSpec('m/x@reasoning=low').profile, { NIM_REASONING_EFFORT: 'low' });
+  const buffered = parseModelSpec('qwen/qwen3.8-27b@buffer=20000');
+  assert.deepEqual([buffered.options, buffered.extras, buffered.profile], [{ buffer: '20000' }, {}, { NIM_REASONING_BUFFER: 20000 }]);
+  assert.throws(() => parseModelSpec('m/x@buffer=lots'), /buffer/);
+  assert.throws(() => parseModelSpec('m/x@temperature=1'), /temperature/);
+  assert.throws(() => parseModelSpec('m/x@reasoning=maximum'), /reasoning/);
+  const posted = [];
+  const axios = { post: async (url, body, options) => { posted.push({ url, body, options }); return { data: { model: body.model, provider: 'P', choices: [{ message: { content: 'ok' }, finish_reason: 'stop' }], usage: { prompt_tokens: 1, completion_tokens: 1, cost: 0.002, completion_tokens_details: { reasoning_tokens: 7 } } } }; } };
+  const request = { messages: [{ role: 'user', content: 'hi' }], max_tokens: 10, tier: 'default', governance: { workload: 'document_generation' } };
+  await openRouterExecute({ ...parseModelSpec('m/x'), apiKey: 'sk-secret-key', axios })(request);
+  assert.deepEqual(Object.keys(posted[0].body).sort(), ['max_tokens', 'messages', 'model', 'stream', 'temperature']);
+  assert.equal(posted[0].body.temperature, 0.2);
+  assert.equal(posted[0].url, 'https://openrouter.ai/api/v1/chat/completions');
+  await openRouterExecute({ ...spec, apiKey: 'sk-secret-key', axios })(request);
+  assert.deepEqual(posted[1].body.reasoning, { enabled: false });
+  await openRouterExecute({ ...buffered, apiKey: 'sk-secret-key', axios })(request);
+  assert.equal(posted[2].body.max_tokens, 20010);
+  assert.equal(posted[0].body.max_tokens, 10);
+  assert.deepEqual(posted[1].body.provider, { order: ['Crusoe'], allow_fallbacks: false });
+});
+await check('M: the API key is in no saved record', async () => {
+  const axios = { post: async (url, body) => ({ data: { model: body.model, provider: 'P', choices: [{ message: { content: 'Section text.' }, finish_reason: 'stop' }], usage: { prompt_tokens: 1, completion_tokens: 1, cost: 0.002 } } }) };
+  const run = await runCase(sectionCase, { execute: openRouterExecute({ ...parseModelSpec('m/x'), apiKey: 'sk-secret-key', axios }) });
+  assert.ok(Object.values(run.jobs).every((j) => j.status === 'ok'));
+  assert.equal(JSON.stringify(run).includes('sk-secret-key'), false);
+  assert.equal(Object.values(run.jobs)[0].calls[0].costUsd, 0.002);
+  assert.equal(Object.values(run.jobs)[0].calls[0].provider, 'P');
+});
+await check('L: the summary averages scored runs, counts unscored ones apart and totals cost', () => {
+  const record = (config, caseId, run, points, max, scored = true, checks = []) => ({ config, caseId, run, score: { points, max, scored, checks, failedJobs: [], erroredJobs: scored ? [] : ['s5'], otherFindings: [] }, jobs: { s5: { status: scored ? 'ok' : 'error', calls: [{ costUsd: 0.01, latencyMs: 1000, completionTokens: 500, reasoningTokens: 100 }], structure: { truncated: false, empty: false } } } });
+  const c1 = [{ id: 'a', outcome: 'pass', points: 1, max: 1 }];
+  const c0 = [{ id: 'a', outcome: 'fail', points: 0, max: 1 }];
+  const summary = summarize([
+    record('m1', 'case-1', 1, 1, 1, true, c1), record('m1', 'case-1', 2, 0, 1, true, c0), record('m1', 'case-1', 3, 0, 1, false, []),
+    record('m1', 'case-2', 1, 3, 4, true, []), record('m1', 'case-2', 2, 4, 4, true, []), record('m1', 'case-2', 3, 4, 4, true, []),
+    record('m2', 'case-1', 1, 1, 1, true, c1),
+  ]);
+  const m1 = summary.configs.find((c) => c.config === 'm1');
+  assert.equal(m1.runsScored, 5);
+  assert.equal(m1.runsNotScored, 1);
+  assert.equal(m1.cases['case-1'].meanPercent, 50);
+  assert.equal(m1.cases['case-1'].checks.a, '1/2');
+  assert.equal(m1.cases['case-2'].meanPercent, 91.7);
+  // The overall figure is the mean of the case means, so a case with more points does not outweigh the others.
+  assert.equal(m1.meanPercent, 70.8);
+  assert.equal(m1.costUsd, 0.06);
+  assert.equal(summary.configs.find((c) => c.config === 'm2').meanPercent, 100);
+});
+await check('N: scoring saved results again gives the same score', async () => {
+  const run = await runCase(sectionCase, { execute: standIn([{ content: 'The starting dose is 25 mg. [INPUT ISSUE REQUIRES SPONSOR DECISION: placeholder text]' }]).execute });
+  const again = checksLib.scoreRun(sectionCase, JSON.parse(JSON.stringify(run.jobs)));
+  assert.deepEqual(again, JSON.parse(JSON.stringify(run.score)));
+});
+
+console.log(`\n${total - failed}/${total} checks passed`);
+process.exit(failed ? 1 : 0);

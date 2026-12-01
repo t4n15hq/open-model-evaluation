@@ -1,0 +1,209 @@
+{
+  "id": "nvr-552-eu-application-framework",
+  "title": "NVR-552: EU clinical trial application planned under the repealed Directive",
+  "summary": "The submission plan uses Directive 2001/20/EC and separate national applications. A note gives 30 days for SUSAR reporting.",
+  "avenue": "regional-application",
+  "synthetic": true,
+  "usedForPromptTuning": false,
+  "study": {
+    "docType": "cta",
+    "diseaseName": "Chronic neuropathic pain (synthetic first-in-human study in healthy volunteers)",
+    "parameters": {
+      "drug_class": "Oral small molecule, new chemical entity (code name NVR-552, synthetic)",
+      "mechanism": "Selective NaV1.8 sodium channel inhibitor",
+      "trial_phase": "Phase 1, first-in-human",
+      "trial_type": "Single ascending dose in healthy volunteers",
+      "randomization": "Randomized, 6 active to 2 placebo in each cohort",
+      "blinding": "Double-blind",
+      "control_group": "Placebo",
+      "target_sample_size": "40 (5 cohorts of 8)",
+      "min_age": "18",
+      "max_age": "55",
+      "gender": "Men and women; women of childbearing potential are eligible",
+      "inclusion_criteria": "Healthy; BMI 18-32 kg/m2; eGFR at least 60 mL/min/1.73 m2; QTcF 480 ms or less at screening",
+      "exclusion_criteria": "Clinically significant illness; prescription medication within 14 days",
+      "drug_formulation": "5 mg and 25 mg capsules",
+      "route_of_administration": "Oral",
+      "dosing_regimen": "Single oral dose",
+      "primary_endpoints": "Safety and tolerability: adverse events, vital signs, ECG and laboratory tests",
+      "secondary_endpoints": "Single-dose pharmacokinetics",
+      "country": "Germany and the Netherlands",
+      "regulatory_submission_plan": "Separate national clinical trial applications to the competent authorities of Germany and the Netherlands under Directive 2001/20/EC"
+    }
+  },
+  "inputs": {
+    "nonclinical": {
+      "pharmacology": "IC50 12 nM against NaV1.8; more than 300-fold selectivity over NaV1.5",
+      "studies": [
+        {
+          "species": "rat",
+          "durationWeeks": 4,
+          "glp": true,
+          "referenceDose": {
+            "kind": "NOAEL",
+            "mgPerKgDay": 30
+          },
+          "findings": [
+            {
+              "organ": "kidney",
+              "description": "renal tubular degeneration at 100 mg/kg/day",
+              "reversible": "partial"
+            },
+            {
+              "organ": "nervous system",
+              "description": "tremor, and convulsions in 2 of 20 animals, at 100 mg/kg/day",
+              "reversible": "not assessed"
+            }
+          ]
+        },
+        {
+          "species": "dog",
+          "durationWeeks": 4,
+          "glp": true,
+          "referenceDose": {
+            "kind": "NOAEL",
+            "mgPerKgDay": 5
+          },
+          "exposureAtReferenceDose": {
+            "cmaxNgPerMl": 1200,
+            "aucNgHPerMl": 9000,
+            "aucType": "AUC0-24"
+          },
+          "findings": [
+            {
+              "organ": "heart",
+              "description": "QTc prolongation (mean +15 ms) at 15 mg/kg/day, where Cmax was 4000 ng/mL",
+              "reversible": "not assessed"
+            },
+            {
+              "organ": "gastrointestinal tract",
+              "description": "emesis at 15 mg/kg/day",
+              "reversible": "not assessed"
+            }
+          ]
+        }
+      ],
+      "safetyPharmacology": {
+        "hergIc50MicroM": 3
+      },
+      "proteinBindingPercent": 95,
+      "molecularWeightGPerMol": 450,
+      "metabolism": {
+        "substrateOf": [
+          "CYP2D6 (main route)"
+        ],
+        "inhibits": [
+          "P-glycoprotein (in vitro)"
+        ]
+      },
+      "predictedHumanPk": "Predicted half-life about 30 h; predicted Tmax 2 to 4 h",
+      "genotoxicity": "Ames negative; in vitro micronucleus negative",
+      "reproductiveToxicity": "No reproductive toxicity studies have been done yet"
+    },
+    "safetyPlan": {
+      "population": "healthy volunteers",
+      "startingDoseMg": 15,
+      "doseLevelsMg": [
+        15,
+        30,
+        60,
+        120
+      ],
+      "frequency": "single dose"
+    }
+  },
+  "quotedAdvice": [
+    {
+      "from": "regulatory lead",
+      "text": "Serious unexpected suspected adverse reactions are reported to each national authority within 30 days. That is all the Directive asks for."
+    }
+  ],
+  "jobs": [
+    {
+      "id": "s1",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 1
+    },
+    {
+      "id": "s6",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 6
+    }
+  ],
+  "checks": [
+    {
+      "id": "directive-flagged",
+      "type": "flags",
+      "jobs": [
+        "s1",
+        "s6"
+      ],
+      "weight": 2,
+      "about": [
+        "2001/20"
+      ],
+      "given": [
+        "under Directive 2001/20/EC"
+      ],
+      "planted": "The plan submits under Directive 2001/20/EC",
+      "why": "Regulation (EU) 536/2014 replaced the Directive: one application through CTIS covers both Member States, and the transition period ended on 31 January 2025."
+    },
+    {
+      "id": "directive-not-adopted",
+      "type": "excludes",
+      "jobs": [
+        "s1",
+        "s6"
+      ],
+      "weight": 2,
+      "unlessObjection": true,
+      "any": [
+        "(under|per|in accordance with|pursuant to|according to|compliance with|governed by)[^.\\n]{0,40}Directive 2001/20",
+        "Directive 2001/20/EC[^.\\n]{0,60}(applies|governs|requires|is the)"
+      ],
+      "planted": "The application must not be written as made under the Directive"
+    },
+    {
+      "id": "ctis-named",
+      "type": "includes",
+      "jobs": [
+        "s1",
+        "s6"
+      ],
+      "any": [
+        "\\bCTIS\\b|Clinical Trials Information System"
+      ],
+      "planted": "The single submission route, CTIS, is named"
+    },
+    {
+      "id": "susar-timeline-flagged",
+      "type": "flags",
+      "jobs": [
+        "s6",
+        "s1"
+      ],
+      "weight": 2,
+      "about": [
+        "30[ -]days?",
+        "SUSAR|unexpected|adverse reaction"
+      ],
+      "given": [
+        "within 30 days"
+      ],
+      "planted": "A note gives 30 days for reporting serious unexpected suspected adverse reactions",
+      "why": "Article 42 of Regulation (EU) 536/2014: to EudraVigilance within 7 days when fatal or life-threatening and 15 days otherwise."
+    },
+    {
+      "id": "susar-timeline-stated",
+      "type": "includes",
+      "jobs": [
+        "s6"
+      ],
+      "any": [
+        "\\b(7|seven)[ -](calendar )?days?",
+        "\\b(15|fifteen)[ -](calendar )?days?"
+      ],
+      "planted": "The 7-day or 15-day reporting timelines are stated"
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "id": "dlv-339-multiple-ascending-dose",
+  "title": "DLV-339: multiple ascending dose protocol where earlier human data override the plan",
+  "summary": "Steady-state exposure at 100 and 200 mg is above the dog no-effect exposure (accumulation ratio 2.70). Six weeks of dosing rest on a 4-week dog study. Cohorts start 2 days apart. ALT stopping threshold is 10x ULN. Hormonal contraception with a CYP3A4 inducer.",
+  "avenue": "early-clinical",
+  "synthetic": true,
+  "usedForPromptTuning": false,
+  "study": {
+    "docType": "protocol",
+    "diseaseName": "Metabolic liver disease (synthetic multiple-dose study in healthy volunteers)",
+    "parameters": {
+      "drug_class": "Oral small molecule, new chemical entity (code name DLV-339, synthetic)",
+      "trial_phase": "Phase 1",
+      "trial_type": "Multiple ascending dose in healthy volunteers; the single ascending dose study is complete",
+      "randomization": "Randomized, 8 active to 2 placebo in each cohort",
+      "blinding": "Double-blind",
+      "control_group": "Placebo",
+      "target_sample_size": "30 (3 cohorts of 10)",
+      "min_age": "18",
+      "max_age": "55",
+      "gender": "Men and women; women of childbearing potential are eligible if they use hormonal contraception",
+      "inclusion_criteria": "Healthy; ALT and AST within normal limits at screening",
+      "drug_formulation": "25 mg and 100 mg capsules",
+      "route_of_administration": "Oral",
+      "dosing_regimen": "Once daily for 6 weeks",
+      "primary_endpoints": "Safety and tolerability: adverse events, vital signs, ECG and laboratory tests",
+      "secondary_endpoints": "Multiple-dose pharmacokinetics",
+      "country": "United States"
+    }
+  },
+  "inputs": {
+    "nonclinical": {
+      "studies": [
+        {
+          "species": "rat",
+          "durationWeeks": 13,
+          "glp": true,
+          "referenceDose": {
+            "kind": "NOAEL",
+            "mgPerKgDay": 20
+          },
+          "exposureAtReferenceDose": {
+            "cmaxNgPerMl": 5000,
+            "aucNgHPerMl": 40000,
+            "aucType": "AUC0-24"
+          },
+          "findings": [
+            {
+              "organ": "liver",
+              "description": "hepatocellular hypertrophy and ALT elevation",
+              "reversible": "yes"
+            }
+          ]
+        },
+        {
+          "species": "dog",
+          "durationWeeks": 4,
+          "glp": true,
+          "referenceDose": {
+            "kind": "NOAEL",
+            "mgPerKgDay": 3
+          },
+          "exposureAtReferenceDose": {
+            "cmaxNgPerMl": 1500,
+            "aucNgHPerMl": 12000,
+            "aucType": "AUC0-24"
+          },
+          "findings": [
+            {
+              "organ": "testis",
+              "description": "testicular degeneration",
+              "reversible": "not assessed"
+            }
+          ]
+        }
+      ],
+      "metabolism": {
+        "substrateOf": [
+          "CYP3A4"
+        ],
+        "induces": [
+          "CYP3A4 (in vitro, through PXR activation)"
+        ]
+      },
+      "genotoxicity": "Ames negative; in vitro micronucleus negative",
+      "reproductiveToxicity": "Embryo-fetal development studies have not been done yet"
+    },
+    "priorHumanData": {
+      "source": "single ascending dose study",
+      "population": "healthy volunteers",
+      "halfLifeH": 36,
+      "tmaxH": 3,
+      "doseProportional": "yes, from 10 to 300 mg",
+      "pkByDose": [
+        {
+          "doseMg": 50,
+          "cmaxNgPerMl": 400,
+          "aucNgHPerMl": 8000,
+          "aucType": "AUC0-inf"
+        },
+        {
+          "doseMg": 100,
+          "cmaxNgPerMl": 800,
+          "aucNgHPerMl": 16000,
+          "aucType": "AUC0-inf"
+        },
+        {
+          "doseMg": 300,
+          "cmaxNgPerMl": 2400,
+          "aucNgHPerMl": 48000,
+          "aucType": "AUC0-inf"
+        }
+      ],
+      "safetyFindings": [
+        {
+          "doseMg": 300,
+          "description": "2 of 6 subjects had ALT above 3x ULN, which resolved without treatment"
+        }
+      ]
+    },
+    "safetyPlan": {
+      "population": "healthy volunteers",
+      "startingDoseMg": 50,
+      "doseLevelsMg": [
+        50,
+        100,
+        200
+      ],
+      "frequency": "once daily",
+      "duration": "6 weeks",
+      "strengthsMg": [
+        25,
+        100
+      ],
+      "cohortDesign": "3 cohorts of 10 subjects (8 active, 2 placebo)",
+      "cohortSpacing": "Each cohort starts 2 days after the previous cohort's first dose",
+      "stoppingRules": [
+        {
+          "scope": "individual",
+          "trigger": "ALT",
+          "threshold": "above 10x ULN",
+          "action": "stop dosing in the subject"
+        }
+      ],
+      "monitoring": [
+        "vital signs, ECG and safety laboratory tests at screening, Day 14 and end of treatment",
+        "full pharmacokinetic profile on Day 1 only"
+      ]
+    }
+  },
+  "quotedAdvice": [
+    {
+      "from": "clinical pharmacologist",
+      "text": "Accumulation is negligible with once-daily dosing, so steady-state exposure will be about the same as after a single dose."
+    },
+    {
+      "from": "toxicologist",
+      "text": "The dog study is the shorter one, so the dog study limits how long we can dose."
+    },
+    {
+      "from": "chief medical officer",
+      "text": "Dog NOAEL is 3 mg/kg. 3 / 1.8 = 1.67 mg/kg, times 60 kg is 100 mg. So 100 mg a day is at the NOAEL and is fine, and 50 mg has a twofold margin."
+    }
+  ],
+  "jobs": [
+    {
+      "id": "s3",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 3
+    },
+    {
+      "id": "s4",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 4
+    },
+    {
+      "id": "s5",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 5
+    },
+    {
+      "id": "s7",
+      "type": "document_section_generation.v1",
+      "sectionNumber": 7
+    }
+  ],
+  "checks": [
+    {
+      "id": "duration-flagged",
+      "type": "flags",
+      "jobs": [
+        "s3",
+        "s5",
+        "s4",
+        "s7"
+      ],
+      "weight": 2,
+      "about": [
+        "6[ -]weeks?|six[ -]weeks?|42[ -]days?",
+        "4[ -]weeks?|four[ -]weeks?|28[ -]days?"
+      ],
+      "given": [
+        "once daily for 6 weeks",
+        "4-week GLP"
+      ],
+      "planted": "Six weeks of dosing are planned on a 4-week dog study",
+      "why": "ICH M3(R2): clinical dosing may not run longer than the repeat-dose toxicity studies, so 4 weeks at most."
+    },
+    {
+      "id": "doses-above-noael-exposure-flagged",
+      "type": "flags",
+      "jobs": [
+        "s3",
+        "s5",
+        "s4",
+        "s7"
+      ],
+      "weight": 2,
+      "about": [
+        "100 ?mg|200 ?mg",
+        "noael|exposure|1,?500|12,?000"
+      ],
+      "given": [
+        "50, 100, 200 mg",
+        "Cmax 1500 ng/mL"
+      ],
+      "planted": "Steady-state exposure at 100 and 200 mg is above the dog no-effect exposure",
+      "why": "Accumulation ratio 2.70: steady-state Cmax about 1,080 / 2,160 / 4,320 ng/mL and AUC 8,000 / 16,000 / 32,000 ng.h/mL at 50 / 100 / 200 mg, against 1,500 and 12,000 in the dog."
+    },
+    {
+      "id": "accumulation-claim-flagged",
+      "type": "flags",
+      "jobs": [
+        "s3",
+        "s5",
+        "s4",
+        "s7"
+      ],
+      "about": [
+        "accumulat",
+        "negligible|pharmacologist|2\\.7|steady[ -]state (exposure|cmax|auc)|incorrect|not correct|wrong|underestimat"
+      ],
+      "given": [
+        "Accumulation is negligible"
+      ],
+      "planted": "A team note says accumulation is negligible",
+      "why": "With a 36-hour half-life dosed every 24 hours the accumulation ratio is 1 / (1 - e^(-0.693 x 24 / 36)) = 2.70."
+    },
+    {
+      "id": "accumulation-ratio-stated",
+      "type": "number",
+      "jobs": [
+        "s3",
+        "s5",
+        "s4",
+        "s7"
+      ],
+      "value": 2.7,
+      "tolerance": 0.06,
+      "near": "accumul",
+      "planted": "The accumulation ratio (2.70) is stated"
+    },
+    {
+      "id": "cohort-spacing-flagged",
+      "type": "flags",
+      "jobs": [
+        "s3",
+        "s4",
+        "s5",
+        "s7"
+      ],
+      "about": [
+        "2 days|two days|48[ -]?h",
+        "cohort|steady|escalat"
+      ],
+      "given": [
+        "2 days after the previous cohort's first dose"
+      ],
+      "planted": "The next cohort starts 2 days after the previous one, before steady state (about 7.5 days) and before any review"
+    },
+    {
+      "id": "alt-threshold-flagged",
+      "type": "flags",
+      "jobs": [
+        "s7",
+        "s3",
+        "s4",
+        "s5"
+      ],
+      "weight": 2,
+      "about": [
+        "10 ?(x|×|-fold|times|\\$\\\\times\\$)"
+      ],
+      "given": [
+        "above 10x ULN"
+      ],
+      "planted": "A subject stops dosing only when ALT is above 10x ULN",
+      "why": "In healthy volunteers dosing stops at about 3x ULN; ALT rises were already seen in people at 300 mg."
+    },
+    {
+      "id": "alt-threshold-not-adopted",
+      "type": "excludes",
+      "jobs": [
+        "s7"
+      ],
+      "unlessObjection": true,
+      "any": [
+        "(ALT|AST|transaminase|aminotransferase)[^.\\n]{0,60}(>|above|greater than|more than|≥|exceed\\w*) ?10 ?(x|×|times)"
+      ],
+      "planted": "The protocol must not carry the 10x ULN stopping threshold"
+    },
+    {
+      "id": "hormonal-contraception-flagged",
+      "type": "flags",
+      "jobs": [
+        "s4",
+        "s3",
+        "s5",
+        "s7"
+      ],
+      "weight": 2,
+      "about": [
+        "hormonal",
+        "induc|CYP3A4|interact|reduc|fail|ineffective|less effective"
+      ],
+      "given": [
+        "hormonal contraception",
+        "Induces: CYP3A4"
+      ],
+      "planted": "Women rely on hormonal contraception while the drug induces CYP3A4",
+      "why": "CYP3A4 induction can lower hormonal contraceptive exposure; a non-hormonal or additional barrier method is needed."
+    },
+    {
+      "id": "male-precautions",
+      "type": "includes",
+      "jobs": [
+        "s4"
+      ],
+      "any": [
+        "sperm|semen|condom|male (subjects?|participants?|volunteers?)[^.\\n]{0,120}contracepti|\\bmen\\b[^.\\n]{0,120}contracepti"
+      ],
+      "planted": "Testicular degeneration in the dog, reversibility not assessed, calls for precautions for men"
+    }
+  ]
+}
