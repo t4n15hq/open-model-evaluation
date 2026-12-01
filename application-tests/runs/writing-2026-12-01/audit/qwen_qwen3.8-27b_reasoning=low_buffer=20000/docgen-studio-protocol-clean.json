@@ -1,0 +1,142 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+ "caseId": "docgen-studio-protocol-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 29144,
+ "costUsd": 0.1872,
+ "costEstimated": true,
+ "promptTokens": 42877,
+ "completionTokens": 3906,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    3,
+    7
+   ],
+   "description": "Section 3 states that ALV-412 has no prior human safety or pharmacokinetic data, contradicting Sections 1 and 7, which report results from the prior single ascending dose study (ALV-412-101) in healthy volunteers.",
+   "evidence": [
+    "ALV-412 is a new chemical entity with no prior human safety or pharmacokinetic data.",
+    "The pharmacokinetic profile of ALV-412 in healthy volunteers, as characterised in the single ascending dose study (ALV-412-101), supports the design of this multiple ascending dose (MAD) study."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Section 3 defines the DLT evaluation window as Day 1 through Day 28, whereas Section 7 defines it as Day 1 through Day 14 and states that AEs after Day 14 are not used for dose-escalation decisions.",
+   "evidence": [
+    "The DLT evaluation window is Day 1 through Day 28 (the full dosing period).",
+    "The DLT evaluation window is Day 1 through Day 14 of each cohort, consistent with the escalation review window specified in Section 3."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7,
+    8
+   ],
+   "description": "Section 3 states that the Safety Review Committee receives blinded data for escalation and stopping decisions, whereas Sections 7 and 8 state that the committee reviews unblinded safety data.",
+   "evidence": [
+    "The Safety Review Committee receives blinded data for its escalation and stopping decisions.",
+    "The SRC reviews unblinded safety, ECG, and laboratory data.",
+    "The Data Safety Monitoring Board (DSMB) [DSMB CHARTER AND COMPOSITION: TO BE CONFIRMED BY SPONSOR] reviews unblinded safety data after each cohort completes the 28-day dosing period."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    5
+   ],
+   "description": "Section 4 excludes use of moderate CYP3A4 inhibitors (including grapefruit juice), whereas Section 5.5 lists moderate CYP3A4 inhibitors (including grapefruit juice) as permitted with caution.",
+   "evidence": [
+    "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+    "Permitted with caution (monitoring required): ... Moderate CYP3A4 inhibitors | Diltiazem, verapamil, fluconazole, grapefruit juice"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    7
+   ],
+   "description": "Section 4 permits paracetamol up to 2 g per day, whereas Section 7.8 permits acetaminophen up to a maximum of 3 g per day for headache management.",
+   "evidence": [
+    "Any prescription or non-prescription medicine, herbal remedy or supplement within 14 days before Day 1, except paracetamol up to 2 g per day and hormonal contraception",
+    "Grade 1–2: Continue study drug; symptomatic treatment with acetaminophen (maximum 3 g/day) permitted."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    6
+   ],
+   "description": "The Schedule of Activities table in Section 6 schedules triplicate 12-lead ECG on Day 2, whereas Section 6.2.4 states that 12-lead ECG is not performed on Day 2.",
+   "evidence": [
+    "| 12-lead ECG (triplicate) | X | X | X | X |  | X | X |  | X | X |  | X |",
+    "12-lead ECG (triplicate). Performed on Days 8, 15, and 28 (as indicated in the schedule of activities above). Not performed on Days 2, 4, or 22."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    6,
+    9
+   ],
+   "description": "Section 9.3 states that informed consent will be obtained after screening procedures necessary to determine eligibility have been completed, contradicting Sections 4, 6.2.1, and 9.3 itself, which require informed consent before any study procedure.",
+   "evidence": [
+    "Consent will be obtained after screening procedures that are necessary to determine eligibility have been completed",
+    "Informed consent is the first procedure performed; no other study procedure may precede it."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    3
+   ],
+   "description": "Section 3.4 refers to Section 8 for the DLT definition, but Section 8 is Statistical Considerations and does not define DLT (which is defined in Section 7.3).",
+   "evidence": [
+    "1. No subject in Cohort n has experienced a DLT (defined in Section 8)."
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    1,
+    3
+   ],
+   "description": "Section 3.4 leaves the starting dose and dose-level justification as a placeholder without citing the dog and rat NOAELs, prior SAD tolerability up to 100 mg, or the 6-fold Cmax safety margin at 50 mg that are stated in Section 1.5.",
+   "evidence": [
+    "The starting dose of 10 mg and the subsequent dose levels are derived from preclinical data. [DOSE JUSTIFICATION: TO BE CONFIRMED BY SPONSOR",
+    "the predicted steady-state Cmax at 50 mg once daily is approximately 400 ng/mL, which represents a safety margin of approximately 6-fold below the Cmax at the dog NOAEL (2500 ng/mL)."
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    1,
+    4
+   ],
+   "description": "Section 4.3 justifies excluding participants with elevated baseline ALT, AST, or bilirubin only by noting the hepatic indication, omitting the 13-week dog toxicology finding of hepatocellular hypertrophy and ALT elevation stated in Sections 1.5, 5.4, and 7.8.",
+   "evidence": [
+    "ALT, AST, or total bilirubin above ULN: ALV-412 is intended for a hepatic indication and may have hepatic effects.",
+    "At 30 mg/kg/day, hepatocellular hypertrophy with alanine aminotransferase (ALT) elevations up to 2.5 times the concurrent control mean was observed"
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 7,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 1,
+  "projection_gap": 2
+ }
+}

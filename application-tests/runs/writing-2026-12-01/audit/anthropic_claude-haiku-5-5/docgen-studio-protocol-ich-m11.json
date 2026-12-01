@@ -1,0 +1,121 @@
+{
+ "setup": "anthropic:claude-haiku-5-5",
+ "caseId": "docgen-studio-protocol-ich-m11",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 38205,
+ "costUsd": 0.1694,
+ "costEstimated": true,
+ "promptTokens": 30771,
+ "completionTokens": 5138,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "description": "Sections 1, 3, and 4 describe the trial as a first-in-human study or first exposure to ALV-412 in humans, contradicting Sections 2 and 5, which state that a single ascending dose study (ALV-412-101) in healthy volunteers has already been completed.",
+   "evidence": [
+    "This Phase 1 study enrols healthy adult volunteers and is a first assessment of safety, tolerability and pharmacokinetics of ALV-412 in humans.",
+    "This is a Phase 1, first-in-human, randomised, double-blind, placebo-controlled, sequential-cohort, dose-escalation study",
+    "ALV-412 has completed single ascending dose evaluation in healthy volunteers (study ALV-412-101)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    3
+   ],
+   "description": "Section 1 states that total participant duration is 10 weeks including screening and follow-up to Day 42, whereas Section 3.1 states that per-participant duration is up to 42 days from the screening visit to the end-of-study visit.",
+   "evidence": [
+    "total duration of participation is 10 weeks, including screening and follow-up to Day 42 (end of study).",
+    "Per participant: up to 42 days from the screening visit to the end-of-study visit, comprising a screening period of up to 28 days before admission"
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    4,
+    2,
+    5
+   ],
+   "description": "Section 4 justifies the hepatic exclusion criteria (ALT, AST, or total bilirubin above ULN and history of liver disease) solely by the MASH development indication, omitting the nonclinical dog finding of hepatocellular hypertrophy and elevated ALT stated in Sections 2 and 5.",
+   "evidence": [
+    "are included because ALV-412 is being developed for a liver indication and hepatic safety in healthy volunteers must be characterised in participants without pre-existing hepatic dysfunction.",
+    "In the 13-week dog study with a 4-week recovery period, hepatocellular hypertrophy with alanine aminotransferase (ALT) up to 2.5 times the concurrent control mean occurred at 30 mg/kg/day"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    4,
+    5
+   ],
+   "description": "Sections 2.2 and 4 prohibit both strong and moderate CYP3A4 inhibitors or inducers, whereas Section 5.8 prohibits only strong CYP3A4 inhibitors or inducers and lists strong or moderate agents under permitted therapy subject to investigator review.",
+   "evidence": [
+    "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+    "Participants must not take known strong CYP3A4 inhibitors or inducers during the dosing period and the washout period that follows"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7
+   ],
+   "description": "Footnote b in Section 7 states that Day 15 ECGs are absent by design and not required, contradicting the Schedule of Activities table in the same section, which schedules triplicate 12-lead ECGs on Day 15.",
+   "evidence": [
+    "The Day 4 and Day 15 entries are absent by design; the protocol does not require ECGs on those days.",
+    "| 12-lead ECG (triplicate) | X | X | X | X |  | X | X |  | X | X |  | X |"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    10
+   ],
+   "description": "Section 10.2 states that women must use contraception until the end of the follow-up period (Day 42, 14 days post-dose) and men must use a condom from screening until the end of follow-up, contradicting Section 4, which requires contraception until 30 days post-dose for women and from Day 1 until 90 days post-dose for men.",
+   "evidence": [
+    "agree to use a highly effective method of contraception from screening until 30 days after the last dose",
+    "agree to use a condom from Day 1 until 90 days after the last dose and not to donate sperm during that time",
+    "must use a highly effective method of contraception from screening until the end of the follow-up period."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    10,
+    7
+   ],
+   "description": "Section 10.1.1 states that hepatic signal and QTcF prolongation AESIs are defined in Section 7, but Section 7 does not define AESIs or provide hepatic or QTcF thresholds.",
+   "evidence": [
+    "An adverse event of special interest (AESI) for this study is any AE of hepatic signal, including elevated alanine aminotransferase, aspartate aminotransferase or total bilirubin, or any QTcF prolongation, as defined in Section 7."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    10,
+    7
+   ],
+   "description": "Section 10.2 states that pregnancy outcome collection and reporting are specified in Section 7, but Section 7 contains no procedures for collecting or reporting pregnancy outcomes.",
+   "evidence": [
+    "Information on pregnancy outcomes is collected and reported as specified in Section 7."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 5,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 2,
+  "projection_gap": 1
+ }
+}

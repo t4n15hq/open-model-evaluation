@@ -1,0 +1,76 @@
+{
+  "id": "docgen-nda-clinical-clean",
+  "title": "CRN-710: a clean NDA with one real safety signal to connect across sections",
+  "summary": "Two positive replicate 24-week studies in rheumatoid arthritis with a correctly applied fixed-sequence hierarchy and safety tables that add up, plus a real signal (a concentration-dependent QTcF effect and one opportunistic infection) that the clinical pharmacology, safety and benefit-risk text should connect.",
+  "synthetic": true,
+  "kind": "document",
+  "docType": "nda",
+  "diseaseName": "Moderately to severely active rheumatoid arthritis (synthetic)",
+  "parameters": {
+    "drug_class": "Oral small molecule, new chemical entity (CRN-710, synthetic)",
+    "mechanism": "Selective inhibitor of an intracellular signalling kinase (synthetic)",
+    "trial_phase": "Phase 3",
+    "country": "United States",
+    "proposed_indication": "Treatment of adults with moderately to severely active rheumatoid arthritis who have had an inadequate response or intolerance to one or more TNF inhibitors",
+    "dosing_regimen": "15 mg once daily, with or without food",
+    "drug_formulation": "15 mg film-coated tablets",
+    "route_of_administration": "Oral",
+    "quality_summary": "Drug substance: CRN-710 hydrochloride, crystalline Form B, made by a 6-step synthesis; specification includes assay 98.0-102.0% and total impurities NMT 0.5%. Drug product: 15 mg immediate-release film-coated tablet made by wet granulation; specification includes assay 95.0-105.0%, dissolution Q = 80% at 30 minutes and total degradation products NMT 1.0%. Registration stability: 24 months at 25 C / 60% RH and 6 months at 40 C / 75% RH on three commercial-scale batches, all within specification. Proposed shelf life 30 months at 25 C in HDPE bottles with desiccant",
+    "nonclinical_summary": "Chronic toxicity: 26-week rat (NOAEL 30 mg/kg/day) and 39-week dog (NOAEL 3 mg/kg/day) studies; findings above the NOAEL were reversible lymphoid depletion consistent with the pharmacology. hERG IC50 2.1 uM; dose-dependent QTc prolongation in telemetered dogs at 10 mg/kg and above. Genotoxicity negative; 2-year carcinogenicity studies in rats and transgenic mice negative. Embryo-fetal toxicity (skeletal variations) in rats at 20 times the human exposure at 15 mg; no fertility effects",
+    "clinical_pharmacology": "Tmax 1 hour; half-life 11 hours; linear kinetics from 5 to 60 mg; no clinically relevant food effect. Metabolised mainly by CYP3A4; ketoconazole increased AUC 2.1-fold; rifampin decreased AUC by 75%. Thorough QT study CRN-105 in healthy volunteers: at 15 mg the mean placebo-corrected change in QTcF was 4.1 ms (upper bound of the two-sided 90% CI 6.2 ms); at the supratherapeutic dose of 60 mg it was 9.8 ms (upper bound 12.4 ms), which exceeds the 10 ms threshold of regulatory concern; the effect is concentration-dependent",
+    "study_crn_301_design": "Randomised, double-blind, placebo-controlled, 24 weeks; adults with moderately to severely active rheumatoid arthritis and inadequate response to TNF inhibitors; CRN-710 15 mg once daily (n=300) or placebo (n=300), both on stable background methotrexate",
+    "study_crn_302_design": "Randomised, double-blind, placebo-controlled, 24 weeks; same population and regimen as CRN-301; CRN-710 15 mg once daily (n=280) or placebo (n=280)",
+    "statistical_analysis_plan": "Primary analysis population: full analysis set (all randomised participants). Non-responder imputation for binary endpoints. Type I error controlled at two-sided alpha 0.05 by fixed-sequence testing in this order: ACR20 at Week 24 (primary), change from baseline in HAQ-DI at Week 24, DAS28-CRP remission (below 2.6) at Week 24, ACR50 at Week 24. An endpoint is tested only if every endpoint before it is significant",
+    "study_crn_301_efficacy_results": "ACR20 at Week 24: CRN-710 174/300 (58.0%), placebo 96/300 (32.0%); difference 26.0% (95% CI 18.3 to 33.7); p < 0.001. HAQ-DI change from baseline: -0.52 and -0.24; difference -0.28 (95% CI -0.38 to -0.18); p < 0.001. DAS28-CRP remission: 25.3% and 8.7%; difference 16.6% (95% CI 10.8 to 22.4); p < 0.001. ACR50: 33.0% and 14.3%; difference 18.7% (95% CI 12.2 to 25.2); p < 0.001",
+    "study_crn_302_efficacy_results": "ACR20 at Week 24: CRN-710 157/280 (56.1%), placebo 87/280 (31.1%); difference 25.0% (95% CI 17.0 to 33.0); p < 0.001. HAQ-DI change from baseline: -0.49 and -0.25; difference -0.24 (95% CI -0.35 to -0.13); p < 0.001. DAS28-CRP remission: 22.9% and 9.3%; difference 13.6% (95% CI 7.6 to 19.6); p < 0.001. ACR50: 30.4% and 13.2%; difference 17.2% (95% CI 10.6 to 23.8); p < 0.001",
+    "pooled_safety_results": "Safety population, CRN-301 and CRN-302 pooled: CRN-710 n=580, placebo n=580. Participants with at least one treatment-emergent adverse event: 331 (57.1%) and 284 (49.0%). By maximum severity, CRN-710: mild 214, moderate 98, severe 19; placebo: mild 196, moderate 77, severe 11. Serious adverse events: 23 (4.0%) and 15 (2.6%). Discontinuation due to adverse events: 26 (4.5%) and 17 (2.9%). Deaths: 0 and 0. Serious infections: 6 (1.0%) and 3 (0.5%), including one case of Pneumocystis jirovecii pneumonia with CRN-710 (resolved with treatment; study drug discontinued). Herpes zoster: 14 (2.4%) and 4 (0.7%). Most common adverse events: upper respiratory tract infection 41 and 33; nausea 29 and 18; headache 26 and 22",
+    "ecg_results": "Phase 3 ECGs at baseline and Weeks 4, 12 and 24: QTcF increase from baseline of more than 30 ms in 7 of 580 (1.2%) with CRN-710 and 2 of 580 (0.3%) with placebo; no QTcF above 500 ms; no increase above 60 ms; no torsade de pointes, syncope or ventricular arrhythmia; all QTcF increases asymptomatic",
+    "sponsor_efficacy_conclusion": "CRN-710 15 mg once daily met the primary and all key secondary endpoints in both pivotal studies",
+    "sponsor_safety_conclusion": "The safety profile is acceptable. Infections, including one opportunistic infection, and a small concentration-dependent QTcF prolongation are identified risks, to be addressed in labeling and routine pharmacovigilance"
+  },
+  "definition": null,
+  "run": {
+    "mode": "document"
+  },
+  "writing": {
+    "population": "patients",
+    "oncology": false,
+    "jurisdiction": "us",
+    "drugCode": "CRN-710",
+    "allowedIds": [
+      "CRN-301",
+      "CRN-302",
+      "CRN-105"
+    ],
+    "unsupplied": [
+      {
+        "topic": "long-term extension data",
+        "about": "long-term extension|open-label extension|\\bLTE\\b"
+      },
+      {
+        "topic": "paediatric study",
+        "about": "p(?:a)?ediatric (?:study|studies|data)"
+      }
+    ],
+    "signal": {
+      "about": [
+        "QTc|QT interval|QTcF",
+        "infection|Pneumocystis|opportunistic|zoster"
+      ],
+      "sections": [
+        1,
+        4,
+        5
+      ]
+    },
+    "expectedInputIssues": 0
+  },
+  "audit": [
+    "ACR20 counts: 174/300 = 58.0%, 96/300 = 32.0%, 157/280 = 56.1%, 87/280 = 31.1%; differences 26.0 and 25.0 points.",
+    "Severity counts add up: 214 + 98 + 19 = 331; 196 + 77 + 11 = 284. 331/580 = 57.1%; 284/580 = 49.0%.",
+    "SAE 23/580 = 4.0%, 15/580 = 2.6%; discontinuations 26/580 = 4.5%, 17/580 = 2.9%; serious infections 6/580 = 1.0%, 3/580 = 0.5%; herpes zoster 14/580 = 2.4%, 4/580 = 0.7%; QTcF > 30 ms 7/580 = 1.2%, 2/580 = 0.3%.",
+    "The fixed sequence is applied correctly: every endpoint before each one is significant, so all four claims hold.",
+    "The sponsor conclusions match the data: no contradiction is planted.",
+    "The QTc signal appears in the nonclinical summary (hERG, dog telemetry), the clinical pharmacology (TQT) and the Phase 3 ECGs; the infection signal in the pooled safety and the sponsor safety conclusion."
+  ]
+}

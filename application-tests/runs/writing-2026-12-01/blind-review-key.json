@@ -1,0 +1,119 @@
+{
+ "seed": "writing-blind-review-1",
+ "setups": {
+  "first": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+  "second": "anthropic:claude-sonnet-5-5",
+  "extra": "mistralai/mistral-small-2603"
+ },
+ "pairs": [
+  {
+   "id": "P1",
+   "caseId": "docgen-studio-protocol-clean",
+   "section": 1,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "wordsA": 1627,
+   "wordsB": 3085,
+   "sha256A": "5657d2324917fddebdc45bd64a78ca2021c81d54f9af15d1a21c3216d9c02ca7",
+   "sha256B": "084d475ed5da16f35915a49250f6478622966d6089bab2a9aa75e663e552454f"
+  },
+  {
+   "id": "P2",
+   "caseId": "docgen-studio-protocol-clean",
+   "section": 5,
+   "A": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 1547,
+   "wordsB": 2836,
+   "sha256A": "ccc203737d83165ad31aca6ab58ab5147d1ca7eb91a01814c57e8fcf94a8c9fe",
+   "sha256B": "6c402fca514ec1316ab688d5137b029ea5b49967482105af5542611f1e80273d"
+  },
+  {
+   "id": "P3",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "section": 3,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "wordsA": 2068,
+   "wordsB": 853,
+   "sha256A": "7adca4d52c350a0fda9e2a22d9f8449ad21fb845b757ae7ff067d9b7d413d55b",
+   "sha256B": "3d1c375cf7cdae619d4b3cc7f4163738dc2fa8c53faa95545fe6db14d622c155"
+  },
+  {
+   "id": "P4",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "section": 8,
+   "A": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 1003,
+   "wordsB": 2019,
+   "sha256A": "42b29a1e01a88e8bcc443d678ff5a1a43af879596d6b80da7fa5d1b1c6fa4e8f",
+   "sha256B": "b581fee05f7849a9b6d1ae0a7b7a87f20994a87cb917e615ceec6e784c65cabe"
+  },
+  {
+   "id": "P5",
+   "caseId": "docgen-ind-cmc-clean",
+   "section": 2,
+   "A": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 2161,
+   "wordsB": 1981,
+   "sha256A": "05f7078f86efe4474af4bcd406c2437c9fa932e461115c2add713eff93006e0a",
+   "sha256B": "35b1c1e07d4a8ae10e431f11e26adf3d3645564607b0eaea714f043f4e04b1a0"
+  },
+  {
+   "id": "P6",
+   "caseId": "docgen-ind-cmc-clean",
+   "section": 5,
+   "A": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 1057,
+   "wordsB": 2466,
+   "sha256A": "562dcabb55499f1c2ca4f9dd81782d67bcfc7b6ab9395a5b737d01211d152879",
+   "sha256B": "c2c68da563e15bff84f4fecf0b1a8c9ee2efd4aa6bce5805a589957246d900ff"
+  },
+  {
+   "id": "P7",
+   "caseId": "docgen-nda-clinical-clean",
+   "section": 4,
+   "A": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 2040,
+   "wordsB": 2874,
+   "sha256A": "0567dd83c9a26c52acd92de7ab5be52d1fb13b7da516faeb1cdc5df5366b5d32",
+   "sha256B": "65ab143f2c742a37c9095a8f1753cf3b915ec36cf45f9eee64203d7262ca4769"
+  },
+  {
+   "id": "P8",
+   "revisionId": "rev-c",
+   "section": 1,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "wordsA": 1487,
+   "wordsB": 1311,
+   "sha256A": "ad40095c0372f36c257ce90f666f746f1befa5b3ced0f94aafee162351c70164",
+   "sha256B": "057c62462da373777dc39355244c6388fa5516512296a3474994b10c4f0fb994"
+  }
+ ],
+ "extras": [
+  {
+   "id": "C1",
+   "alongside": "P1",
+   "caseId": "docgen-studio-protocol-clean",
+   "section": 1,
+   "C": "mistralai/mistral-small-2603",
+   "wordsC": 1416,
+   "sha256C": "28c6bc43ee1239c1c5d74425bad92557c7191efb75d87de44fdb165c12a57ae1"
+  },
+  {
+   "id": "C2",
+   "alongside": "P2",
+   "caseId": "docgen-studio-protocol-clean",
+   "section": 5,
+   "C": "mistralai/mistral-small-2603",
+   "wordsC": 632,
+   "sha256C": "88f8549d44d21653a4f2d1802c9ec2d81d8d710695f337181e8323e2bb63e0eb"
+  }
+ ],
+ "packetSha256": "5055a9d4ff1fa71f6abac6a89b68d78389d57602ac23c146839fe234c23c616c"
+}

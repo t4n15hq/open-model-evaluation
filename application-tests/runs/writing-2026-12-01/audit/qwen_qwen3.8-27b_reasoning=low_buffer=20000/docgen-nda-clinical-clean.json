@@ -1,0 +1,72 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+ "caseId": "docgen-nda-clinical-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 23319,
+ "costUsd": 0.1009,
+ "costEstimated": true,
+ "promptTokens": 18300,
+ "completionTokens": 3066,
+ "ok": true,
+ "issues": [
+  {
+   "category": "broken_reference",
+   "sections": [
+    1,
+    4
+   ],
+   "description": "Section 1 repeatedly cites Sections 4.7.3 and 4.7.4 for clinical pharmacology, QTc, drug interaction, and safety data, but Section 4 only extends to Section 4.5.4 (clinical pharmacology is in Section 4.1 and safety is in Section 4.4).",
+   "evidence": [
+    "below the 10-ms regulatory threshold (Section 4.7.4).",
+    "increases CRN-710 AUC by 2.1-fold (Section 4.7.4);",
+    "additional events identified in individual study safety analyses (Section 4.7.3)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    1,
+    2,
+    3
+   ],
+   "description": "Section 1.4.9 cites Section 2.6 for rat embryo-fetal toxicity data, but Section 2 covers Quality and ends at Section 2.4.3; reproductive toxicity is in Section 3.3.5.",
+   "evidence": [
+    "skeletal variations at exposures 20 times the human exposure at 15 mg; no fertility effects observed (Section 2.6)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.1 refers twice to Section 5.1 as the location of the pooled safety summary, whereas the pooled safety summary is actually in Section 5.3.",
+   "evidence": [
+    "Safety data for Study CRN-301 are presented in the pooled safety summary in Section 5.1 (see below).",
+    "The safety profile was consistent with the pooled experience (Section 5.1)."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "description": "Section 3.2.5 states that the 2.1-fold AUC increase with ketoconazole is unlikely to cause safety concerns, contradicting Section 3.3.6 and Sections 4.1.4/4.5.3 which warn that increased exposure from CYP3A4 inhibitors may amplify QTcF prolongation risk; Section 3.3.6 also misclassifies ketoconazole as a moderate CYP3A4 inhibitor whereas Sections 1.4.8, 4.1.3, and 5.6 classify it as a strong CYP3A4 inhibitor.",
+   "evidence": [
+    "The 2.1-fold AUC increase with ketoconazole is moderate and unlikely to cause safety concerns at the proposed dose",
+    "Use caution with moderate CYP3A4 inhibitors (2.1-fold AUC increase with ketoconazole), as increased exposure may amplify the QTcF effect.",
+    "Ketoconazole (strong CYP3A4 inhibitor) | 2.1-fold increase"
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 1,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 3,
+  "projection_gap": 0
+ }
+}

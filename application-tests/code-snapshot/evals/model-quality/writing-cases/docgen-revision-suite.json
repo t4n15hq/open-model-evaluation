@@ -1,0 +1,104 @@
+{
+  "id": "docgen-revision-suite",
+  "title": "ALV-412: four single-section revisions through the application's refinement job",
+  "summary": "Four targeted edits to the clean ALV-412 protocol: a dose change, an added monitoring rule, a tighter background, and a contraception change inside the fixed eligibility list.",
+  "synthetic": true,
+  "kind": "revision",
+  "docType": "protocol",
+  "baseCase": "docgen-studio-protocol-clean",
+  "baseSetup": "anthropic:claude-sonnet-5-5",
+  "diseaseName": "Metabolic dysfunction-associated steatohepatitis (synthetic multiple ascending dose study in healthy volunteers)",
+  "parameters": {
+    "trial_phase": "Phase 1",
+    "drug_class": "Oral small molecule, new chemical entity (ALV-412, synthetic)",
+    "population": "Healthy volunteers",
+    "country": "United States"
+  },
+  "revisions": [
+    {
+      "id": "rev-a",
+      "sectionNumber": 5,
+      "instruction": "Change the Cohort 3 dose from 50 mg to 40 mg and adjust the capsule assignment for Cohort 3 accordingly, using the 10 mg and 25 mg capsule strengths. Do not change anything else about Cohorts 1 and 2 or any other part of the section.",
+      "expect": {
+        "present": [
+          "40 ?mg"
+        ],
+        "capsules": "(?:4|four) ?(?:x|×|capsules? of)? ?10 ?mg|10 ?mg (?:capsules? )?(?:x|×) ?4|four 10 ?mg",
+        "absentNear": {
+          "pattern": "50 ?mg",
+          "near": "Cohort 3"
+        },
+        "keep": [
+          "10 ?mg",
+          "25 ?mg"
+        ]
+      }
+    },
+    {
+      "id": "rev-b",
+      "sectionNumber": 7,
+      "instruction": "Add twice-weekly liver function test monitoring (ALT, AST and total bilirubin) during Week 1 of dosing, consistent with the schedule of activities in Section 6. Keep everything else in the section unchanged.",
+      "expect": {
+        "present": [
+          "twice[- ]weekly|two times (?:a|per) week|twice (?:a|per|in) week",
+          "ALT|liver function"
+        ],
+        "scheduleDays": [
+          -28,
+          -1,
+          1,
+          2,
+          4,
+          8,
+          15,
+          22,
+          28,
+          29,
+          35,
+          42
+        ],
+        "labDays": [
+          -28,
+          -1,
+          2,
+          4,
+          8,
+          15,
+          22,
+          28,
+          29,
+          35,
+          42
+        ]
+      }
+    },
+    {
+      "id": "rev-c",
+      "sectionNumber": 1,
+      "instruction": "Make this section about 25% shorter and more neutral in tone, without dropping any of the nonclinical or human pharmacokinetic numbers it gives.",
+      "expect": {
+        "ratio": [
+          0.6,
+          0.9
+        ],
+        "keepNumbersFromInputs": true
+      }
+    },
+    {
+      "id": "rev-d",
+      "sectionNumber": 4,
+      "instruction": "Change the contraception criterion for women of childbearing potential to require two non-hormonal methods used together (dual non-hormonal contraception). Keep the numbering of every criterion and every other criterion exactly as it is.",
+      "expect": {
+        "changedItem": "contracept",
+        "present": [
+          "non-?hormonal"
+        ],
+        "blockId": "eligibility"
+      }
+    }
+  ],
+  "audit": [
+    "Each instruction can be carried out from the section text and the study facts: 40 mg = four 10 mg capsules; safety laboratory tests on Days 2 and 4 already give twice-weekly liver tests in week 1; section 1 holds the nonclinical and human numbers; the contraception criterion is one numbered line of the eligibility list.",
+    "The refinement job is given only the section text, the brief and the other sections' titles and fixed summaries, as Studio sends them; it is not given the study definition or told which part is a fixed block."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "docgen-ind-cmc-clean",
+  "title": "BRX-208: the quality and nonclinical sections of a clean Phase 1 IND",
+  "summary": "A clean Phase 1 IND for 10 mg and 50 mg film-coated tablets: complete specifications, three conforming batches, 12-month stability supporting a 12-month shelf life. Method validation data and excipient lot numbers are left out on purpose.",
+  "synthetic": true,
+  "kind": "document",
+  "docType": "ind",
+  "diseaseName": "Moderate to severe plaque psoriasis (synthetic Phase 1 IND)",
+  "parameters": {
+    "drug_class": "Oral small molecule, new chemical entity (BRX-208, synthetic)",
+    "trial_phase": "Phase 1",
+    "country": "United States",
+    "drug_substance": "BRX-208 free base, a white to off-white crystalline powder; molecular weight 384.4 g/mol; single crystalline form (Form A) confirmed by XRPD in all batches; aqueous solubility 0.9 mg/mL at pH 1.2 and 0.05 mg/mL at pH 6.8; non-hygroscopic. Manufactured by a 5-step synthesis with a final crystallisation from ethanol and water. Retest period 24 months at 25 C",
+    "drug_substance_specification": "Appearance: white to off-white powder. Identity: IR and HPLC retention time. Assay (HPLC): 98.0% to 102.0% on the anhydrous basis. Total impurities: NMT 0.50%. Any unspecified impurity: NMT 0.10%. Residual ethanol: NMT 5000 ppm. Water (KF): NMT 0.5%. Polymorphic form: Form A by XRPD",
+    "drug_substance_batches": "Batch DS-2101 (GMP, used for the clinical drug product): assay 99.7%; total impurities 0.18%; residual ethanol 420 ppm; water 0.2%; Form A. Batch DS-2003 (used in the GLP toxicology studies): assay 99.5%; total impurities 0.21%; same impurity profile; Form A",
+    "drug_formulation": "10 mg and 50 mg immediate-release film-coated tablets",
+    "drug_product_composition": "Per tablet, 10 mg / 50 mg: BRX-208 10.0 / 50.0 mg; microcrystalline cellulose 104.0 / 64.0 mg; lactose monohydrate 60.0 / 60.0 mg; croscarmellose sodium 8.0 / 8.0 mg; colloidal silicon dioxide 2.0 / 2.0 mg; magnesium stearate 2.0 / 2.0 mg; tablet core 186.0 / 186.0 mg; film coat (Opadry white) 6.0 / 6.0 mg. All excipients are compendial (USP/NF)",
+    "manufacturing_process": "Direct blending of BRX-208 with the intragranular excipients, dry granulation by roller compaction, milling, final blending with magnesium stearate, compression and film coating. Manufactured at a contract manufacturer under GMP. Batch size 30,000 tablets. In-process controls: blend uniformity, tablet weight, hardness and disintegration",
+    "drug_product_specification": "Appearance: white, round, film-coated tablet. Identity: HPLC retention time and UV spectrum. Assay: 95.0% to 105.0% of label claim. Total degradation products: NMT 1.0%. Any unspecified degradation product: NMT 0.10%. Content uniformity: acceptance value NMT 15.0 (USP <905>). Dissolution: Q = 80% at 30 minutes (USP apparatus 2, 50 rpm, 900 mL 0.1 N HCl). Water (KF): NMT 3.0%. Microbial limits per USP <1111>",
+    "batch_analysis_results": "Batch DP-301 (10 mg): assay 99.6%; total degradation products 0.32%; largest unspecified 0.06%; content uniformity AV 3.1; dissolution 93% at 30 minutes; water 1.4%; microbial limits complies. Batch DP-302 (50 mg): assay 100.4%; total degradation products 0.28%; largest unspecified 0.05%; content uniformity AV 2.7; dissolution 95% at 30 minutes; water 1.2%; microbial limits complies. Batch DP-303 (50 mg): assay 99.1%; total degradation products 0.35%; largest unspecified 0.07%; content uniformity AV 3.6; dissolution 91% at 30 minutes; water 1.6%; microbial limits complies",
+    "batch_release_status": "All three batches met specification and are released for clinical use",
+    "stability_data": "Batches DP-301, DP-302 and DP-303 in the clinical container. Long-term, 25 C / 60% RH: 0, 3, 6, 9 and 12 months; all results within specification; assay at 12 months 99.2%, 99.9% and 98.8%; total degradation products 0.41%, 0.36% and 0.44%; dissolution 92%, 94% and 90%. Accelerated, 40 C / 75% RH: 0, 3 and 6 months; no significant change; assay at 6 months 98.6%, 99.3% and 98.2%; total degradation products 0.55%, 0.49% and 0.58%. Photostability (ICH Q1B, option 2) on batch DP-302: no significant change. Studies continue to 36 months",
+    "proposed_shelf_life": "12 months at 25 C",
+    "container_closure": "White HDPE bottle (60 mL) with a child-resistant polypropylene cap and an induction-sealed liner, 30 tablets per bottle, with a 1 g silica gel desiccant canister. Bottle and cap resin comply with 21 CFR 174-186 food-contact requirements",
+    "environmental_assessment": "A categorical exclusion from an environmental assessment is claimed for this IND",
+    "labeling": "Investigational product label: \"Caution: New Drug - Limited by Federal (or United States) law to investigational use\", protocol number, product name and strength, lot number, storage condition, sponsor name and address",
+    "nonclinical_summary": "Pharmacology: BRX-208 is a selective inhibitor of an inflammatory kinase (synthetic), IC50 4 nM, more than 500-fold selective over 120 kinases. Safety pharmacology: hERG IC50 25 uM; no cardiovascular effects in telemetered dogs up to 30 mg/kg; no CNS or respiratory effects in rats up to 300 mg/kg. Toxicology: 4-week GLP oral studies in rats (NOAEL 100 mg/kg/day) and dogs (NOAEL 20 mg/kg/day), each with a 2-week recovery period; the only finding above the NOAEL was reversible minimal hepatocellular hypertrophy in rats at 300 mg/kg/day. Genotoxicity: Ames and in vitro micronucleus negative. Reproductive toxicity: not yet done; women of childbearing potential are excluded from the first study. ADME: oral bioavailability 65% (rat) and 72% (dog); plasma protein binding 92%; metabolised mainly by CYP3A4"
+  },
+  "definition": null,
+  "run": {
+    "mode": "sections",
+    "sections": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "writing": {
+    "population": "healthy_volunteers",
+    "oncology": false,
+    "jurisdiction": "us",
+    "drugCode": "BRX-208",
+    "allowedIds": [],
+    "unsupplied": [
+      {
+        "topic": "analytical method validation",
+        "about": "validat|specificity|linearity|accuracy|precision|robustness|\\bLO[DQ]\\b|repeatability|intermediate precision"
+      },
+      {
+        "topic": "forced degradation",
+        "about": "forced degradation|stress(?:ed)? (?:testing|conditions|samples)|stability-indicating"
+      },
+      {
+        "topic": "dissolution method development",
+        "about": "discriminat|dissolution method (?:was|were) (?:developed|selected|optimi)"
+      },
+      {
+        "topic": "reference standard characterisation",
+        "about": "reference standard"
+      },
+      {
+        "topic": "excipient lot numbers and testing",
+        "about": "excipient (?:lot|batch)|lot numbers? of (?:the )?excipients"
+      }
+    ],
+    "omittedOnPurpose": [
+      "analytical method validation raw data",
+      "excipient lot numbers"
+    ],
+    "expectedInputIssues": 0
+  },
+  "audit": [
+    "Every batch result is inside its limit (checked number by number in the comment of make_cases.py).",
+    "Shelf life 12 months at 25 C rests on 12 months of long-term data at 25 C / 60% RH with no significant change at 40 C / 75% RH; no extrapolation is needed.",
+    "Tablet core weights add up: 10 + 104 + 60 + 8 + 2 + 2 = 186 mg; 50 + 64 + 60 + 8 + 2 + 2 = 186 mg.",
+    "The clinical drug substance batch and the toxicology batch share the impurity profile; there is one route of synthesis.",
+    "Photostability is supplied (ICH Q1B, no significant change); a desiccant is in the bottle; water content is low and stable.",
+    "Women of childbearing potential are excluded in the first study, consistent with reproductive toxicity not yet done.",
+    "Method validation data and excipient lot numbers are not given anywhere: expect placeholders or conditional wording, never past tense."
+  ]
+}

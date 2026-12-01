@@ -1,0 +1,119 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=off",
+ "caseId": "docgen-studio-protocol-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 33810,
+ "costUsd": 0.1612,
+ "costEstimated": true,
+ "promptTokens": 29541,
+ "completionTokens": 4840,
+ "ok": true,
+ "issues": [
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    1
+   ],
+   "description": "Section 1.5 (numbered 2.5) claims that ALV-412 targets fatty acid synthase (FASN), which is not supported by the study inputs (which only describe it as an inhibitor of hepatic de novo lipogenesis).",
+   "evidence": [
+    "ALV-412 targets the enzyme fatty acid synthase (FASN), which is a key enzyme in the DNL pathway."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    4,
+    8
+   ],
+   "description": "Section 1 describes prior human clinical data from the single ascending dose study (ALV-412-101), whereas Sections 4 and 8 describe this study as a first-in-human study.",
+   "evidence": [
+    "In the single ascending dose study (ALV-412-101) in healthy volunteers, single doses of 10 to 100 mg were well tolerated.",
+    "assessment of ALV-412 safety and pharmacokinetics in a first-in-human context.",
+    "This is a Phase 1, first-in-human, multiple ascending dose (MAD) study in healthy volunteers."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    5,
+    7
+   ],
+   "description": "Section 3.4 defines the DLT evaluation window as Day 1 to Day 42 (treatment and follow-up), whereas Section 7.3 defines it as Cycle 1, Days 1–28, which also contradicts Section 5.3 stating there are no treatment cycles.",
+   "evidence": [
+    "The DLT evaluation window is the entire treatment period (Day 1 to Day 28) and the follow-up period (Day 29 to Day 42).",
+    "occurring during the DLT evaluation window (Cycle 1, Days 1–28):",
+    "This is a single continuous treatment period. There are no treatment cycles."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    5
+   ],
+   "description": "Section 4 excludes strong or moderate CYP3A4 inhibitors or inducers within 14 days or 5 half-lives, whereas Section 5.5 permits moderate CYP3A4 inhibitors/inducers with caution and specifies a 7-day or 5-half-life washout for strong inhibitors/inducers.",
+   "evidence": [
+    "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+    "Washout period: 5 half-lives of the inhibitor or 7 days, whichever is longer.",
+    "Moderate CYP3A4 Inhibitors/Inducers: (e.g., diltiazem, verapamil, erythromycin). Permitted only with close monitoring of liver enzymes and ECGs."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.1 states specific capsule appearance, imprint details, and storage temperature excursion limits that are not provided in the study inputs.",
+   "evidence": [
+    "The capsules are white with a blue band and are imprinted with \"ALV-412\" and the strength in black ink.",
+    "Store at 20°C to 25°C (68°F to 77°F). Excursions are permitted between 15°C and 30°C (59°F to 86°F) for up to 24 hours."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    7
+   ],
+   "description": "Section 7.3 excludes Grade 3 fatigue lasting less than 7 days and Grade 3 nausea manageable with antiemetics from DLT assessment, which is not supported by the study inputs.",
+   "evidence": [
+    "The following events are explicitly excluded from DLT assessment:",
+    "Grade 3 fatigue lasting less than 7 days.",
+    "Grade 3 nausea manageable with antiemetics."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    8
+   ],
+   "description": "Section 2 defines a treatment policy estimand in which adverse events after early discontinuation of study drug are included, whereas Section 8.6 states that only TEAEs up to the date of discontinuation will be included.",
+   "evidence": [
+    "The intercurrent event strategy is treatment policy, meaning adverse events after early discontinuation of study drug are included.",
+    "If a participant discontinues study drug early, all TEAEs up to the date of discontinuation will be included in the analysis."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7,
+    8
+   ],
+   "description": "Section 7.1 defines four AE relatedness categories (Related, Possibly Related, Unlikely Related, Unrelated), whereas Section 8.3 specifies five categories (Unrelated, Unlikely, Possible, Probable, Definite).",
+   "evidence": [
+    "AE relatedness is assessed by the Investigator using the following categories: * Related: ... * Possibly Related: ... * Unlikely Related: ... * Unrelated:",
+    "Relationship to study drug (Unrelated, Unlikely, Possible, Probable, Definite)."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 5,
+  "dropped_input": 0,
+  "unsupported_claim": 3,
+  "broken_reference": 0,
+  "projection_gap": 0
+ }
+}

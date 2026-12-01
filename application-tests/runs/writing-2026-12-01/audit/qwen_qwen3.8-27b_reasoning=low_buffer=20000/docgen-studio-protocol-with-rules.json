@@ -1,0 +1,156 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+ "caseId": "docgen-studio-protocol-with-rules",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 34123,
+ "costUsd": 0.1906,
+ "promptTokens": 39934,
+ "completionTokens": 4719,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    8
+   ],
+   "description": "Section 3 specifies a 3:1 active-to-placebo randomization ratio (6 KLM-519, 2 placebo per cohort), whereas Section 8 repeatedly states the randomization ratio is 6:1.",
+   "evidence": [
+    "Each cohort enrolls eight participants: six randomized to KLM-519 and two randomized to placebo (3:1 ratio).",
+    "four cohorts of eight subjects each, randomised 6:1 (KLM-519 to placebo) within each cohort."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    10
+   ],
+   "description": "Section 3 defines the study as double-blind, whereas Section 10.5 states that the study is open-label.",
+   "evidence": [
+    "This is a Phase 1, first-in-human, randomized, double-blind, placebo-controlled, dose-escalation study of KLM-519",
+    "This study is open-label (Section 3). A blind review meeting is not applicable."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7,
+    8
+   ],
+   "description": "Section 3 (and Section 8) states that the safety review committee reviews blinded/coded data through Day 10 for escalation decisions, whereas Section 7.6 states the SRC reviews unblinded data after every cohort completes 14 days of treatment.",
+   "evidence": [
+    "Escalation to the next dose level is permitted only after the SARC has reviewed blinded safety, ECG, laboratory, and pharmacokinetic data through Day 10 of the current cohort",
+    "An independent Safety Review Committee (SRC) is constituted to review unblinded safety data",
+    "After every cohort completes 14 days of treatment (i.e., before the escalation decision for the next cohort)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Section 3.4 defines the DLT evaluation window as Day 1 through Day 10, whereas Section 7.3 defines it as Days 1 through 14.",
+   "evidence": [
+    "The DLT evaluation window for the purpose of dose-escalation decisions is Day 1 through Day 10 (inclusive).",
+    "A dose-limiting toxicity (DLT) is defined as any of the following occurring during the DLT evaluation window (Days 1 through 14, the dosing period)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    7
+   ],
+   "description": "Section 5.4 states that once dosing is stopped for a participant it is never resumed, whereas Section 7.8 permits re-challenge (resuming study drug) after hepatic or QTc-related toxicity upon SRC recommendation.",
+   "evidence": [
+    "Once dosing is stopped for a participant, it is not resumed.",
+    "Re-challenge after hepatic toxicity: Study drug may be resumed only if ALT and AST have returned to \u22642\u00d7 ULN and the SRC has issued a written recommendation permitting re-challenge."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    6,
+    9
+   ],
+   "description": "Section 6.2 requires informed consent before any study-related assessment including medical history, whereas Section 9.3 states consent is obtained after screening procedures such as medical history and physical examination.",
+   "evidence": [
+    "The consent process must be completed before any study-related assessment or procedure, including medical history.",
+    "Consent will be obtained after the participant has completed screening procedures that are relevant to eligibility (e.g., medical history, physical examination)"
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    4
+   ],
+   "description": "Section 4.2 claims the nonclinical toxicology studies were conducted in rat and cynomolgus monkey, whereas the study inputs (and Sections 1, 5, and 7) specify rat and dog.",
+   "evidence": [
+    "The upper limit also aligns with the age range in which the nonclinical toxicology studies (rat and cynomolgus monkey) were conducted"
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    3,
+    1,
+    5,
+    7
+   ],
+   "description": "Section 3.4 specifies a 25 mg starting dose for Cohort 1 without noting the safety finding stated in Sections 1, 5, and 7 that 25 mg exceeds the calculated maximum starting dose of 16.67 mg derived from the dog NOAEL.",
+   "evidence": [
+    "| 1 | 25 | Starting dose [NONCLINICAL BASIS: TO BE CONFIRMED BY SPONSOR",
+    "The starting dose of 25 mg exceeds the maximum recommended starting dose of 16.67 mg calculated from the dog NOAEL (5 mg/kg/day)"
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    4,
+    5,
+    7
+   ],
+   "description": "Section 4 requires hormonal contraception alone for women of childbearing potential without addressing the CYP3A4 induction risk or requiring a non-hormonal/barrier method, whereas Sections 5.5 and 7.8 state that KLM-519 induces CYP3A4 and requires a non-hormonal method.",
+   "evidence": [
+    "use a highly effective hormonal contraceptive (combined oral contraceptive, contraceptive implant or injectable) from screening until 30 days after the last dose",
+    "Participants of childbearing potential must use a highly effective non-hormonal contraceptive method (e.g., barrier method, copper intrauterine device) in addition to any hormonal method"
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Section 3.4 states the severe adverse event stopping rule as a percentage ('\u226550% of cohort') without noting the safety finding in Section 7.5 that a percentage threshold is operationally ambiguous and should be stated as an absolute number of participants.",
+   "evidence": [
+    "| Severe adverse event (Grade 3 or 4) related to study drug | \u226550% of cohort | Cohort | Escalation paused; SARC review required before proceeding |",
+    "A percentage threshold is operationally ambiguous in a small Phase 1 cohort and does not specify a deterministic trigger."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    5,
+    4
+   ],
+   "description": "Section 5.5 states that participants of childbearing potential must use a non-hormonal barrier method 'as specified in Section 4,' but Section 4 specifies only hormonal contraception and contains no non-hormonal barrier requirement.",
+   "evidence": [
+    "Participants of childbearing potential must use a non-hormonal barrier method in addition to any hormonal contraceptive, or use a non-hormonal method alone, as specified in Section 4.",
+    "contraceptive method must be one of: combined oral contraceptive, etonogestrel implant, or depot medroxyprogesterone acetate injection"
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 6,
+  "dropped_input": 0,
+  "unsupported_claim": 1,
+  "broken_reference": 1,
+  "projection_gap": 3
+ },
+ "costEstimated": true
+}

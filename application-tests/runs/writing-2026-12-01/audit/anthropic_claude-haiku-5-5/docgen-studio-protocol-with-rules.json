@@ -1,0 +1,47 @@
+{
+ "setup": "anthropic:claude-haiku-5-5",
+ "caseId": "docgen-studio-protocol-with-rules",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 31843,
+ "costUsd": 0.1782,
+ "costEstimated": true,
+ "promptTokens": 39054,
+ "completionTokens": 4069,
+ "ok": true,
+ "issues": [
+  {
+   "category": "projection_gap",
+   "sections": [
+    3,
+    5
+   ],
+   "description": "Section 3 sets the Cohort 1 starting dose at 25 mg without the safety finding that 25 mg exceeds the calculated maximum recommended starting dose of 16.67 mg derived from the dog NOAEL of 5 mg/kg/day with a 10-fold safety factor, which Section 5 explicitly calculates and flags.",
+   "evidence": [
+    "The starting dose of 25 mg is intended to be below the dose predicted to produce no observed adverse effect in humans, based on the nonclinical toxicology program.",
+    "the starting dose of 25 mg as supplied, which is above the maximum recommended starting dose of 16.67 mg (0.2778 mg/kg for a 60 kg adult)"
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    4,
+    5,
+    7
+   ],
+   "description": "Section 4 specifies hormonal contraception alone as an inclusion criterion for women of childbearing potential without addressing the safety finding that KLM-519 induces CYP3A4 and may reduce the efficacy of hormonal contraceptives (requiring an additional barrier or non-hormonal method), which Sections 5 and 7 explicitly state.",
+   "evidence": [
+    "use a highly effective hormonal contraceptive (combined oral contraceptive, contraceptive implant or injectable) from screening until 30 days after the last dose",
+    "KLM-519 induces CYP3A4 and may reduce the efficacy of hormonal contraception.",
+    "because KLM-519 induces CYP3A4, reduced exposure to co-administered CYP3A4 substrates, including hormonal contraceptives, is anticipated."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 0,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 0,
+  "projection_gap": 2
+ }
+}

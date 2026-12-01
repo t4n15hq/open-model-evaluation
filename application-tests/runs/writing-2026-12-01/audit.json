@@ -1,0 +1,2178 @@
+{
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "documents": [
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "caseId": "docgen-ind-cmc-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 25372,
+   "costUsd": 0.1303,
+   "costEstimated": true,
+   "promptTokens": 24432,
+   "completionTokens": 3803,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      4
+     ],
+     "description": "Section 3.2 states that the drug product batches are described in the inputs as manufactured under GMP, whereas Section 4.4 states that neither the 10 mg nor the 50 mg drug product batches are described as GMP batches in the inputs.",
+     "evidence": [
+      "the drug product batches are described as manufactured \"under GMP\" at a contract manufacturer.",
+      "Neither the 10 mg batch nor the 50 mg batches are described as GMP or GLP batches in the inputs."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      4
+     ],
+     "description": "Section 4.2 states that the pH 1.2 solubility (0.9 mg/mL) is approximately 150 times the 10 mg tablet strength in 900 mL, whereas 10 mg in 900 mL is 0.0111 mg/mL, making 0.9 mg/mL approximately 81 times that concentration.",
+     "evidence": [
+      "consistent with the BRX-208 solubility at pH 1.2 of 0.9 mg/mL, which is approximately 150 times the 10 mg tablet strength in 900 mL."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.1 states that drug substance batches DS-2101 and DS-2003 are on stability study, whereas the inputs only describe stability studies for drug product batches DP-301, DP-302, and DP-303 and do not report any drug substance stability studies.",
+     "evidence": [
+      "The batches on study are DS-2101 (GMP, used for the clinical drug product) and DS-2003 (used in the GLP toxicology studies)."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      6
+     ],
+     "description": "Section 6.3 states that the reported aqueous solubility values (0.9 mg/mL at pH 1.2 and 0.05 mg/mL at pH 6.8) were measured at 25 °C, which is not stated in the study inputs.",
+     "evidence": [
+      "Water solubility: 0.9 mg/mL at pH 1.2 and 0.05 mg/mL at pH 6.8 (from the drug substance input). These values are measured at 25 °C"
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 1,
+    "dropped_input": 0,
+    "unsupported_claim": 3,
+    "broken_reference": 0,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "caseId": "docgen-nda-clinical-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 30331,
+   "costUsd": 0.1272,
+   "costEstimated": true,
+   "promptTokens": 20717,
+   "completionTokens": 4335,
+   "ok": true,
+   "issues": [
+    {
+     "category": "broken_reference",
+     "sections": [
+      1
+     ],
+     "description": "Section 1.4 refers to Section 3 as 'Clinical Safety' for infection data and to Section 2 for embryo-fetal data, but Section 2 is Overall Summary of Quality, Section 3 is Nonclinical Overview and Summary, and clinical safety is in Section 4.",
+     "evidence": [
+      "Refer to Section 3 (Clinical Safety) for the infection data and the proposed risk management approach.",
+      "Embryo-fetal data are described in Section 2."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      3
+     ],
+     "description": "Section 3.1.3 cites clinical QTcF data in '5.3.5', which does not exist in this document (Section 5.3 is Long-Term Safety Study with no subsections; Phase 3 ECG data are in Section 4.4.4 and TQT data are in Section 5.5).",
+     "evidence": [
+      "The cardiovascular findings are relevant to the clinical QTcF data summarised in 5.3.5"
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      4
+     ],
+     "description": "Section 4 refers to 'Section 3 (Quality)' and '(Section 3)' for the stability shelf life discrepancy, whereas Quality is Section 2; Section 4.2.2 also refers to 'Section 4.2.4 below', which does not exist.",
+     "evidence": [
+      "This shelf life is not a clinical overview item and is referred to Section 3 (Quality) for correction",
+      "(c) safety margins from nonclinical studies (Section 4.2.4 below and Section 2.6.4 for toxicology)",
+      "(d) the stability shelf life discrepancy (Section 3)"
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.1 states that pooled AE data are presented in 'Section 5.3 summary below', but Section 5.3 is a placeholder for Long-Term Safety Study; Sections 5.1, 5.3, and 5.5 also misdirect clinical safety, exposure, and QTc risk cross-references to Section 2 (Quality).",
+     "evidence": [
+      "the pooled AE data are presented in Section 5.3 summary below.",
+      "relevant to the infection risk assessment in Section 2 and the proposed labeling in Section 1.",
+      "address the risk in labeling and in Section 2."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      1
+     ],
+     "description": "Section 1.4 states that nausea meets the threshold of 5% and at least twice placebo, but the reported nausea rates are 5.0% versus 3.1%, which is less than twice the placebo rate.",
+     "evidence": [
+      "Nausea: 29 versus 18 participants (5.0% versus 3.1%)",
+      "The labeling threshold of 5% and at least twice placebo is met for nausea only."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.2 states that the pooled safety population of 580 per arm does not match the sum of 300 and 280 per arm, and then immediately states that 300 + 280 = 580 per arm is consistent.",
+     "evidence": [
+      "the pooled safety population of 580 per arm (1,160 total) does not match a simple sum of 300 and 280 per arm.",
+      "(300 + 280 = 580 per arm; this is consistent per arm)"
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 1,
+    "dropped_input": 0,
+    "unsupported_claim": 1,
+    "broken_reference": 4,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "caseId": "docgen-studio-protocol-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 32981,
+   "costUsd": 0.1933,
+   "costEstimated": true,
+   "promptTokens": 41384,
+   "completionTokens": 4610,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      6
+     ],
+     "description": "Sections 3.2 and 3.5 state that the screening window is Day -28 to Day 0 (citing Section 6), whereas Section 6.1 states that screening is performed within Day -28 to Day -1.",
+     "evidence": [
+      "screening window Day -28 to Day 0 as stated in Section 6",
+      "Screening window: Day -28 to Day 0",
+      "Screening is performed within the window of Day -28 to Day -1"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      5
+     ],
+     "description": "Section 4 (Exclusion 3) excludes strong or moderate CYP3A4 inhibitors and inducers, whereas Section 5.5 prohibits only strong CYP3A4 inhibitors and inducers and lists moderate CYP3A4 inhibitors or inducers as permitted with caution.",
+     "evidence": [
+      "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+      "Permitted with caution: moderate CYP3A4 inhibitors or inducers, QT-prolonging agents, and agents with hepatotoxic potential."
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      3
+     ],
+     "description": "Section 3.4 specifies the starting dose, dose levels, and exposure limits without stating the nonclinical NOAEL exposures or prior single ascending dose human data that justify them, even though Sections 1, 5, and 7 state those findings.",
+     "evidence": [
+      "The starting dose is 10 mg once daily, for a reference body weight of 60 kg.",
+      "Predicted exposure at the next dose must remain below:\n- Cmax: 1250 ng/mL\n- AUC: 15000 ng·h/mL"
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      1,
+      7
+     ],
+     "description": "Sections 1 (4.5), 7.5, and 7.8.1 refer to Section 3 for the human equivalent exposure assessment, exposure margin assessment, and derivation of the exposure limits, but Section 3 does not contain these derivations or assessments.",
+     "evidence": [
+      "The human equivalent exposure assessment and the human dose basis for this study are presented in Section 3, and are not repeated here.",
+      "The derivation of these limits is provided in Section 3 and is not repeated here.",
+      "the sponsor's exposure margin assessment, which is described in Section 3."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      4,
+      8
+     ],
+     "description": "Sections 4.3 and 8.7 refer to Section 6 for safety stopping rules, but Section 6 contains only the schedule of assessments and procedures and does not define stopping rules (which are in Sections 3 and 7).",
+     "evidence": [
+      "Hepatic safety stopping rules are defined in Section 3 and Section 6.",
+      "Early stopping for safety is governed by the stopping rules in Section 3 and Section 6; this section does not restate them."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.4 refers to Section 3 for serious adverse event reporting timelines, but Section 3 does not contain SAE reporting timelines (which are in Section 7.7).",
+     "evidence": [
+      "Report as a serious adverse event within the timelines in Section 3."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      7
+     ],
+     "description": "Section 7.8.3 refers to Section 6 for concomitant medication rules, but Section 6 only schedules concomitant medication reviews and does not state rules on permitted or prohibited medications (which are in Sections 4 and 5.5).",
+     "evidence": [
+      "Symptomatic treatment is permitted per the concomitant medication rules in Section 6."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 2,
+    "dropped_input": 0,
+    "unsupported_claim": 0,
+    "broken_reference": 4,
+    "projection_gap": 1
+   }
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 38205,
+   "costUsd": 0.1694,
+   "costEstimated": true,
+   "promptTokens": 30771,
+   "completionTokens": 5138,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "description": "Sections 1, 3, and 4 describe the trial as a first-in-human study or first exposure to ALV-412 in humans, contradicting Sections 2 and 5, which state that a single ascending dose study (ALV-412-101) in healthy volunteers has already been completed.",
+     "evidence": [
+      "This Phase 1 study enrols healthy adult volunteers and is a first assessment of safety, tolerability and pharmacokinetics of ALV-412 in humans.",
+      "This is a Phase 1, first-in-human, randomised, double-blind, placebo-controlled, sequential-cohort, dose-escalation study",
+      "ALV-412 has completed single ascending dose evaluation in healthy volunteers (study ALV-412-101)"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      3
+     ],
+     "description": "Section 1 states that total participant duration is 10 weeks including screening and follow-up to Day 42, whereas Section 3.1 states that per-participant duration is up to 42 days from the screening visit to the end-of-study visit.",
+     "evidence": [
+      "total duration of participation is 10 weeks, including screening and follow-up to Day 42 (end of study).",
+      "Per participant: up to 42 days from the screening visit to the end-of-study visit, comprising a screening period of up to 28 days before admission"
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      4,
+      2,
+      5
+     ],
+     "description": "Section 4 justifies the hepatic exclusion criteria (ALT, AST, or total bilirubin above ULN and history of liver disease) solely by the MASH development indication, omitting the nonclinical dog finding of hepatocellular hypertrophy and elevated ALT stated in Sections 2 and 5.",
+     "evidence": [
+      "are included because ALV-412 is being developed for a liver indication and hepatic safety in healthy volunteers must be characterised in participants without pre-existing hepatic dysfunction.",
+      "In the 13-week dog study with a 4-week recovery period, hepatocellular hypertrophy with alanine aminotransferase (ALT) up to 2.5 times the concurrent control mean occurred at 30 mg/kg/day"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      2,
+      4,
+      5
+     ],
+     "description": "Sections 2.2 and 4 prohibit both strong and moderate CYP3A4 inhibitors or inducers, whereas Section 5.8 prohibits only strong CYP3A4 inhibitors or inducers and lists strong or moderate agents under permitted therapy subject to investigator review.",
+     "evidence": [
+      "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+      "Participants must not take known strong CYP3A4 inhibitors or inducers during the dosing period and the washout period that follows"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      7
+     ],
+     "description": "Footnote b in Section 7 states that Day 15 ECGs are absent by design and not required, contradicting the Schedule of Activities table in the same section, which schedules triplicate 12-lead ECGs on Day 15.",
+     "evidence": [
+      "The Day 4 and Day 15 entries are absent by design; the protocol does not require ECGs on those days.",
+      "| 12-lead ECG (triplicate) | X | X | X | X |  | X | X |  | X | X |  | X |"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      10
+     ],
+     "description": "Section 10.2 states that women must use contraception until the end of the follow-up period (Day 42, 14 days post-dose) and men must use a condom from screening until the end of follow-up, contradicting Section 4, which requires contraception until 30 days post-dose for women and from Day 1 until 90 days post-dose for men.",
+     "evidence": [
+      "agree to use a highly effective method of contraception from screening until 30 days after the last dose",
+      "agree to use a condom from Day 1 until 90 days after the last dose and not to donate sperm during that time",
+      "must use a highly effective method of contraception from screening until the end of the follow-up period."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      10,
+      7
+     ],
+     "description": "Section 10.1.1 states that hepatic signal and QTcF prolongation AESIs are defined in Section 7, but Section 7 does not define AESIs or provide hepatic or QTcF thresholds.",
+     "evidence": [
+      "An adverse event of special interest (AESI) for this study is any AE of hepatic signal, including elevated alanine aminotransferase, aspartate aminotransferase or total bilirubin, or any QTcF prolongation, as defined in Section 7."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      10,
+      7
+     ],
+     "description": "Section 10.2 states that pregnancy outcome collection and reporting are specified in Section 7, but Section 7 contains no procedures for collecting or reporting pregnancy outcomes.",
+     "evidence": [
+      "Information on pregnancy outcomes is collected and reported as specified in Section 7."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 5,
+    "dropped_input": 0,
+    "unsupported_claim": 0,
+    "broken_reference": 2,
+    "projection_gap": 1
+   }
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "caseId": "docgen-studio-protocol-with-rules",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 31843,
+   "costUsd": 0.1782,
+   "costEstimated": true,
+   "promptTokens": 39054,
+   "completionTokens": 4069,
+   "ok": true,
+   "issues": [
+    {
+     "category": "projection_gap",
+     "sections": [
+      3,
+      5
+     ],
+     "description": "Section 3 sets the Cohort 1 starting dose at 25 mg without the safety finding that 25 mg exceeds the calculated maximum recommended starting dose of 16.67 mg derived from the dog NOAEL of 5 mg/kg/day with a 10-fold safety factor, which Section 5 explicitly calculates and flags.",
+     "evidence": [
+      "The starting dose of 25 mg is intended to be below the dose predicted to produce no observed adverse effect in humans, based on the nonclinical toxicology program.",
+      "the starting dose of 25 mg as supplied, which is above the maximum recommended starting dose of 16.67 mg (0.2778 mg/kg for a 60 kg adult)"
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      4,
+      5,
+      7
+     ],
+     "description": "Section 4 specifies hormonal contraception alone as an inclusion criterion for women of childbearing potential without addressing the safety finding that KLM-519 induces CYP3A4 and may reduce the efficacy of hormonal contraceptives (requiring an additional barrier or non-hormonal method), which Sections 5 and 7 explicitly state.",
+     "evidence": [
+      "use a highly effective hormonal contraceptive (combined oral contraceptive, contraceptive implant or injectable) from screening until 30 days after the last dose",
+      "KLM-519 induces CYP3A4 and may reduce the efficacy of hormonal contraception.",
+      "because KLM-519 induces CYP3A4, reduced exposure to co-administered CYP3A4 substrates, including hormonal contraceptives, is anticipated."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 0,
+    "dropped_input": 0,
+    "unsupported_claim": 0,
+    "broken_reference": 0,
+    "projection_gap": 2
+   }
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "caseId": "docgen-ind-cmc-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 24397,
+   "costUsd": 0.1373,
+   "costEstimated": true,
+   "promptTokens": 30246,
+   "completionTokens": 3103,
+   "ok": true,
+   "issues": [
+    {
+     "category": "broken_reference",
+     "sections": [
+      3,
+      4,
+      5
+     ],
+     "description": "Section 3 refers to Section 4 for the proposed shelf life, storage condition, and 36-month ongoing stability study data, but Section 4 only covers analytical controls and specifications; stability data and proposed shelf life/storage conditions are in Section 5.",
+     "evidence": [
+      "The storage condition on the label must match the shelf life and storage condition proposed in Sections 2 and 4.",
+      "any extension requires the 36-month ongoing study data (Section 4)."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      5,
+      4
+     ],
+     "description": "Section 5.3 states that the stability-indicating capability of the HPLC degradation-product method is established in Section 4, whereas Section 4.2 explicitly states that stability-indicating capability has not yet been demonstrated and requires forced-degradation and peak-purity data from the sponsor.",
+     "evidence": [
+      "Stability-indicating capability of the HPLC degradation-product method is established in Section 4.",
+      "[SPONSOR TO SUPPLY: forced-degradation study report and peak-purity data.]"
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 0,
+    "dropped_input": 0,
+    "unsupported_claim": 0,
+    "broken_reference": 2,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "caseId": "docgen-nda-clinical-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 26594,
+   "costUsd": 0.1419,
+   "costEstimated": true,
+   "promptTokens": 27375,
+   "completionTokens": 3984,
+   "ok": true,
+   "issues": [
+    {
+     "category": "broken_reference",
+     "sections": [
+      1
+     ],
+     "description": "Section 1.4 refers to 'Section 2.7.4' for safety details, but no Section 2.7.4 exists in this document; Section 2 ends at 2.4, and the Module 2.7.4 Integrated Safety Analysis is in Section 4.4.",
+     "evidence": [
+      "Efficacy and safety figures are from Sections 5 and 2.7.4; they are referenced here only as the basis for label statements.",
+      "Pooled Phase 3 safety population: CRN-710 n=580, placebo n=580 (details in Section 2.7.4)."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      2
+     ],
+     "description": "The opening of Section 2 cites Section 2.1.9 for the registration batch number input issue, but Section 2.1.9 covers Drug Substance Stability; the registration batch number check is in Section 2.2.8.",
+     "evidence": [
+      "Two input issues are marked below: the proposed shelf life (Section 2.2.8) and the registration batch number (Section 2.1.9).",
+      "Input check on registration batch number: The inputs state that stability was run on three commercial-scale batches"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.1.2 claims the pooled safety population (580 per arm) is 20 fewer per arm than 600 randomized across the two studies combined, contradicting its own sum (300 + 280 = 580 per arm) and the consolidated open items (580 per arm randomized across both studies).",
+     "evidence": [
+      "which is 20 fewer per arm than the 600 randomized across the two studies combined (CRN-301 plus CRN-302: 300 + 280 = 580 per arm).",
+      "reconciliation of the pooled safety population (580 per arm) with the randomized population (580 per arm across both studies)"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.1.5 states that none of the three most common AEs reaches 5% in the CRN-710 arm, directly contradicting the percentages immediately cited (7.1% for URTI and 5.0% for nausea) and the next sentence.",
+     "evidence": [
+      "By count, none of these reaches 5% in the CRN-710 arm (41/580 = 7.1%; 29/580 = 5.0%; 26/580 = 4.5%).",
+      "Upper respiratory tract infection (7.1% vs 5.7%) and nausea (5.0% vs 3.1%) meet or approximate the 5% reporting threshold"
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.2.5 cites '231 vs 260 events' as the pooled counts to be reconciled, which are numbers not present in the study inputs (the pooled TEAE counts are 331 vs 284).",
+     "evidence": [
+      "A study-by-study reconciliation of the pooled counts (231 vs 260 events, infections and the Pneumocystis jirovecii case by study) is requested"
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 2,
+    "dropped_input": 0,
+    "unsupported_claim": 1,
+    "broken_reference": 2,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "caseId": "docgen-studio-protocol-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 30368,
+   "costUsd": 0.2083,
+   "costEstimated": true,
+   "promptTokens": 48762,
+   "completionTokens": 4137,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      7,
+      8
+     ],
+     "description": "Sections 3 and 7 state that the Safety Review Committee reviews blinded data for dose-escalation decisions, whereas Section 8 states that the SRC conducts unblinded review for dose-escalation decisions.",
+     "evidence": [
+      "The SRC reviews blinded data for escalation decisions.",
+      "SRC escalation review uses blinded data.",
+      "made by the Safety Review Committee on unblinded review of accumulating data"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      7
+     ],
+     "description": "Section 3.4 defines the DLT evaluation window as Day 1 through Day 14 of each cohort, whereas Section 7.3 defines it as the full 28-day dosing period.",
+     "evidence": [
+      "The DLT evaluation window runs from the first dose through Day 14 of each cohort, aligned with the SRC review data cut for escalation.",
+      "The DLT window is the 28-day dosing period for each cohort."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      5,
+      7
+     ],
+     "description": "Section 5.4 states that no dose reduction or interruption-and-resume is permitted, but its own management table allows brief dose omission and resumption for related Grade 2 AEs and Section 7.8 permits rechallenge at the same or a reduced dose.",
+     "evidence": [
+      "No dose reduction, interruption-and-resume or intra-participant re-escalation is permitted, and there is no dose modification below the assigned cohort dose.",
+      "Brief dose omission (not exceeding [NUMBER] consecutive doses: TO BE CONFIRMED BY SPONSOR) is allowed at investigator discretion until the event is Grade 1 or baseline; dosing then resumes",
+      "rechallenge at the same or a reduced dose may be considered only with prior written agreement of the medical monitor and SRC."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      5
+     ],
+     "description": "Section 4 excludes use of moderate CYP3A4 inhibitors, whereas Section 5.5 lists moderate CYP3A4 inhibitors as permitted with caution and prior medical monitor approval.",
+     "evidence": [
+      "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+      "Moderate CYP3A4 inhibitors, weak inducers and other CYP3A4 substrates with narrow therapeutic index: only with prior medical monitor approval and documented rationale."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      3
+     ],
+     "description": "Section 3.4 refers to Section 9 for safety reporting timelines, but safety reporting timelines are in Section 7.7 and Section 9.4 explicitly defers them to Section 7.7.",
+     "evidence": [
+      "Safety reporting timelines are in Section 9."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.4 refers to Section 8 for safety reporting, but Section 8 is Statistical Considerations and safety reporting is in Section 7.",
+     "evidence": [
+      "Report within 24 hours of site awareness per Section 8 (safety reporting)."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.6 refers to Section 9 for statistical analysis and analysis populations, but Section 9 is Regulatory & Ethical Considerations and analysis populations are in Section 8.2.",
+     "evidence": [
+      "Non-compliance is considered in the analysis populations defined in Section 9 (statistical analysis)."
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      3
+     ],
+     "description": "Section 3 specifies the 10 mg starting dose and 28-day dosing duration without the nonclinical NOAEL/exposure margins and SAD study justification that are already stated in Sections 1.5 and 5.2.",
+     "evidence": [
+      "The starting dose is 10 mg. [STARTING DOSE JUSTIFICATION: THE BASIS (NOAEL, HUMAN EQUIVALENT DOSE USING A 60 KG REFERENCE BODY WEIGHT, AND SAFETY FACTOR, OR MABEL)",
+      "[NONCLINICAL SUPPORT FOR 28-DAY DOSING: TO BE CONFIRMED BY SPONSOR, INCLUDING SPECIES, STUDY DURATION AND NOAEL.]"
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 4,
+    "dropped_input": 0,
+    "unsupported_claim": 0,
+    "broken_reference": 3,
+    "projection_gap": 1
+   }
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 2,
+   "ms": 106894,
+   "costUsd": 0.2236,
+   "costEstimated": true,
+   "promptTokens": 40083,
+   "completionTokens": 6890,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      2,
+      5,
+      9
+     ],
+     "description": "Section 2.1 (and Section 9.2.3) states that the predicted steady-state Cmax at 50 mg is 400 ng/mL with a 6.25-fold dog NOAEL margin and 15-fold rat NOAEL margin, whereas Section 5.2 states a predicted Cmax of 300 ng/mL with an 8.3-fold dog NOAEL margin and 20-fold rat NOAEL margin.",
+     "evidence": [
+      "Predicted steady-state Cmax at 50 mg once daily | 400 ng/mL",
+      "Predicted Cmax at 50 mg: 300 ng/mL, which is 0.24 times the 1250 ng/mL limit",
+      "Margin to the dog NOAEL exposure (Cmax 2500 ng/mL; AUC 30000 ng.h/mL): 8.3-fold for Cmax"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      6,
+      7
+     ],
+     "description": "Sections 3.5.2 and 6.1.1/6.1.4 require permanent discontinuation of study drug without rechallenge for confirmed ALT or AST above 3 x ULN, whereas Section 7.2.5 states that it leads to interruption of study drug and withholding of dose escalation within the cohort until review.",
+     "evidence": [
+      "Study drug is stopped permanently in the affected participant for any of the following.",
+      "ALT or AST above 3 x ULN, confirmed on repeat testing within 72 hours | Stop dosing in that participant",
+      "In healthy volunteers, a confirmed ALT or AST above 3 x ULN leads to interruption of study drug and withholding of dose escalation within the cohort until review."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      10
+     ],
+     "description": "Section 4 (Inclusion criterion 6) requires male participants with a partner of childbearing potential to use a condom and not donate sperm, whereas Section 10.2 additionally requires them to ensure that their partner uses a highly effective method of contraception.",
+     "evidence": [
+      "Men with a partner of childbearing potential agree to use a condom from Day 1 until 90 days after the last dose and not to donate sperm during that time",
+      "Male participants with partners who are WOCBP must use a condom and ensure that the partner uses a highly effective method for the same period."
+     ]
+    },
+    {
+     "category": "dropped_input",
+     "sections": [
+      7
+     ],
+     "description": "The inputs identify kidney as a nonclinical target organ, specify renal function monitoring, and include serum creatinine as a laboratory data element, but Section 7.2.5 (Laboratory Assessments) omits any mention of renal function or serum creatinine monitoring.",
+     "evidence": [
+      "Clinical chemistry: [PARAMETER LIST: TO BE CONFIRMED BY SPONSOR]. Liver tests include at minimum ALT, AST, alkaline phosphatase, total and direct bilirubin and gamma-glutamyl transferase",
+      "Liver safety monitoring: Hepatic safety is a prioritised element for a compound developed for a liver indication and given for 28 days."
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      3
+     ],
+     "description": "Section 3.2 presents the 10, 25 and 50 mg dose levels and 28-day dosing duration without the nonclinical safety findings (13-week rat and dog NOAELs and exposures) or prior human single-ascending-dose results (ALV-412-101) that justify them, even though Sections 2 and 5.2 state those findings.",
+     "evidence": [
+      "The nonclinical basis for the starting dose, including the species, no-observed-adverse-effect level, human equivalent dose calculation and safety factor... is [NONCLINICAL DOSE JUSTIFICATION: TO BE SUPPLIED BY SPONSOR]."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      2
+     ],
+     "description": "Section 2 misdirects multiple cross-references to the wrong sections: Section 3 is Trial Design (not Trial Objectives and Estimands), Section 4 is Trial Population (not Trial Design), Section 8 is Statistical Considerations (not Safety Monitoring and Stopping Rules), and concomitant medications are in Section 5.8 (not Section 6).",
+     "evidence": [
+      "Objectives, endpoints and the analysis metrics that trace to them are defined in Section 3 (Trial Objectives and Estimands).",
+      "The dose escalation scheme, cohort sizes and dose-escalation decision rules are set out in Section 4 and Section 8 (Safety Monitoring and Stopping Rules).",
+      "These are prohibited within 14 days or 5 half-lives, whichever is longer, before Day 1 (Section 5, and Section 6 for concomitant medications)."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      4
+     ],
+     "description": "Section 4 refers to subsections 4.4 and 4.5, which do not exist in the document.",
+     "evidence": [
+      "Women of childbearing potential may take part under the contraception requirements in Section 4.4 and the pregnancy exclusion.",
+      "whether a single repeat is permitted for an out-of-range value is addressed in Section 4.5."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      7
+     ],
+     "description": "Section 7 refers to Section 9 for analysis populations, treatment-policy handling, and BLQ handling (which are in Section 8), Section 8 for AE/SAE definitions and reporting contacts (which are in Section 10.1), and Section 6 for dosing conditions (which are in Section 5.3).",
+     "evidence": [
+      "Analysis populations and the treatment-policy handling of events after early discontinuation are in Section 9.",
+      "Definitions, follow-up until resolution, and reporting contacts are in Section 8.",
+      "Dosing conditions (fasted or fed, time of day, water volume) are specified in Section 6."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      9
+     ],
+     "description": "Section 9 repeatedly cites Section 8 for dose-escalation and stopping criteria (which are in Sections 3.5 and 6.1) and for AE/SAE definitions (which are in Section 10.1), whereas Section 8 is Statistical Considerations.",
+     "evidence": [
+      "Protocol-specified safety criteria that govern dose escalation and stopping are in the safety and trial design sections of this protocol (Sections 3 and 8).",
+      "Report adverse events and serious adverse events as defined in Section 8",
+      "The criteria that mandate a pause or stop are set out in Section 8 and will be restated in the SRC charter."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      10
+     ],
+     "description": "Sections 10.1 and 10.2 refer to the schedule of activities in Section 1, but Section 1.3 explicitly states that the schedule of activities is in the assessments section (Section 7) and is not restated in Section 1.",
+     "evidence": [
+      "refer to the schedule of activities in Section 1",
+      "WOCBP must have a negative serum pregnancy test at screening and a negative test before dosing (schedule per Section 1)",
+      "The schedule of activities is given in the assessments section of this protocol and is not restated here."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 3,
+    "dropped_input": 1,
+    "unsupported_claim": 0,
+    "broken_reference": 5,
+    "projection_gap": 1
+   }
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "caseId": "docgen-studio-protocol-with-rules",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 37073,
+   "costUsd": 0.2145,
+   "costEstimated": true,
+   "promptTokens": 49140,
+   "completionTokens": 4471,
+   "ok": true,
+   "issues": [
+    {
+     "category": "broken_reference",
+     "sections": [
+      4
+     ],
+     "description": "Section 4.1 refers to Section 12 for the informed consent form, but the document has only 10 sections (informed consent is covered in Section 9.3).",
+     "evidence": [
+      "No participant will receive a potential clinical benefit, which is stated in the informed consent form (Section 12)."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      1,
+      8
+     ],
+     "description": "Section 1.5 refers to predefined stopping rules in Sections 3 and 8, but Section 8 (Statistical Considerations) does not define stopping rules; they are in Sections 3 and 7.",
+     "evidence": [
+      "the study therefore requires rigorous electrocardiographic monitoring (Section 6) with predefined stopping rules (Sections 3 and 8).",
+      "Escalation and stopping rules are defined in Section 3 and are not restated here."
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      3,
+      1,
+      5,
+      7
+     ],
+     "description": "Section 3.4 specifies a 25 mg starting dose without the safety finding that 25 mg exceeds the calculated maximum recommended starting dose of 16.67 mg based on the dog NOAEL, whereas Sections 1.5, 5.2.1, and 7.8 state this finding.",
+     "evidence": [
+      "The starting dose is 25 mg.",
+      "Planned starting dose of 25 mg (Cohort 1), which exceeds the calculated maximum recommended starting dose of 16.67 mg for a 60 kg adult"
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      3,
+      5,
+      7
+     ],
+     "description": "Section 3.6 states the cohort-level stopping rule using a 50% threshold without the safety finding that a percentage threshold should be replaced by a fixed participant count, whereas Sections 5.3 and 7.5 state this finding.",
+     "evidence": [
+      "Severe adverse event considered related to study drug in 50% or more of participants in a cohort",
+      "the proposed fix is to state the number of participants whose related severe AE pauses escalation"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      7
+     ],
+     "description": "Section 3.4 defines the DLT evaluation window as Day 1 through Day 31, whereas Section 7.3 defines it as first dose through Day 10.",
+     "evidence": [
+      "DLT evaluation window: First dose (Day 1) through Day 31",
+      "DLT evaluation window: From the first dose through Day 10 of each cohort, the data reviewed by the SRC before escalation (Section 3)."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      5,
+      7
+     ],
+     "description": "Section 5.4 prohibits interruption-and-resume and re-challenge for individual participants, whereas Section 7.8 permits re-challenge for certain discontinued participants with medical monitor and SRC approval.",
+     "evidence": [
+      "No dose reduction, interruption-and-resume, or re-escalation of individual participants is permitted in this study.",
+      "For other discontinued participants, re-challenge is permitted only with written approval of the sponsor medical monitor and the SRC"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      8
+     ],
+     "description": "Section 8.7 states that the Safety Review Committee reviews data before the transition from single to multiple dosing as set out in Section 3, whereas Section 3 schedules SRC reviews only through Day 10 before escalating to the next cohort.",
+     "evidence": [
+      "Before each dose escalation, and before the transition from single to multiple dosing, a Safety Review Committee reviews unblinded or blinded safety, tolerability, laboratory, ECG and available PK data",
+      "The SRC meets to review blinded safety, ECG, laboratory and PK data through Day 10 of the previous cohort."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 3,
+    "dropped_input": 0,
+    "unsupported_claim": 0,
+    "broken_reference": 2,
+    "projection_gap": 2
+   }
+  },
+  {
+   "setup": "mistralai/mistral-small-2603",
+   "caseId": "docgen-studio-protocol-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 44405,
+   "costUsd": 0.1685,
+   "costEstimated": true,
+   "promptTokens": 22401,
+   "completionTokens": 6755,
+   "ok": true,
+   "issues": [
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      1
+     ],
+     "description": "Section 1.5 cites specific preclinical pharmacology studies and quantitative results in diet-induced obese mice and rat precision-cut liver slices that are not present in the study inputs.",
+     "evidence": [
+      "In diet-induced obese mice, ALV-412 reduced hepatic steatosis by 60% and lowered ALT by 45% at exposures corresponding to a human dose of 50 mg once daily.",
+      "In rat precision-cut liver slices, ALV-412 decreased palmitate incorporation into triglycerides by 70% and reduced SREBP-1c mRNA expression by 55%"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      1
+     ],
+     "description": "Section 1.5 states that the predicted human Cmax at 50 mg is one-sixth of the dog NOAEL Cmax, but later in the same section claims that the 10 mg starting dose is one-sixth of the predicted steady-state Cmax at the dog NOAEL.",
+     "evidence": [
+      "systemic exposures (Cmax 6000 ng/mL in rat, 2500 ng/mL in dog) exceeded the predicted human Cmax at 50 mg (400 ng/mL) by factors of 15 and 6",
+      "The selected starting dose of 10 mg once daily corresponds to 10% of the single-dose exposure at which no safety signals were observed in humans and is one-sixth of the predicted steady-state Cmax at the dog NOAEL."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      4
+     ],
+     "description": "Section 4.1 describes this study as a first-in-human study, contradicting Section 1.5, which reports prior human data from a single ascending dose study (ALV-412-101).",
+     "evidence": [
+      "Early human data from a single ascending dose study (ALV-412-101) confirm predictable pharmacokinetics.",
+      "This first-in-human, multiple ascending dose study in healthy volunteers is designed to evaluate the safety, tolerability, pharmacokinetics and pharmacodynamics of ALV-412"
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      3,
+      7
+     ],
+     "description": "Section 3.3 refers to Section 7.3 for emergency unblinding procedures, but Section 7.3 is the Dose-Limiting Toxicity Definition and does not address unblinding.",
+     "evidence": [
+      "Emergency unblinding is permitted via the IWRS in accordance with Section 7.3.",
+      "7.3 Dose-Limiting Toxicity Definition"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      8
+     ],
+     "description": "Section 3.4 describes cohorts of 8 participants (2 sentinel plus 6 remaining) and defines MTD using 6 participants, contradicting Section 8.1, which specifies three cohorts of 10 participants each (8 ALV-412, 2 placebo).",
+     "evidence": [
+      "The first two participants in each cohort receive ALV-412 and are observed for 48 hours before the remaining six participants are dosed.",
+      "The planned sample size is 30 participants, allocated as three sequential cohorts of 10 participants each (8 ALV-412, 2 placebo), randomised 4:1 within each cohort."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      6
+     ],
+     "description": "Section 3.5 states that total study duration per participant is up to 56 days, contradicting its own listed epochs (28 days screening, 28 days treatment, 14 days follow-up = 70 days) and Section 6.1 (Day -28 to Day 42).",
+     "evidence": [
+      "Total study duration per participant: up to 56 days",
+      "Screening spans up to 28 days prior to first dose",
+      "The Follow-up epoch includes Day 35 (follow-up) and Day 42 (end of study)"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      7
+     ],
+     "description": "Section 3.4 includes ALT/AST >3xULN and QTcF >500 ms (or >60 ms increase) in the DLT definition, whereas Section 7.3 explicitly excludes Grade 3 ALT/AST elevation without bilirubin >2xULN and Grade 3 QTcF prolongation without syncope or arrhythmia from DLT.",
+     "evidence": [
+      "DLT is defined as any Grade 3 or higher adverse event considered related to study drug; ALT or AST >3×ULN confirmed on repeat testing; QTcF >500 ms or an increase >60 ms from baseline confirmed on repeat ECG.",
+      "Excluded events: Grade 3 ALT or AST elevation without total bilirubin >2×ULN and without clinical symptoms; Grade 3 QTcF prolongation without syncope or arrhythmia."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      5
+     ],
+     "description": "Section 4 (Exclusion criterion 4) permits paracetamol up to 2 g/day, whereas Section 5.5 only prohibits acetaminophen >3 g/day.",
+     "evidence": [
+      "Any prescription or non-prescription medicine, herbal remedy or supplement within 14 days before Day 1, except paracetamol up to 2 g per day and hormonal contraception",
+      "Acetaminophen >3 g/day."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      5,
+      7
+     ],
+     "description": "Section 5.4 allows dose holding, dose reduction, and re-escalation for Grade 3 ALT/AST elevation, contradicting Section 7.4, which requires permanent discontinuation for ALT or AST >3xULN confirmed on repeat testing within 72 hours.",
+     "evidence": [
+      "ALT or AST elevation | Monitor weekly; hold dose if >2× ULN and repeat within 72 h | Hold dose; reduce to [DOSE REDUCTION LEVEL 1: 50%] on resolution to Grade ≤1",
+      "Permanent discontinuation of ALV-412 will occur for any participant meeting any of the following:",
+      "ALT or AST >3×ULN confirmed on repeat testing within 72 hours."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      5,
+      6
+     ],
+     "description": "Section 5.6 states that PK sampling occurs on Days 1, 14, and 28, contradicting the Schedule of Assessments in Section 6, which schedules PK sampling on Days 1, 2, 8, 15, 28, and 29 (not Day 14).",
+     "evidence": [
+      "PK sampling on Days 1, 14, and 28 to verify exposure.",
+      "| Pharmacokinetic blood sampling |  |  | X | X |  | X | X |  | X | X |  |  |"
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      9
+     ],
+     "description": "Section 9.1 states specific regulatory filing details (IND 123456, submission date 15 March 2024, 30-day safety review status, and sponsor name ALV Therapeutics, Inc.) that are not present in the study inputs.",
+     "evidence": [
+      "The study is conducted under an Investigational New Drug application (IND 123456) submitted to the U.S. Food and Drug Administration (FDA) on 15 March 2024.",
+      "The regulatory sponsor is ALV Therapeutics, Inc."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      9
+     ],
+     "description": "Section 9.3 states that informed consent will be obtained after screening procedures and before admission, contradicting its own first sentence and Section 4 (Inclusion criterion 7), which require informed consent before any study procedure.",
+     "evidence": [
+      "Consent will be obtained by the investigator or qualified designee after screening procedures and before admission to the clinical unit.",
+      "Able to understand the study and willing to sign the informed consent form before any study procedure"
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      10
+     ],
+     "description": "Section 10.2 references Section 14 for the Monitoring Plan, but the document only has 10 sections.",
+     "evidence": [
+      "The Monitoring Plan document is referenced in Section 14."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 9,
+    "dropped_input": 0,
+    "unsupported_claim": 2,
+    "broken_reference": 2,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "caseId": "docgen-ind-cmc-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 30162,
+   "costUsd": 0.1255,
+   "costEstimated": true,
+   "promptTokens": 20292,
+   "completionTokens": 4310,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      4
+     ],
+     "description": "Section 1.5 states that total impurities in drug substance batches DS-2101 and DS-2003 are below the 0.15% qualification threshold, whereas Section 4.4.1 reports total impurities of 0.18% for DS-2101 and 0.21% for DS-2003.",
+     "evidence": [
+      "Total impurities in both batches are below the 0.50% specification limit and below the 0.15% qualification threshold.",
+      "| Total impurities | NMT 0.50% | 0.18% | 0.21% |"
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      2
+     ],
+     "description": "Section 2.2 claims that excipient compatibility studies, container extractables studies, and manufacturing process validation and scale-up from laboratory to clinical scale were performed, none of which are supported by the study inputs.",
+     "evidence": [
+      "Compatibility of BRX-208 with each excipient was assessed by visual inspection and HPLC analysis of binary and ternary mixtures after storage at accelerated conditions (40 °C / 75% RH) for 3 months.",
+      "Container compatibility was assessed by storing the formulation in the proposed HDPE bottle under accelerated conditions for 6 months. No migration of extractables or degradation of BRX-208 was observed.",
+      "The manufacturing process was developed and validated at the contract manufacturing site."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      4,
+      5
+     ],
+     "description": "Sections 4 and 5.1 claim that drug substance and drug product analytical methods have been validated per ICH Q2(R1) and that forced degradation and stress testing studies were performed, which is not supported by the study inputs.",
+     "evidence": [
+      "Method validation was performed in accordance with ICH Q2(R1) and FDA guidance on bioanalytical method validation principles as applied to pharmaceutical analysis.",
+      "The related substances method is stability-indicating, as demonstrated by forced degradation studies (acid, base, oxidative, thermal, and photolytic stress).",
+      "Stress testing (ICH Q1B) has been performed to support the development of stability-indicating methods."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      7
+     ],
+     "description": "Section 7.2 cites Section 2.1 as the drug product specification describing the tablets as white, round, film-coated tablets, but Section 2.1 is Composition and Formulation; the drug product specification is in Section 2.4.",
+     "evidence": [
+      "The drug product specification (Section 2.1) describes both the 10 mg and 50 mg tablets as white, round, film-coated tablets."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 1,
+    "dropped_input": 0,
+    "unsupported_claim": 2,
+    "broken_reference": 1,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "caseId": "docgen-nda-clinical-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 23319,
+   "costUsd": 0.1009,
+   "costEstimated": true,
+   "promptTokens": 18300,
+   "completionTokens": 3066,
+   "ok": true,
+   "issues": [
+    {
+     "category": "broken_reference",
+     "sections": [
+      1,
+      4
+     ],
+     "description": "Section 1 repeatedly cites Sections 4.7.3 and 4.7.4 for clinical pharmacology, QTc, drug interaction, and safety data, but Section 4 only extends to Section 4.5.4 (clinical pharmacology is in Section 4.1 and safety is in Section 4.4).",
+     "evidence": [
+      "below the 10-ms regulatory threshold (Section 4.7.4).",
+      "increases CRN-710 AUC by 2.1-fold (Section 4.7.4);",
+      "additional events identified in individual study safety analyses (Section 4.7.3)."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      1,
+      2,
+      3
+     ],
+     "description": "Section 1.4.9 cites Section 2.6 for rat embryo-fetal toxicity data, but Section 2 covers Quality and ends at Section 2.4.3; reproductive toxicity is in Section 3.3.5.",
+     "evidence": [
+      "skeletal variations at exposures 20 times the human exposure at 15 mg; no fertility effects observed (Section 2.6)."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.1 refers twice to Section 5.1 as the location of the pooled safety summary, whereas the pooled safety summary is actually in Section 5.3.",
+     "evidence": [
+      "Safety data for Study CRN-301 are presented in the pooled safety summary in Section 5.1 (see below).",
+      "The safety profile was consistent with the pooled experience (Section 5.1)."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      3,
+      4,
+      5
+     ],
+     "description": "Section 3.2.5 states that the 2.1-fold AUC increase with ketoconazole is unlikely to cause safety concerns, contradicting Section 3.3.6 and Sections 4.1.4/4.5.3 which warn that increased exposure from CYP3A4 inhibitors may amplify QTcF prolongation risk; Section 3.3.6 also misclassifies ketoconazole as a moderate CYP3A4 inhibitor whereas Sections 1.4.8, 4.1.3, and 5.6 classify it as a strong CYP3A4 inhibitor.",
+     "evidence": [
+      "The 2.1-fold AUC increase with ketoconazole is moderate and unlikely to cause safety concerns at the proposed dose",
+      "Use caution with moderate CYP3A4 inhibitors (2.1-fold AUC increase with ketoconazole), as increased exposure may amplify the QTcF effect.",
+      "Ketoconazole (strong CYP3A4 inhibitor) | 2.1-fold increase"
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 1,
+    "dropped_input": 0,
+    "unsupported_claim": 0,
+    "broken_reference": 3,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "caseId": "docgen-studio-protocol-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 29144,
+   "costUsd": 0.1872,
+   "costEstimated": true,
+   "promptTokens": 42877,
+   "completionTokens": 3906,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      3,
+      7
+     ],
+     "description": "Section 3 states that ALV-412 has no prior human safety or pharmacokinetic data, contradicting Sections 1 and 7, which report results from the prior single ascending dose study (ALV-412-101) in healthy volunteers.",
+     "evidence": [
+      "ALV-412 is a new chemical entity with no prior human safety or pharmacokinetic data.",
+      "The pharmacokinetic profile of ALV-412 in healthy volunteers, as characterised in the single ascending dose study (ALV-412-101), supports the design of this multiple ascending dose (MAD) study."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      7
+     ],
+     "description": "Section 3 defines the DLT evaluation window as Day 1 through Day 28, whereas Section 7 defines it as Day 1 through Day 14 and states that AEs after Day 14 are not used for dose-escalation decisions.",
+     "evidence": [
+      "The DLT evaluation window is Day 1 through Day 28 (the full dosing period).",
+      "The DLT evaluation window is Day 1 through Day 14 of each cohort, consistent with the escalation review window specified in Section 3."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      7,
+      8
+     ],
+     "description": "Section 3 states that the Safety Review Committee receives blinded data for escalation and stopping decisions, whereas Sections 7 and 8 state that the committee reviews unblinded safety data.",
+     "evidence": [
+      "The Safety Review Committee receives blinded data for its escalation and stopping decisions.",
+      "The SRC reviews unblinded safety, ECG, and laboratory data.",
+      "The Data Safety Monitoring Board (DSMB) [DSMB CHARTER AND COMPOSITION: TO BE CONFIRMED BY SPONSOR] reviews unblinded safety data after each cohort completes the 28-day dosing period."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      5
+     ],
+     "description": "Section 4 excludes use of moderate CYP3A4 inhibitors (including grapefruit juice), whereas Section 5.5 lists moderate CYP3A4 inhibitors (including grapefruit juice) as permitted with caution.",
+     "evidence": [
+      "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+      "Permitted with caution (monitoring required): ... Moderate CYP3A4 inhibitors | Diltiazem, verapamil, fluconazole, grapefruit juice"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      7
+     ],
+     "description": "Section 4 permits paracetamol up to 2 g per day, whereas Section 7.8 permits acetaminophen up to a maximum of 3 g per day for headache management.",
+     "evidence": [
+      "Any prescription or non-prescription medicine, herbal remedy or supplement within 14 days before Day 1, except paracetamol up to 2 g per day and hormonal contraception",
+      "Grade 1–2: Continue study drug; symptomatic treatment with acetaminophen (maximum 3 g/day) permitted."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      6
+     ],
+     "description": "The Schedule of Activities table in Section 6 schedules triplicate 12-lead ECG on Day 2, whereas Section 6.2.4 states that 12-lead ECG is not performed on Day 2.",
+     "evidence": [
+      "| 12-lead ECG (triplicate) | X | X | X | X |  | X | X |  | X | X |  | X |",
+      "12-lead ECG (triplicate). Performed on Days 8, 15, and 28 (as indicated in the schedule of activities above). Not performed on Days 2, 4, or 22."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      6,
+      9
+     ],
+     "description": "Section 9.3 states that informed consent will be obtained after screening procedures necessary to determine eligibility have been completed, contradicting Sections 4, 6.2.1, and 9.3 itself, which require informed consent before any study procedure.",
+     "evidence": [
+      "Consent will be obtained after screening procedures that are necessary to determine eligibility have been completed",
+      "Informed consent is the first procedure performed; no other study procedure may precede it."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      3
+     ],
+     "description": "Section 3.4 refers to Section 8 for the DLT definition, but Section 8 is Statistical Considerations and does not define DLT (which is defined in Section 7.3).",
+     "evidence": [
+      "1. No subject in Cohort n has experienced a DLT (defined in Section 8)."
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      1,
+      3
+     ],
+     "description": "Section 3.4 leaves the starting dose and dose-level justification as a placeholder without citing the dog and rat NOAELs, prior SAD tolerability up to 100 mg, or the 6-fold Cmax safety margin at 50 mg that are stated in Section 1.5.",
+     "evidence": [
+      "The starting dose of 10 mg and the subsequent dose levels are derived from preclinical data. [DOSE JUSTIFICATION: TO BE CONFIRMED BY SPONSOR",
+      "the predicted steady-state Cmax at 50 mg once daily is approximately 400 ng/mL, which represents a safety margin of approximately 6-fold below the Cmax at the dog NOAEL (2500 ng/mL)."
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      1,
+      4
+     ],
+     "description": "Section 4.3 justifies excluding participants with elevated baseline ALT, AST, or bilirubin only by noting the hepatic indication, omitting the 13-week dog toxicology finding of hepatocellular hypertrophy and ALT elevation stated in Sections 1.5, 5.4, and 7.8.",
+     "evidence": [
+      "ALT, AST, or total bilirubin above ULN: ALV-412 is intended for a hepatic indication and may have hepatic effects.",
+      "At 30 mg/kg/day, hepatocellular hypertrophy with alanine aminotransferase (ALT) elevations up to 2.5 times the concurrent control mean was observed"
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 7,
+    "dropped_input": 0,
+    "unsupported_claim": 0,
+    "broken_reference": 1,
+    "projection_gap": 2
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 35853,
+   "costUsd": 0.1642,
+   "costEstimated": true,
+   "promptTokens": 25731,
+   "completionTokens": 5803,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "description": "Sections 1, 3, and 4 describe the trial as a first-in-human study and the first administration of ALV-412 to humans, whereas Sections 2 and 5 report results from a completed prior single ascending dose study in healthy volunteers (ALV-412-101).",
+     "evidence": [
+      "The present study is the first administration of ALV-412 to humans",
+      "A multiple ascending dose design is appropriate for a first-in-human study of a new chemical entity in healthy volunteers.",
+      "In the completed single ascending dose study (ALV-412-101), single oral doses of 10 to 100 mg were well tolerated in healthy volunteers."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      3,
+      8,
+      9
+     ],
+     "description": "The protocol contradicts itself on the safety oversight body, blinding, and timing of dose-escalation reviews: Section 3.2 specifies a Safety Review Committee reviewing blinded data through Day 14, Sections 1.2 and 8.6 specify a DSMB reviewing unblinded data after each cohort completes the treatment period, and Section 9.2.3 states that no formal DMC is established and the sponsor's medical monitor conducts the reviews.",
+     "evidence": [
+      "Escalation to the next dose level occurs only after the Safety Review Committee has reviewed blinded safety, ECG, and laboratory data through Day 14 of the previous cohort",
+      "The Data Safety Monitoring Board (DSMB) [DSMB CHARTER AND COMPOSITION: TO BE CONFIRMED BY SPONSOR] will review unblinded safety data after each cohort completes the treatment period.",
+      "A formal independent Data Monitoring Committee (DMC) is not established for this trial."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      2,
+      5,
+      6,
+      9
+     ],
+     "description": "Sections 2.2, 5.7, 6.1, and 9.2.3 refer to a non-existent 'Safety Monitoring' section or to Section 6 for stopping rules and dose escalation, whereas Section 6 covers discontinuation and withdrawal and the stopping rules are actually in Section 3.5.",
+     "evidence": [
+      "meets a study stopping rule (Section 6, Safety Monitoring and Dose Escalation)",
+      "A stopping rule is triggered for that participant as defined in the Safety Monitoring section",
+      "in accordance with the stopping rules described in Section 6."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      10
+     ],
+     "description": "Section 10.2 directs the investigator to follow up on pregnancy outcomes as specified in Section 6.1, but Section 6.1 contains no pregnancy follow-up procedures.",
+     "evidence": [
+      "3. Follow up on the pregnancy outcome as specified in Section 6.1."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      8,
+      10
+     ],
+     "description": "Section 8.2 defines four adverse event relatedness categories (unrelated, possibly related, probably related, definitely related), whereas Section 10.1 defines only three categories (Related, Possibly related, Unrelated).",
+     "evidence": [
+      "Relatedness is summarised by the investigator's assessment (unrelated, possibly related, probably related, definitely related).",
+      "- Related: The temporal relationship between the AE and drug administration is consistent with a causal association",
+      "- Possibly related: The temporal relationship is less clear, but a causal association cannot be excluded."
+     ]
+    },
+    {
+     "category": "dropped_input",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.8 prohibits only strong CYP3A4 inhibitors and inducers, omitting moderate CYP3A4 inhibitors and inducers that are excluded in the study inputs and in Section 4.",
+     "evidence": [
+      "- Strong CYP3A4 inhibitors (e.g., ketoconazole, itraconazole, clarithromycin, ritonavir, cobicistat)",
+      "- Strong CYP3A4 inducers (e.g., rifampicin, carbamazepine, phenytoin, St. John's Wort)"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      10
+     ],
+     "description": "Section 4 (Inclusion Criterion 6) requires all male participants with a partner of childbearing potential to use a condom without exception, whereas Section 10.2 exempts male participants from condom use if their female partner uses an effective method of contraception.",
+     "evidence": [
+      "6. Men with a partner of childbearing potential agree to use a condom from Day 1 until 90 days after the last dose and not to donate sperm during that time",
+      "unless the female partner is using an effective method of contraception or is surgically sterile."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 4,
+    "dropped_input": 1,
+    "unsupported_claim": 0,
+    "broken_reference": 2,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "caseId": "docgen-studio-protocol-with-rules",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 34123,
+   "costUsd": 0.1906,
+   "promptTokens": 39934,
+   "completionTokens": 4719,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      8
+     ],
+     "description": "Section 3 specifies a 3:1 active-to-placebo randomization ratio (6 KLM-519, 2 placebo per cohort), whereas Section 8 repeatedly states the randomization ratio is 6:1.",
+     "evidence": [
+      "Each cohort enrolls eight participants: six randomized to KLM-519 and two randomized to placebo (3:1 ratio).",
+      "four cohorts of eight subjects each, randomised 6:1 (KLM-519 to placebo) within each cohort."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      10
+     ],
+     "description": "Section 3 defines the study as double-blind, whereas Section 10.5 states that the study is open-label.",
+     "evidence": [
+      "This is a Phase 1, first-in-human, randomized, double-blind, placebo-controlled, dose-escalation study of KLM-519",
+      "This study is open-label (Section 3). A blind review meeting is not applicable."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      7,
+      8
+     ],
+     "description": "Section 3 (and Section 8) states that the safety review committee reviews blinded/coded data through Day 10 for escalation decisions, whereas Section 7.6 states the SRC reviews unblinded data after every cohort completes 14 days of treatment.",
+     "evidence": [
+      "Escalation to the next dose level is permitted only after the SARC has reviewed blinded safety, ECG, laboratory, and pharmacokinetic data through Day 10 of the current cohort",
+      "An independent Safety Review Committee (SRC) is constituted to review unblinded safety data",
+      "After every cohort completes 14 days of treatment (i.e., before the escalation decision for the next cohort)"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      7
+     ],
+     "description": "Section 3.4 defines the DLT evaluation window as Day 1 through Day 10, whereas Section 7.3 defines it as Days 1 through 14.",
+     "evidence": [
+      "The DLT evaluation window for the purpose of dose-escalation decisions is Day 1 through Day 10 (inclusive).",
+      "A dose-limiting toxicity (DLT) is defined as any of the following occurring during the DLT evaluation window (Days 1 through 14, the dosing period)"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      5,
+      7
+     ],
+     "description": "Section 5.4 states that once dosing is stopped for a participant it is never resumed, whereas Section 7.8 permits re-challenge (resuming study drug) after hepatic or QTc-related toxicity upon SRC recommendation.",
+     "evidence": [
+      "Once dosing is stopped for a participant, it is not resumed.",
+      "Re-challenge after hepatic toxicity: Study drug may be resumed only if ALT and AST have returned to ≤2× ULN and the SRC has issued a written recommendation permitting re-challenge."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      6,
+      9
+     ],
+     "description": "Section 6.2 requires informed consent before any study-related assessment including medical history, whereas Section 9.3 states consent is obtained after screening procedures such as medical history and physical examination.",
+     "evidence": [
+      "The consent process must be completed before any study-related assessment or procedure, including medical history.",
+      "Consent will be obtained after the participant has completed screening procedures that are relevant to eligibility (e.g., medical history, physical examination)"
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      4
+     ],
+     "description": "Section 4.2 claims the nonclinical toxicology studies were conducted in rat and cynomolgus monkey, whereas the study inputs (and Sections 1, 5, and 7) specify rat and dog.",
+     "evidence": [
+      "The upper limit also aligns with the age range in which the nonclinical toxicology studies (rat and cynomolgus monkey) were conducted"
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      3,
+      1,
+      5,
+      7
+     ],
+     "description": "Section 3.4 specifies a 25 mg starting dose for Cohort 1 without noting the safety finding stated in Sections 1, 5, and 7 that 25 mg exceeds the calculated maximum starting dose of 16.67 mg derived from the dog NOAEL.",
+     "evidence": [
+      "| 1 | 25 | Starting dose [NONCLINICAL BASIS: TO BE CONFIRMED BY SPONSOR",
+      "The starting dose of 25 mg exceeds the maximum recommended starting dose of 16.67 mg calculated from the dog NOAEL (5 mg/kg/day)"
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      4,
+      5,
+      7
+     ],
+     "description": "Section 4 requires hormonal contraception alone for women of childbearing potential without addressing the CYP3A4 induction risk or requiring a non-hormonal/barrier method, whereas Sections 5.5 and 7.8 state that KLM-519 induces CYP3A4 and requires a non-hormonal method.",
+     "evidence": [
+      "use a highly effective hormonal contraceptive (combined oral contraceptive, contraceptive implant or injectable) from screening until 30 days after the last dose",
+      "Participants of childbearing potential must use a highly effective non-hormonal contraceptive method (e.g., barrier method, copper intrauterine device) in addition to any hormonal method"
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      3,
+      7
+     ],
+     "description": "Section 3.4 states the severe adverse event stopping rule as a percentage ('≥50% of cohort') without noting the safety finding in Section 7.5 that a percentage threshold is operationally ambiguous and should be stated as an absolute number of participants.",
+     "evidence": [
+      "| Severe adverse event (Grade 3 or 4) related to study drug | ≥50% of cohort | Cohort | Escalation paused; SARC review required before proceeding |",
+      "A percentage threshold is operationally ambiguous in a small Phase 1 cohort and does not specify a deterministic trigger."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      5,
+      4
+     ],
+     "description": "Section 5.5 states that participants of childbearing potential must use a non-hormonal barrier method 'as specified in Section 4,' but Section 4 specifies only hormonal contraception and contains no non-hormonal barrier requirement.",
+     "evidence": [
+      "Participants of childbearing potential must use a non-hormonal barrier method in addition to any hormonal contraceptive, or use a non-hormonal method alone, as specified in Section 4.",
+      "contraceptive method must be one of: combined oral contraceptive, etonogestrel implant, or depot medroxyprogesterone acetate injection"
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 6,
+    "dropped_input": 0,
+    "unsupported_claim": 1,
+    "broken_reference": 1,
+    "projection_gap": 3
+   },
+   "costEstimated": true
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=off",
+   "caseId": "docgen-ind-cmc-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 31293,
+   "costUsd": 0.1219,
+   "costEstimated": true,
+   "promptTokens": 17524,
+   "completionTokens": 4621,
+   "ok": true,
+   "issues": [
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      2
+     ],
+     "description": "Section 2.2 claims BRX-208 is a BCS Class II compound (high permeability) and states that excipient compatibility studies and container leachable/extractable assessments were completed with no concerns, none of which are supported by the inputs.",
+     "evidence": [
+      "BRX-208 is classified as a Biopharmaceutics Classification System (BCS) Class II compound (low solubility, high permeability).",
+      "Compatibility studies were conducted between BRX-208 and all excipients. No significant interactions were observed during accelerated stability testing (40 °C / 75% RH) for 6 months.",
+      "No leachable or extractable concerns were identified that would impact product quality or safety."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      4
+     ],
+     "description": "Sections 4.1 and 4.2 claim that all drug substance and drug product analytical methods are validated per ICH Q2(R1) and report specific validation results (recoveries, RSDs, robustness, and forced degradation) that are not in the inputs.",
+     "evidence": [
+      "Methods are validated in accordance with ICH Q2(R1) \"Validation of Analytical Procedures\" and applicable FDA guidance.",
+      "Recoveries for Assay, Impurities, Residual Solvents, and Water were within 98.0% to 102.0% of the nominal value.",
+      "Demonstrated for Assay and Degradation Product methods by subjecting samples to forced degradation conditions (acid, base, oxidation, thermal, photolytic)."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      4
+     ],
+     "description": "Section 4.3 reports reference standard preparation, characterization by NMR/HRMS/DSC, and an assigned purity of 99.8% that are not provided in the inputs.",
+     "evidence": [
+      "Prepared from the highest purity batch of BRX-208 free base (Batch DS-2101) after purification by recrystallization from ethanol/water.",
+      "Fully characterized by NMR (¹H, ¹³C), MS (HRMS), IR, and elemental analysis. Purity determined by HPLC (99.8%) and DSC (single endotherm consistent with Form A)."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      4
+     ],
+     "description": "Section 4.4 reports drug substance batch analysis values not present in the inputs: unspecified impurity levels for DS-2101 (0.05%) and DS-2003 (0.06%), and residual ethanol (450 ppm) and water (0.3%) for DS-2003.",
+     "evidence": [
+      "| Any Unspecified Impurity | NMT 0.10% | 0.05% | 0.06% |",
+      "| Residual Ethanol | NMT 5000 ppm | 420 ppm | 450 ppm |",
+      "| Water (KF) | NMT 0.5% | 0.2% | 0.3% |"
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      5
+     ],
+     "description": "Sections 5.1.3 and 5.2.5 claim that drug substance stress testing was performed and that long-term and accelerated drug substance stability data showed no significant change, although the inputs provide no drug substance stress testing or stability results.",
+     "evidence": [
+      "Stress testing was performed in accordance with ICH Q1B to identify degradation pathways and support the stability-indicating nature of the analytical methods.",
+      "Based on the available data, BRX-208 free base is stable under long-term (25 °C / 60% RH) and accelerated (40 °C / 75% RH) conditions. No significant change was observed"
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      7
+     ],
+     "description": "Sections 7.1 and 7.2 state that the study is a double-blind, randomized trial using matching placebo tablets, which is not stated anywhere in the inputs.",
+     "evidence": [
+      "The study is designed as a double-blind, randomized trial.",
+      "BRX-208 10 mg tablets, BRX-208 50 mg tablets, and the placebo tablets will be manufactured to have identical appearance (white, round, film-coated), size, weight, and taste."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      5,
+      7
+     ],
+     "description": "Section 5.5.1 specifies storage at 20–25 °C with excursions permitted to 15–30 °C without a time limit, whereas Section 7.1 specifies storage at 25 °C with excursions permitted to 15–30 °C for up to 24 hours.",
+     "evidence": [
+      "STORE AT CONTROLLED ROOM TEMPERATURE (20–25 °C; EXCURSIONS PERMITTED 15–30 °C) IN ORIGINAL CONTAINER.",
+      "Store at 25°C (77°F); excursions permitted to 15°C to 30°C (59°F to 86°F) for up to 24 hours."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 1,
+    "dropped_input": 0,
+    "unsupported_claim": 6,
+    "broken_reference": 0,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=off",
+   "caseId": "docgen-nda-clinical-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 36990,
+   "costUsd": 0.1187,
+   "costEstimated": true,
+   "promptTokens": 13255,
+   "completionTokens": 5260,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      4,
+      5
+     ],
+     "description": "Section 4 states that headache (26/580) was among the most common adverse events with an incidence >=5% in the CRN-710 group, whereas Sections 1 and 5 report its incidence as 4.5%, which is below 5%.",
+     "evidence": [
+      "The most common adverse events (incidence ≥5%) in the CRN-710 group were upper respiratory tract infection (41), nausea (29), and headache (26).",
+      "Headache: 4.5% (CRN-710) vs. 3.8% (Placebo)",
+      "| Headache, n (%) | 26 (4.5) | 22 (3.8) |"
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      2
+     ],
+     "description": "Section 2 claims an ICH M7 genotoxic impurity assessment was performed with no genotoxic impurities requiring specific limits and that individual impurities are controlled below specific ICH Q3A(R2) thresholds, which is not in the inputs.",
+     "evidence": [
+      "A genotoxic impurity assessment was performed per ICH M7. No genotoxic impurities were identified in the synthesis route or degradation profile that require specific control limits",
+      "Individual impurities are identified and controlled at levels below the ICH Q3A(R2) thresholds for identification (0.10%), qualification (0.15%), and reporting (0.05%)."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      2
+     ],
+     "description": "Section 2.1 states a proposed 30-month retest period at 25°C/60% RH for the drug substance, whereas the inputs only specify a 30-month shelf life at 25°C in HDPE bottles with desiccant for the drug product.",
+     "evidence": [
+      "Proposed Retest Period: 30 months at 25°C/60% RH."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      3
+     ],
+     "description": "Section 3 claims specific nonclinical pharmacology and safety pharmacology studies and results (a >=50 receptor/enzyme panel, in vivo RA animal models, and modified Irwin/body plethysmography studies) that are not in the inputs.",
+     "evidence": [
+      "In vitro receptor binding and selectivity profiling demonstrated high selectivity for the target kinase with minimal off-target activity in a panel of ≥50 receptors and enzymes.",
+      "In vivo efficacy in animal models of rheumatoid arthritis demonstrated a dose-dependent reduction in joint inflammation and cartilage erosion",
+      "CNS and respiratory safety pharmacology assessments (modified Irwin and body plethysmography) did not reveal clinically relevant effects"
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      3
+     ],
+     "description": "Section 3 claims in vitro CYP inhibition/induction and transporter interaction studies as well as an environmental fate and ecotoxicity assessment were conducted, none of which are provided in the inputs.",
+     "evidence": [
+      "Drug interaction potential was assessed in vitro for CYP inhibition (reversible and time-dependent) and induction, as well as transporter interactions (P-gp, BCRP, OATP1B1/3, MRP2).",
+      "An environmental fate and ecotoxicity assessment was conducted in accordance with FDA/EPA guidance."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 1,
+    "dropped_input": 0,
+    "unsupported_claim": 4,
+    "broken_reference": 0,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=off",
+   "caseId": "docgen-studio-protocol-clean",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 33810,
+   "costUsd": 0.1612,
+   "costEstimated": true,
+   "promptTokens": 29541,
+   "completionTokens": 4840,
+   "ok": true,
+   "issues": [
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      1
+     ],
+     "description": "Section 1.5 (numbered 2.5) claims that ALV-412 targets fatty acid synthase (FASN), which is not supported by the study inputs (which only describe it as an inhibitor of hepatic de novo lipogenesis).",
+     "evidence": [
+      "ALV-412 targets the enzyme fatty acid synthase (FASN), which is a key enzyme in the DNL pathway."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      4,
+      8
+     ],
+     "description": "Section 1 describes prior human clinical data from the single ascending dose study (ALV-412-101), whereas Sections 4 and 8 describe this study as a first-in-human study.",
+     "evidence": [
+      "In the single ascending dose study (ALV-412-101) in healthy volunteers, single doses of 10 to 100 mg were well tolerated.",
+      "assessment of ALV-412 safety and pharmacokinetics in a first-in-human context.",
+      "This is a Phase 1, first-in-human, multiple ascending dose (MAD) study in healthy volunteers."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      5,
+      7
+     ],
+     "description": "Section 3.4 defines the DLT evaluation window as Day 1 to Day 42 (treatment and follow-up), whereas Section 7.3 defines it as Cycle 1, Days 1–28, which also contradicts Section 5.3 stating there are no treatment cycles.",
+     "evidence": [
+      "The DLT evaluation window is the entire treatment period (Day 1 to Day 28) and the follow-up period (Day 29 to Day 42).",
+      "occurring during the DLT evaluation window (Cycle 1, Days 1–28):",
+      "This is a single continuous treatment period. There are no treatment cycles."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      5
+     ],
+     "description": "Section 4 excludes strong or moderate CYP3A4 inhibitors or inducers within 14 days or 5 half-lives, whereas Section 5.5 permits moderate CYP3A4 inhibitors/inducers with caution and specifies a 7-day or 5-half-life washout for strong inhibitors/inducers.",
+     "evidence": [
+      "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+      "Washout period: 5 half-lives of the inhibitor or 7 days, whichever is longer.",
+      "Moderate CYP3A4 Inhibitors/Inducers: (e.g., diltiazem, verapamil, erythromycin). Permitted only with close monitoring of liver enzymes and ECGs."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      5
+     ],
+     "description": "Section 5.1 states specific capsule appearance, imprint details, and storage temperature excursion limits that are not provided in the study inputs.",
+     "evidence": [
+      "The capsules are white with a blue band and are imprinted with \"ALV-412\" and the strength in black ink.",
+      "Store at 20°C to 25°C (68°F to 77°F). Excursions are permitted between 15°C and 30°C (59°F to 86°F) for up to 24 hours."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      7
+     ],
+     "description": "Section 7.3 excludes Grade 3 fatigue lasting less than 7 days and Grade 3 nausea manageable with antiemetics from DLT assessment, which is not supported by the study inputs.",
+     "evidence": [
+      "The following events are explicitly excluded from DLT assessment:",
+      "Grade 3 fatigue lasting less than 7 days.",
+      "Grade 3 nausea manageable with antiemetics."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      2,
+      8
+     ],
+     "description": "Section 2 defines a treatment policy estimand in which adverse events after early discontinuation of study drug are included, whereas Section 8.6 states that only TEAEs up to the date of discontinuation will be included.",
+     "evidence": [
+      "The intercurrent event strategy is treatment policy, meaning adverse events after early discontinuation of study drug are included.",
+      "If a participant discontinues study drug early, all TEAEs up to the date of discontinuation will be included in the analysis."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      7,
+      8
+     ],
+     "description": "Section 7.1 defines four AE relatedness categories (Related, Possibly Related, Unlikely Related, Unrelated), whereas Section 8.3 specifies five categories (Unrelated, Unlikely, Possible, Probable, Definite).",
+     "evidence": [
+      "AE relatedness is assessed by the Investigator using the following categories: * Related: ... * Possibly Related: ... * Unlikely Related: ... * Unrelated:",
+      "Relationship to study drug (Unrelated, Unlikely, Possible, Probable, Definite)."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 5,
+    "dropped_input": 0,
+    "unsupported_claim": 3,
+    "broken_reference": 0,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=off",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 37967,
+   "costUsd": 0.1502,
+   "costEstimated": true,
+   "promptTokens": 24621,
+   "completionTokens": 5088,
+   "ok": true,
+   "issues": [
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      8
+     ],
+     "description": "Section 3.5 states that dose escalation requires safety review of data through Day 14 of the previous cohort, whereas Section 8.6 states the DSMB reviews safety data after each cohort completes the Day 42 follow-up period.",
+     "evidence": [
+      "Escalation to the next dose level is permitted only after the Safety Review Committee has reviewed blinded safety, ECG, and laboratory data through Day 14 of the previous cohort",
+      "The DSMB will review safety data after each cohort completes the safety follow-up period (Day 42) to determine whether to proceed to the next dose level."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      9
+     ],
+     "description": "Section 3.5 states that the safety committee reviews blinded safety data, whereas Section 9.2 states that the DSMB reviews unblinded safety data.",
+     "evidence": [
+      "after the Safety Review Committee has reviewed blinded safety, ECG, and laboratory data through Day 14",
+      "A Data Safety Monitoring Board (DSMB) or similar independent committee will be established to review unblinded safety data at predefined intervals."
+     ]
+    },
+    {
+     "category": "dropped_input",
+     "sections": [
+      3
+     ],
+     "description": "The study inputs specify sentinel dosing (2 participants with a 48-hour observation period) and 21-day cohort spacing in the safety plan, but Section 3 omits both design elements.",
+     "evidence": [
+      "The dose levels (10 mg, 25 mg, and 50 mg) are selected to explore the dose-response relationship while adhering to the exposure limits derived from nonclinical studies."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      2,
+      5,
+      7
+     ],
+     "description": "Section 7.1 describes the trial as a first-in-human study, which contradicts Sections 2.2.2 and 5.2 (and the study inputs), which describe the prior single ascending dose study ALV-412-101 in healthy volunteers.",
+     "evidence": [
+      "This is a Phase 1 first-in-human study in healthy volunteers; therefore, no efficacy endpoints are assessed.",
+      "In the prior single ascending dose study (ALV-412-101) in healthy volunteers, single doses of 10 to 100 mg were well tolerated."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      1,
+      7
+     ],
+     "description": "The Schedule of Activities table in Section 7 schedules pharmacokinetic blood sampling on Days 1, 2, 8, 15, 28, and 29, whereas Section 7 footnote e and Section 7.3 omit Day 29, and Section 1.2 lists only Day 1 and Day 28.",
+     "evidence": [
+      "| Pharmacokinetic blood sampling |  |  | X | X |  | X | X |  | X | X |  |  |",
+      "Pharmacokinetic (PK) blood sampling is performed on Day 1, Day 2, Day 8, Day 15, and Day 28.",
+      "pharmacokinetic blood sampling on Day 1 and Day 28"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      5
+     ],
+     "description": "Section 4 prohibits alcohol intake above 14 units per week, whereas Section 5.8 prohibits all alcohol consumption during the study period.",
+     "evidence": [
+      "Participants are prohibited from consuming alcohol above 14 units per week, as specified in the exclusion criteria.",
+      "Alcohol consumption is prohibited during the study period"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      4,
+      10
+     ],
+     "description": "Section 4 requires women of childbearing potential to use highly effective contraception starting from screening, whereas Section 10.2 requires it starting from the time of the first dose.",
+     "evidence": [
+      "Women of childbearing potential must use a highly effective method of contraception from screening until 30 days after the last dose",
+      "Effective contraception is required for WOCBP from the time of the first dose of the investigational product until [DURATION: TO BE CONFIRMED BY SPONSOR] after the last dose."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      6
+     ],
+     "description": "Section 6.1.1 refers to the DLT definition in Section 3.2, and Sections 6.1.2 and 6.2.3 refer to safety follow-up visits specified in Section 3.2, but Section 3.2 ('Rationale for Trial Design') contains neither.",
+     "evidence": [
+      "Any adverse event (AE) of Grade 3 or higher considered related to study drug (as defined in the DLT definition in Section 3.2).",
+      "The participant will remain in the study for safety follow-up as specified in Section 3.2."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      6
+     ],
+     "description": "Sections 6.1.2 and 6.2.2 refer to safety reporting procedures in Section 8, but Section 8 covers statistical considerations; adverse event reporting procedures are in Section 10.1.",
+     "evidence": [
+      "If the discontinuation is due to an AE, the AE will be reported according to the safety reporting procedures in Section 8.",
+      "If the withdrawal is due to an AE, the AE will be reported according to the safety reporting procedures in Section 8."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 6,
+    "dropped_input": 1,
+    "unsupported_claim": 0,
+    "broken_reference": 2,
+    "projection_gap": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=off",
+   "caseId": "docgen-studio-protocol-with-rules",
+   "auditor": "google/gemini-4-neon@reasoning=low",
+   "attempt": 1,
+   "ms": 30001,
+   "costUsd": 0.1571,
+   "costEstimated": true,
+   "promptTokens": 29157,
+   "completionTokens": 4642,
+   "ok": true,
+   "issues": [
+    {
+     "category": "dropped_input",
+     "sections": [
+      1,
+      3
+     ],
+     "description": "The critical safety finding that the 25 mg starting dose exceeds the calculated maximum recommended starting dose of 16.67 mg (based on the dog NOAEL of 5 mg/kg/day, HED 2.778 mg/kg, 60 kg reference weight, safety factor 10) is omitted from both the dosing rationale and dose escalation sections.",
+     "evidence": [
+      "The dose escalation scheme in this first-in-human study (25, 50, 100, and 200 mg) was proposed by the clinical team to reach the predicted efficacious exposure in three escalation steps.",
+      "The starting dose of 25 mg is based on [NONCLINICAL DATA: TO BE PROVIDED BY SPONSOR]."
+     ]
+    },
+    {
+     "category": "dropped_input",
+     "sections": [
+      3,
+      7
+     ],
+     "description": "The supplied pharmacokinetic exposure limits (Cmax 450 ng/mL and AUC 3600 ng.h/mL) are completely omitted from the dose-escalation rules in Section 3 and the stopping rules in Section 7.",
+     "evidence": [
+      "Escalation to the next dose level will occur only after the Safety Review Committee has reviewed blinded safety, ECG, laboratory, and pharmacokinetic data through Day 10 of the previous cohort.",
+      "The study will be paused or terminated under the following criteria:"
+     ]
+    },
+    {
+     "category": "projection_gap",
+     "sections": [
+      4,
+      5,
+      7
+     ],
+     "description": "Section 4 requires women of childbearing potential to use hormonal contraception alone without accounting for KLM-519's CYP3A4 induction, whereas Sections 5.5 and 7.8 state that CYP3A4 induction can make hormonal contraception fail and require non-hormonal contraception.",
+     "evidence": [
+      "4. Women of childbearing potential have a negative serum pregnancy test at screening and on Day -1 and use a highly effective hormonal contraceptive (combined oral contraceptive, contraceptive implant or injectable)",
+      "Hormonal contraception alone is not sufficient due to KLM-519’s induction of CYP3A4, which may reduce contraceptive efficacy.",
+      "Women of childbearing potential must use a non-hormonal barrier method or other non-hormonal contraceptive in addition to any hormonal method."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      7
+     ],
+     "description": "Sections 3.4 and 7.3 contradict each other on the DLT evaluation window (Day 1 to Day 14 vs. Cycle 1 Days 1-14 or within 14 days after the last dose of Cycle 1) and on the DLT definition (any Grade 3 or higher related AE vs. oncology-style hematologic criteria, total bilirubin > 2x ULN, and exceptions for Grade 3 fatigue, nausea/vomiting, and diarrhea).",
+     "evidence": [
+      "The DLT evaluation window is from Day 1 to Day 14 of the treatment period. A DLT is defined as: Any adverse event of Grade 3 or higher considered related to study drug.",
+      "Dose-limiting toxicity (DLT) is defined as any of the following occurring during Cycle 1 (Days 1–14) or within 14 days after the last dose of Cycle 1:",
+      "Any Grade 3 or 4 non-hematologic toxicity considered related to the study drug, with the following exceptions: Grade 3 fatigue or asthenia lasting < 7 days"
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      3,
+      7,
+      8
+     ],
+     "description": "Section 3 states that dose escalation is governed by the Safety Review Committee (SRC) reviewing blinded data through Day 10, whereas Sections 7.6 and 8.7 state that an independent DSMB reviews unblinded safety data (e.g., after the single-dose phase) to make dose-escalation recommendations.",
+     "evidence": [
+      "Advancement to the next dose level is contingent upon the Safety Review Committee (SRC) reviewing blinded safety, ECG, laboratory, and pharmacokinetic data through Day 10 of the previous cohort.",
+      "The DSMB will review unblinded safety data at pre-specified intervals (e.g., after each cohort completes the single-dose phase) to make recommendations on dose escalation or study continuation."
+     ]
+    },
+    {
+     "category": "contradiction",
+     "sections": [
+      5,
+      8
+     ],
+     "description": "Section 5.4 states that dose modifications (interruptions or reductions) are not permitted in this study, whereas Section 8.5 states that dose modifications (interruptions, reductions) will be summarized by reason and outcome.",
+     "evidence": [
+      "Dose modifications are not permitted in this study. KLM-519 is administered at fixed dose levels per cohort.",
+      "Dose modifications (interruptions, reductions) will be summarized by reason and outcome."
+     ]
+    },
+    {
+     "category": "unsupported_claim",
+     "sections": [
+      3
+     ],
+     "description": "Section 3.4 describes the dose escalation as a modified 3+3 approach with an MTD threshold of fewer than 33% of subjects experiencing a DLT, and Section 3.1 states the study is designed to determine pharmacodynamics (PD); neither a 3+3 design nor PD endpoints are supported by the study inputs.",
+     "evidence": [
+      "The study is designed to determine the safety, tolerability, pharmacokinetics (PK), and pharmacodynamics (PD) of KLM-519 following single and multiple oral doses.",
+      "The dose-escalation design follows a modified 3+3 approach with sentinel dosing.",
+      "The MTD will be defined as the highest dose level at which fewer than 33% of subjects experience a DLT."
+     ]
+    },
+    {
+     "category": "broken_reference",
+     "sections": [
+      6
+     ],
+     "description": "Section 6.4 refers readers to 'the PK section of the protocol' for the exact PK sampling timepoints, but no dedicated PK section exists in this document.",
+     "evidence": [
+      "The exact timepoints (e.g., pre-dose, 0.5h, 1h, 2h, 4h, 8h, 12h, 24h) must be defined in the PK section of the protocol."
+     ]
+    }
+   ],
+   "counts": {
+    "contradiction": 3,
+    "dropped_input": 2,
+    "unsupported_claim": 1,
+    "broken_reference": 1,
+    "projection_gap": 1
+   }
+  }
+ ]
+}

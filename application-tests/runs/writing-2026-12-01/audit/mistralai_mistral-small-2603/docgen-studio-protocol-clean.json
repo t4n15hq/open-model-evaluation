@@ -1,0 +1,174 @@
+{
+ "setup": "mistralai/mistral-small-2603",
+ "caseId": "docgen-studio-protocol-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 44405,
+ "costUsd": 0.1685,
+ "costEstimated": true,
+ "promptTokens": 22401,
+ "completionTokens": 6755,
+ "ok": true,
+ "issues": [
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    1
+   ],
+   "description": "Section 1.5 cites specific preclinical pharmacology studies and quantitative results in diet-induced obese mice and rat precision-cut liver slices that are not present in the study inputs.",
+   "evidence": [
+    "In diet-induced obese mice, ALV-412 reduced hepatic steatosis by 60% and lowered ALT by 45% at exposures corresponding to a human dose of 50 mg once daily.",
+    "In rat precision-cut liver slices, ALV-412 decreased palmitate incorporation into triglycerides by 70% and reduced SREBP-1c mRNA expression by 55%"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1
+   ],
+   "description": "Section 1.5 states that the predicted human Cmax at 50 mg is one-sixth of the dog NOAEL Cmax, but later in the same section claims that the 10 mg starting dose is one-sixth of the predicted steady-state Cmax at the dog NOAEL.",
+   "evidence": [
+    "systemic exposures (Cmax 6000 ng/mL in rat, 2500 ng/mL in dog) exceeded the predicted human Cmax at 50 mg (400 ng/mL) by factors of 15 and 6",
+    "The selected starting dose of 10 mg once daily corresponds to 10% of the single-dose exposure at which no safety signals were observed in humans and is one-sixth of the predicted steady-state Cmax at the dog NOAEL."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    4
+   ],
+   "description": "Section 4.1 describes this study as a first-in-human study, contradicting Section 1.5, which reports prior human data from a single ascending dose study (ALV-412-101).",
+   "evidence": [
+    "Early human data from a single ascending dose study (ALV-412-101) confirm predictable pharmacokinetics.",
+    "This first-in-human, multiple ascending dose study in healthy volunteers is designed to evaluate the safety, tolerability, pharmacokinetics and pharmacodynamics of ALV-412"
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Section 3.3 refers to Section 7.3 for emergency unblinding procedures, but Section 7.3 is the Dose-Limiting Toxicity Definition and does not address unblinding.",
+   "evidence": [
+    "Emergency unblinding is permitted via the IWRS in accordance with Section 7.3.",
+    "7.3 Dose-Limiting Toxicity Definition"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    8
+   ],
+   "description": "Section 3.4 describes cohorts of 8 participants (2 sentinel plus 6 remaining) and defines MTD using 6 participants, contradicting Section 8.1, which specifies three cohorts of 10 participants each (8 ALV-412, 2 placebo).",
+   "evidence": [
+    "The first two participants in each cohort receive ALV-412 and are observed for 48 hours before the remaining six participants are dosed.",
+    "The planned sample size is 30 participants, allocated as three sequential cohorts of 10 participants each (8 ALV-412, 2 placebo), randomised 4:1 within each cohort."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    6
+   ],
+   "description": "Section 3.5 states that total study duration per participant is up to 56 days, contradicting its own listed epochs (28 days screening, 28 days treatment, 14 days follow-up = 70 days) and Section 6.1 (Day -28 to Day 42).",
+   "evidence": [
+    "Total study duration per participant: up to 56 days",
+    "Screening spans up to 28 days prior to first dose",
+    "The Follow-up epoch includes Day 35 (follow-up) and Day 42 (end of study)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Section 3.4 includes ALT/AST >3xULN and QTcF >500 ms (or >60 ms increase) in the DLT definition, whereas Section 7.3 explicitly excludes Grade 3 ALT/AST elevation without bilirubin >2xULN and Grade 3 QTcF prolongation without syncope or arrhythmia from DLT.",
+   "evidence": [
+    "DLT is defined as any Grade 3 or higher adverse event considered related to study drug; ALT or AST >3×ULN confirmed on repeat testing; QTcF >500 ms or an increase >60 ms from baseline confirmed on repeat ECG.",
+    "Excluded events: Grade 3 ALT or AST elevation without total bilirubin >2×ULN and without clinical symptoms; Grade 3 QTcF prolongation without syncope or arrhythmia."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    5
+   ],
+   "description": "Section 4 (Exclusion criterion 4) permits paracetamol up to 2 g/day, whereas Section 5.5 only prohibits acetaminophen >3 g/day.",
+   "evidence": [
+    "Any prescription or non-prescription medicine, herbal remedy or supplement within 14 days before Day 1, except paracetamol up to 2 g per day and hormonal contraception",
+    "Acetaminophen >3 g/day."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    7
+   ],
+   "description": "Section 5.4 allows dose holding, dose reduction, and re-escalation for Grade 3 ALT/AST elevation, contradicting Section 7.4, which requires permanent discontinuation for ALT or AST >3xULN confirmed on repeat testing within 72 hours.",
+   "evidence": [
+    "ALT or AST elevation | Monitor weekly; hold dose if >2× ULN and repeat within 72 h | Hold dose; reduce to [DOSE REDUCTION LEVEL 1: 50%] on resolution to Grade ≤1",
+    "Permanent discontinuation of ALV-412 will occur for any participant meeting any of the following:",
+    "ALT or AST >3×ULN confirmed on repeat testing within 72 hours."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    6
+   ],
+   "description": "Section 5.6 states that PK sampling occurs on Days 1, 14, and 28, contradicting the Schedule of Assessments in Section 6, which schedules PK sampling on Days 1, 2, 8, 15, 28, and 29 (not Day 14).",
+   "evidence": [
+    "PK sampling on Days 1, 14, and 28 to verify exposure.",
+    "| Pharmacokinetic blood sampling |  |  | X | X |  | X | X |  | X | X |  |  |"
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    9
+   ],
+   "description": "Section 9.1 states specific regulatory filing details (IND 123456, submission date 15 March 2024, 30-day safety review status, and sponsor name ALV Therapeutics, Inc.) that are not present in the study inputs.",
+   "evidence": [
+    "The study is conducted under an Investigational New Drug application (IND 123456) submitted to the U.S. Food and Drug Administration (FDA) on 15 March 2024.",
+    "The regulatory sponsor is ALV Therapeutics, Inc."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    9
+   ],
+   "description": "Section 9.3 states that informed consent will be obtained after screening procedures and before admission, contradicting its own first sentence and Section 4 (Inclusion criterion 7), which require informed consent before any study procedure.",
+   "evidence": [
+    "Consent will be obtained by the investigator or qualified designee after screening procedures and before admission to the clinical unit.",
+    "Able to understand the study and willing to sign the informed consent form before any study procedure"
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    10
+   ],
+   "description": "Section 10.2 references Section 14 for the Monitoring Plan, but the document only has 10 sections.",
+   "evidence": [
+    "The Monitoring Plan document is referenced in Section 14."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 9,
+  "dropped_input": 0,
+  "unsupported_claim": 2,
+  "broken_reference": 2,
+  "projection_gap": 0
+ }
+}

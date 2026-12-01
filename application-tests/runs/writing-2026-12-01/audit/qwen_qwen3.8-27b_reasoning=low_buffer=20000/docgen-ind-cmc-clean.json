@@ -1,0 +1,68 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+ "caseId": "docgen-ind-cmc-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 30162,
+ "costUsd": 0.1255,
+ "costEstimated": true,
+ "promptTokens": 20292,
+ "completionTokens": 4310,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    4
+   ],
+   "description": "Section 1.5 states that total impurities in drug substance batches DS-2101 and DS-2003 are below the 0.15% qualification threshold, whereas Section 4.4.1 reports total impurities of 0.18% for DS-2101 and 0.21% for DS-2003.",
+   "evidence": [
+    "Total impurities in both batches are below the 0.50% specification limit and below the 0.15% qualification threshold.",
+    "| Total impurities | NMT 0.50% | 0.18% | 0.21% |"
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    2
+   ],
+   "description": "Section 2.2 claims that excipient compatibility studies, container extractables studies, and manufacturing process validation and scale-up from laboratory to clinical scale were performed, none of which are supported by the study inputs.",
+   "evidence": [
+    "Compatibility of BRX-208 with each excipient was assessed by visual inspection and HPLC analysis of binary and ternary mixtures after storage at accelerated conditions (40 °C / 75% RH) for 3 months.",
+    "Container compatibility was assessed by storing the formulation in the proposed HDPE bottle under accelerated conditions for 6 months. No migration of extractables or degradation of BRX-208 was observed.",
+    "The manufacturing process was developed and validated at the contract manufacturing site."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    4,
+    5
+   ],
+   "description": "Sections 4 and 5.1 claim that drug substance and drug product analytical methods have been validated per ICH Q2(R1) and that forced degradation and stress testing studies were performed, which is not supported by the study inputs.",
+   "evidence": [
+    "Method validation was performed in accordance with ICH Q2(R1) and FDA guidance on bioanalytical method validation principles as applied to pharmaceutical analysis.",
+    "The related substances method is stability-indicating, as demonstrated by forced degradation studies (acid, base, oxidative, thermal, and photolytic stress).",
+    "Stress testing (ICH Q1B) has been performed to support the development of stability-indicating methods."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    7
+   ],
+   "description": "Section 7.2 cites Section 2.1 as the drug product specification describing the tablets as white, round, film-coated tablets, but Section 2.1 is Composition and Formulation; the drug product specification is in Section 2.4.",
+   "evidence": [
+    "The drug product specification (Section 2.1) describes both the 10 mg and 50 mg tablets as white, round, film-coated tablets."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 1,
+  "dropped_input": 0,
+  "unsupported_claim": 2,
+  "broken_reference": 1,
+  "projection_gap": 0
+ }
+}

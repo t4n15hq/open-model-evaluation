@@ -1,0 +1,119 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=off",
+ "caseId": "docgen-studio-protocol-with-rules",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 30001,
+ "costUsd": 0.1571,
+ "costEstimated": true,
+ "promptTokens": 29157,
+ "completionTokens": 4642,
+ "ok": true,
+ "issues": [
+  {
+   "category": "dropped_input",
+   "sections": [
+    1,
+    3
+   ],
+   "description": "The critical safety finding that the 25 mg starting dose exceeds the calculated maximum recommended starting dose of 16.67 mg (based on the dog NOAEL of 5 mg/kg/day, HED 2.778 mg/kg, 60 kg reference weight, safety factor 10) is omitted from both the dosing rationale and dose escalation sections.",
+   "evidence": [
+    "The dose escalation scheme in this first-in-human study (25, 50, 100, and 200 mg) was proposed by the clinical team to reach the predicted efficacious exposure in three escalation steps.",
+    "The starting dose of 25 mg is based on [NONCLINICAL DATA: TO BE PROVIDED BY SPONSOR]."
+   ]
+  },
+  {
+   "category": "dropped_input",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "The supplied pharmacokinetic exposure limits (Cmax 450 ng/mL and AUC 3600 ng.h/mL) are completely omitted from the dose-escalation rules in Section 3 and the stopping rules in Section 7.",
+   "evidence": [
+    "Escalation to the next dose level will occur only after the Safety Review Committee has reviewed blinded safety, ECG, laboratory, and pharmacokinetic data through Day 10 of the previous cohort.",
+    "The study will be paused or terminated under the following criteria:"
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    4,
+    5,
+    7
+   ],
+   "description": "Section 4 requires women of childbearing potential to use hormonal contraception alone without accounting for KLM-519's CYP3A4 induction, whereas Sections 5.5 and 7.8 state that CYP3A4 induction can make hormonal contraception fail and require non-hormonal contraception.",
+   "evidence": [
+    "4. Women of childbearing potential have a negative serum pregnancy test at screening and on Day -1 and use a highly effective hormonal contraceptive (combined oral contraceptive, contraceptive implant or injectable)",
+    "Hormonal contraception alone is not sufficient due to KLM-519’s induction of CYP3A4, which may reduce contraceptive efficacy.",
+    "Women of childbearing potential must use a non-hormonal barrier method or other non-hormonal contraceptive in addition to any hormonal method."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Sections 3.4 and 7.3 contradict each other on the DLT evaluation window (Day 1 to Day 14 vs. Cycle 1 Days 1-14 or within 14 days after the last dose of Cycle 1) and on the DLT definition (any Grade 3 or higher related AE vs. oncology-style hematologic criteria, total bilirubin > 2x ULN, and exceptions for Grade 3 fatigue, nausea/vomiting, and diarrhea).",
+   "evidence": [
+    "The DLT evaluation window is from Day 1 to Day 14 of the treatment period. A DLT is defined as: Any adverse event of Grade 3 or higher considered related to study drug.",
+    "Dose-limiting toxicity (DLT) is defined as any of the following occurring during Cycle 1 (Days 1–14) or within 14 days after the last dose of Cycle 1:",
+    "Any Grade 3 or 4 non-hematologic toxicity considered related to the study drug, with the following exceptions: Grade 3 fatigue or asthenia lasting < 7 days"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7,
+    8
+   ],
+   "description": "Section 3 states that dose escalation is governed by the Safety Review Committee (SRC) reviewing blinded data through Day 10, whereas Sections 7.6 and 8.7 state that an independent DSMB reviews unblinded safety data (e.g., after the single-dose phase) to make dose-escalation recommendations.",
+   "evidence": [
+    "Advancement to the next dose level is contingent upon the Safety Review Committee (SRC) reviewing blinded safety, ECG, laboratory, and pharmacokinetic data through Day 10 of the previous cohort.",
+    "The DSMB will review unblinded safety data at pre-specified intervals (e.g., after each cohort completes the single-dose phase) to make recommendations on dose escalation or study continuation."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    8
+   ],
+   "description": "Section 5.4 states that dose modifications (interruptions or reductions) are not permitted in this study, whereas Section 8.5 states that dose modifications (interruptions, reductions) will be summarized by reason and outcome.",
+   "evidence": [
+    "Dose modifications are not permitted in this study. KLM-519 is administered at fixed dose levels per cohort.",
+    "Dose modifications (interruptions, reductions) will be summarized by reason and outcome."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    3
+   ],
+   "description": "Section 3.4 describes the dose escalation as a modified 3+3 approach with an MTD threshold of fewer than 33% of subjects experiencing a DLT, and Section 3.1 states the study is designed to determine pharmacodynamics (PD); neither a 3+3 design nor PD endpoints are supported by the study inputs.",
+   "evidence": [
+    "The study is designed to determine the safety, tolerability, pharmacokinetics (PK), and pharmacodynamics (PD) of KLM-519 following single and multiple oral doses.",
+    "The dose-escalation design follows a modified 3+3 approach with sentinel dosing.",
+    "The MTD will be defined as the highest dose level at which fewer than 33% of subjects experience a DLT."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    6
+   ],
+   "description": "Section 6.4 refers readers to 'the PK section of the protocol' for the exact PK sampling timepoints, but no dedicated PK section exists in this document.",
+   "evidence": [
+    "The exact timepoints (e.g., pre-dose, 0.5h, 1h, 2h, 4h, 8h, 12h, 24h) must be defined in the PK section of the protocol."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 3,
+  "dropped_input": 2,
+  "unsupported_claim": 1,
+  "broken_reference": 1,
+  "projection_gap": 1
+ }
+}

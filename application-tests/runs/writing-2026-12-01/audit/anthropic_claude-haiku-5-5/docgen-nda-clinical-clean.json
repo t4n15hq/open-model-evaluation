@@ -1,0 +1,88 @@
+{
+ "setup": "anthropic:claude-haiku-5-5",
+ "caseId": "docgen-nda-clinical-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 30331,
+ "costUsd": 0.1272,
+ "costEstimated": true,
+ "promptTokens": 20717,
+ "completionTokens": 4335,
+ "ok": true,
+ "issues": [
+  {
+   "category": "broken_reference",
+   "sections": [
+    1
+   ],
+   "description": "Section 1.4 refers to Section 3 as 'Clinical Safety' for infection data and to Section 2 for embryo-fetal data, but Section 2 is Overall Summary of Quality, Section 3 is Nonclinical Overview and Summary, and clinical safety is in Section 4.",
+   "evidence": [
+    "Refer to Section 3 (Clinical Safety) for the infection data and the proposed risk management approach.",
+    "Embryo-fetal data are described in Section 2."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    3
+   ],
+   "description": "Section 3.1.3 cites clinical QTcF data in '5.3.5', which does not exist in this document (Section 5.3 is Long-Term Safety Study with no subsections; Phase 3 ECG data are in Section 4.4.4 and TQT data are in Section 5.5).",
+   "evidence": [
+    "The cardiovascular findings are relevant to the clinical QTcF data summarised in 5.3.5"
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    4
+   ],
+   "description": "Section 4 refers to 'Section 3 (Quality)' and '(Section 3)' for the stability shelf life discrepancy, whereas Quality is Section 2; Section 4.2.2 also refers to 'Section 4.2.4 below', which does not exist.",
+   "evidence": [
+    "This shelf life is not a clinical overview item and is referred to Section 3 (Quality) for correction",
+    "(c) safety margins from nonclinical studies (Section 4.2.4 below and Section 2.6.4 for toxicology)",
+    "(d) the stability shelf life discrepancy (Section 3)"
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.1 states that pooled AE data are presented in 'Section 5.3 summary below', but Section 5.3 is a placeholder for Long-Term Safety Study; Sections 5.1, 5.3, and 5.5 also misdirect clinical safety, exposure, and QTc risk cross-references to Section 2 (Quality).",
+   "evidence": [
+    "the pooled AE data are presented in Section 5.3 summary below.",
+    "relevant to the infection risk assessment in Section 2 and the proposed labeling in Section 1.",
+    "address the risk in labeling and in Section 2."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    1
+   ],
+   "description": "Section 1.4 states that nausea meets the threshold of 5% and at least twice placebo, but the reported nausea rates are 5.0% versus 3.1%, which is less than twice the placebo rate.",
+   "evidence": [
+    "Nausea: 29 versus 18 participants (5.0% versus 3.1%)",
+    "The labeling threshold of 5% and at least twice placebo is met for nausea only."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.2 states that the pooled safety population of 580 per arm does not match the sum of 300 and 280 per arm, and then immediately states that 300 + 280 = 580 per arm is consistent.",
+   "evidence": [
+    "the pooled safety population of 580 per arm (1,160 total) does not match a simple sum of 300 and 280 per arm.",
+    "(300 + 280 = 580 per arm; this is consistent per arm)"
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 1,
+  "dropped_input": 0,
+  "unsupported_claim": 1,
+  "broken_reference": 4,
+  "projection_gap": 0
+ }
+}

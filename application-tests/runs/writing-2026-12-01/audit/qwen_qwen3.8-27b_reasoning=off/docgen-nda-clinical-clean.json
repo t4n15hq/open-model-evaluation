@@ -1,0 +1,79 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=off",
+ "caseId": "docgen-nda-clinical-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 36990,
+ "costUsd": 0.1187,
+ "costEstimated": true,
+ "promptTokens": 13255,
+ "completionTokens": 5260,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    4,
+    5
+   ],
+   "description": "Section 4 states that headache (26/580) was among the most common adverse events with an incidence >=5% in the CRN-710 group, whereas Sections 1 and 5 report its incidence as 4.5%, which is below 5%.",
+   "evidence": [
+    "The most common adverse events (incidence ≥5%) in the CRN-710 group were upper respiratory tract infection (41), nausea (29), and headache (26).",
+    "Headache: 4.5% (CRN-710) vs. 3.8% (Placebo)",
+    "| Headache, n (%) | 26 (4.5) | 22 (3.8) |"
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    2
+   ],
+   "description": "Section 2 claims an ICH M7 genotoxic impurity assessment was performed with no genotoxic impurities requiring specific limits and that individual impurities are controlled below specific ICH Q3A(R2) thresholds, which is not in the inputs.",
+   "evidence": [
+    "A genotoxic impurity assessment was performed per ICH M7. No genotoxic impurities were identified in the synthesis route or degradation profile that require specific control limits",
+    "Individual impurities are identified and controlled at levels below the ICH Q3A(R2) thresholds for identification (0.10%), qualification (0.15%), and reporting (0.05%)."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    2
+   ],
+   "description": "Section 2.1 states a proposed 30-month retest period at 25°C/60% RH for the drug substance, whereas the inputs only specify a 30-month shelf life at 25°C in HDPE bottles with desiccant for the drug product.",
+   "evidence": [
+    "Proposed Retest Period: 30 months at 25°C/60% RH."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    3
+   ],
+   "description": "Section 3 claims specific nonclinical pharmacology and safety pharmacology studies and results (a >=50 receptor/enzyme panel, in vivo RA animal models, and modified Irwin/body plethysmography studies) that are not in the inputs.",
+   "evidence": [
+    "In vitro receptor binding and selectivity profiling demonstrated high selectivity for the target kinase with minimal off-target activity in a panel of ≥50 receptors and enzymes.",
+    "In vivo efficacy in animal models of rheumatoid arthritis demonstrated a dose-dependent reduction in joint inflammation and cartilage erosion",
+    "CNS and respiratory safety pharmacology assessments (modified Irwin and body plethysmography) did not reveal clinically relevant effects"
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    3
+   ],
+   "description": "Section 3 claims in vitro CYP inhibition/induction and transporter interaction studies as well as an environmental fate and ecotoxicity assessment were conducted, none of which are provided in the inputs.",
+   "evidence": [
+    "Drug interaction potential was assessed in vitro for CYP inhibition (reversible and time-dependent) and induction, as well as transporter interactions (P-gp, BCRP, OATP1B1/3, MRP2).",
+    "An environmental fate and ecotoxicity assessment was conducted in accordance with FDA/EPA guidance."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 1,
+  "dropped_input": 0,
+  "unsupported_claim": 4,
+  "broken_reference": 0,
+  "projection_gap": 0
+ }
+}

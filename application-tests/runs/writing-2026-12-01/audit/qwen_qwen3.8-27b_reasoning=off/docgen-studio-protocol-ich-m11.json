@@ -1,0 +1,127 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=off",
+ "caseId": "docgen-studio-protocol-ich-m11",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 37967,
+ "costUsd": 0.1502,
+ "costEstimated": true,
+ "promptTokens": 24621,
+ "completionTokens": 5088,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    8
+   ],
+   "description": "Section 3.5 states that dose escalation requires safety review of data through Day 14 of the previous cohort, whereas Section 8.6 states the DSMB reviews safety data after each cohort completes the Day 42 follow-up period.",
+   "evidence": [
+    "Escalation to the next dose level is permitted only after the Safety Review Committee has reviewed blinded safety, ECG, and laboratory data through Day 14 of the previous cohort",
+    "The DSMB will review safety data after each cohort completes the safety follow-up period (Day 42) to determine whether to proceed to the next dose level."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    9
+   ],
+   "description": "Section 3.5 states that the safety committee reviews blinded safety data, whereas Section 9.2 states that the DSMB reviews unblinded safety data.",
+   "evidence": [
+    "after the Safety Review Committee has reviewed blinded safety, ECG, and laboratory data through Day 14",
+    "A Data Safety Monitoring Board (DSMB) or similar independent committee will be established to review unblinded safety data at predefined intervals."
+   ]
+  },
+  {
+   "category": "dropped_input",
+   "sections": [
+    3
+   ],
+   "description": "The study inputs specify sentinel dosing (2 participants with a 48-hour observation period) and 21-day cohort spacing in the safety plan, but Section 3 omits both design elements.",
+   "evidence": [
+    "The dose levels (10 mg, 25 mg, and 50 mg) are selected to explore the dose-response relationship while adhering to the exposure limits derived from nonclinical studies."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    5,
+    7
+   ],
+   "description": "Section 7.1 describes the trial as a first-in-human study, which contradicts Sections 2.2.2 and 5.2 (and the study inputs), which describe the prior single ascending dose study ALV-412-101 in healthy volunteers.",
+   "evidence": [
+    "This is a Phase 1 first-in-human study in healthy volunteers; therefore, no efficacy endpoints are assessed.",
+    "In the prior single ascending dose study (ALV-412-101) in healthy volunteers, single doses of 10 to 100 mg were well tolerated."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    7
+   ],
+   "description": "The Schedule of Activities table in Section 7 schedules pharmacokinetic blood sampling on Days 1, 2, 8, 15, 28, and 29, whereas Section 7 footnote e and Section 7.3 omit Day 29, and Section 1.2 lists only Day 1 and Day 28.",
+   "evidence": [
+    "| Pharmacokinetic blood sampling |  |  | X | X |  | X | X |  | X | X |  |  |",
+    "Pharmacokinetic (PK) blood sampling is performed on Day 1, Day 2, Day 8, Day 15, and Day 28.",
+    "pharmacokinetic blood sampling on Day 1 and Day 28"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    5
+   ],
+   "description": "Section 4 prohibits alcohol intake above 14 units per week, whereas Section 5.8 prohibits all alcohol consumption during the study period.",
+   "evidence": [
+    "Participants are prohibited from consuming alcohol above 14 units per week, as specified in the exclusion criteria.",
+    "Alcohol consumption is prohibited during the study period"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    10
+   ],
+   "description": "Section 4 requires women of childbearing potential to use highly effective contraception starting from screening, whereas Section 10.2 requires it starting from the time of the first dose.",
+   "evidence": [
+    "Women of childbearing potential must use a highly effective method of contraception from screening until 30 days after the last dose",
+    "Effective contraception is required for WOCBP from the time of the first dose of the investigational product until [DURATION: TO BE CONFIRMED BY SPONSOR] after the last dose."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    6
+   ],
+   "description": "Section 6.1.1 refers to the DLT definition in Section 3.2, and Sections 6.1.2 and 6.2.3 refer to safety follow-up visits specified in Section 3.2, but Section 3.2 ('Rationale for Trial Design') contains neither.",
+   "evidence": [
+    "Any adverse event (AE) of Grade 3 or higher considered related to study drug (as defined in the DLT definition in Section 3.2).",
+    "The participant will remain in the study for safety follow-up as specified in Section 3.2."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    6
+   ],
+   "description": "Sections 6.1.2 and 6.2.2 refer to safety reporting procedures in Section 8, but Section 8 covers statistical considerations; adverse event reporting procedures are in Section 10.1.",
+   "evidence": [
+    "If the discontinuation is due to an AE, the AE will be reported according to the safety reporting procedures in Section 8.",
+    "If the withdrawal is due to an AE, the AE will be reported according to the safety reporting procedures in Section 8."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 6,
+  "dropped_input": 1,
+  "unsupported_claim": 0,
+  "broken_reference": 2,
+  "projection_gap": 0
+ }
+}

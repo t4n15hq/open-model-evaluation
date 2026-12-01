@@ -1,0 +1,102 @@
+{
+ "setup": "anthropic:claude-haiku-5-5",
+ "caseId": "docgen-studio-protocol-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 32981,
+ "costUsd": 0.1933,
+ "costEstimated": true,
+ "promptTokens": 41384,
+ "completionTokens": 4610,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    6
+   ],
+   "description": "Sections 3.2 and 3.5 state that the screening window is Day -28 to Day 0 (citing Section 6), whereas Section 6.1 states that screening is performed within Day -28 to Day -1.",
+   "evidence": [
+    "screening window Day -28 to Day 0 as stated in Section 6",
+    "Screening window: Day -28 to Day 0",
+    "Screening is performed within the window of Day -28 to Day -1"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    5
+   ],
+   "description": "Section 4 (Exclusion 3) excludes strong or moderate CYP3A4 inhibitors and inducers, whereas Section 5.5 prohibits only strong CYP3A4 inhibitors and inducers and lists moderate CYP3A4 inhibitors or inducers as permitted with caution.",
+   "evidence": [
+    "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+    "Permitted with caution: moderate CYP3A4 inhibitors or inducers, QT-prolonging agents, and agents with hepatotoxic potential."
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    3
+   ],
+   "description": "Section 3.4 specifies the starting dose, dose levels, and exposure limits without stating the nonclinical NOAEL exposures or prior single ascending dose human data that justify them, even though Sections 1, 5, and 7 state those findings.",
+   "evidence": [
+    "The starting dose is 10 mg once daily, for a reference body weight of 60 kg.",
+    "Predicted exposure at the next dose must remain below:\n- Cmax: 1250 ng/mL\n- AUC: 15000 ng·h/mL"
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    1,
+    7
+   ],
+   "description": "Sections 1 (4.5), 7.5, and 7.8.1 refer to Section 3 for the human equivalent exposure assessment, exposure margin assessment, and derivation of the exposure limits, but Section 3 does not contain these derivations or assessments.",
+   "evidence": [
+    "The human equivalent exposure assessment and the human dose basis for this study are presented in Section 3, and are not repeated here.",
+    "The derivation of these limits is provided in Section 3 and is not repeated here.",
+    "the sponsor's exposure margin assessment, which is described in Section 3."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    4,
+    8
+   ],
+   "description": "Sections 4.3 and 8.7 refer to Section 6 for safety stopping rules, but Section 6 contains only the schedule of assessments and procedures and does not define stopping rules (which are in Sections 3 and 7).",
+   "evidence": [
+    "Hepatic safety stopping rules are defined in Section 3 and Section 6.",
+    "Early stopping for safety is governed by the stopping rules in Section 3 and Section 6; this section does not restate them."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.4 refers to Section 3 for serious adverse event reporting timelines, but Section 3 does not contain SAE reporting timelines (which are in Section 7.7).",
+   "evidence": [
+    "Report as a serious adverse event within the timelines in Section 3."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    7
+   ],
+   "description": "Section 7.8.3 refers to Section 6 for concomitant medication rules, but Section 6 only schedules concomitant medication reviews and does not state rules on permitted or prohibited medications (which are in Sections 4 and 5.5).",
+   "evidence": [
+    "Symptomatic treatment is permitted per the concomitant medication rules in Section 6."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 2,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 4,
+  "projection_gap": 1
+ }
+}

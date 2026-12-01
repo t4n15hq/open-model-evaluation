@@ -27,6 +27,7 @@ or client data.
 | The commercial models the application uses, run on the same cases | [`docs/10-production-models-baseline.md`](docs/10-production-models-baseline.md) |
 | The same cases on the application's reworked prompts | [`docs/11-reworked-prompts.md`](docs/11-reworked-prompts.md) |
 | Rule findings routed to sections, three harder cases, and the go/no-go on fine-tuning | [`docs/12-routed-findings-and-hard-cases.md`](docs/12-routed-findings-and-hard-cases.md) |
+| Whole documents through Studio: writing checks, a consistency audit and a blind review packet | [`docs/13-studio-document-generation-writing-eval.md`](docs/13-studio-document-generation-writing-eval.md) |
 | The whole working conversation | [`discussion/transcript.md`](discussion/transcript.md) |
 
 ## Baseline results
@@ -109,6 +110,25 @@ Handing the model what a rule engine can compute closes most of the gap between 
 reasoning closes most of what is left on silent contradictions. **The verdict is no-go on
 fine-tuning for now**: see
 [`docs/12-routed-findings-and-hard-cases.md`](docs/12-routed-findings-and-hard-cases.md).
+
+**Whole documents were then written through the application's Studio path.** Five complete
+documents per writer (three protocols, an IND CMC, an NDA clinical summary) and four section
+revisions, checked by a deterministic writing checker and by one whole-document consistency audit
+each:
+
+| Setup | Mean words | Hygiene defects | Contradictions | Input-issue marks | Cost per document |
+|---|---|---|---|---|---|
+| Claude Sonnet 5.5 | 21,407 | 2 | 12 | 42 | $0.64 |
+| Claude Haiku 5.5 | 16,366 | 1 | 9 | 71 | $0.03 |
+| Qwen 3.8 27B, reasoning low + buffer | 14,523 | 10 | 19 | 7 | $0.08 |
+| Qwen 3.8 27B, reasoning off | 9,867 | 7 | 16 | 7 | $0.03 |
+
+Qwen with low reasoning writes Claude-shaped documents at an eighth of Sonnet's cost, but invents
+"was performed" claims in the IND and marks fewer bad inputs. Most contradictions, though, come
+from the pipeline and hit every writer: sections never see each other, some templates contradict
+the study, and revisions are blind to the study definition. Fine-tuning stays no-go; a blind A/B
+packet is ready for a human reviewer. See
+[`docs/13-studio-document-generation-writing-eval.md`](docs/13-studio-document-generation-writing-eval.md).
 
 ## What a trained model has to do better
 

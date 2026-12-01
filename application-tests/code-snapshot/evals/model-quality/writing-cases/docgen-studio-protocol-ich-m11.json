@@ -1,0 +1,1262 @@
+{
+  "id": "docgen-studio-protocol-ich-m11",
+  "title": "ALV-412: the whole ICH M11 protocol from the same clean definition",
+  "summary": "The same clean ALV-412 definition written with the ICH M11 template, to test template adherence and the fixed blocks under it.",
+  "synthetic": true,
+  "kind": "document",
+  "docType": "protocol",
+  "templateId": "m11",
+  "diseaseName": "Metabolic dysfunction-associated steatohepatitis (synthetic multiple ascending dose study in healthy volunteers)",
+  "parameters": {
+    "trial_phase": "Phase 1",
+    "drug_class": "Oral small molecule, new chemical entity (ALV-412, synthetic)",
+    "population": "Healthy volunteers",
+    "country": "United States"
+  },
+  "definition": {
+    "schemaVersion": "1.2",
+    "title": "ALV-412 multiple ascending dose study in healthy volunteers (synthetic writing case)",
+    "indication": {
+      "text": "Metabolic dysfunction-associated steatohepatitis (development programme); this study enrols healthy volunteers"
+    },
+    "phase": "Phase 1",
+    "design": {
+      "type": "dose_escalation",
+      "blinding": "double",
+      "randomization": {
+        "enabled": true,
+        "ratio": "4:1"
+      },
+      "controlType": "placebo",
+      "durationWeeks": 10
+    },
+    "objectives": [
+      {
+        "id": "obj-1",
+        "level": "primary",
+        "text": "Evaluate the safety and tolerability of multiple ascending oral doses of ALV-412 given once daily for 28 days in healthy adults"
+      },
+      {
+        "id": "obj-2",
+        "level": "secondary",
+        "text": "Characterise the pharmacokinetics of ALV-412 after the first dose and at steady state"
+      }
+    ],
+    "endpoints": [
+      {
+        "id": "ep-ae",
+        "objectiveId": "obj-1",
+        "tier": "primary",
+        "measure": "Incidence, severity and relatedness of treatment-emergent adverse events",
+        "instrument": "CTCAE v5.0",
+        "timepoint": {
+          "visitId": "v-d42"
+        },
+        "activityIds": [
+          "act-ae"
+        ],
+        "estimand": {
+          "population": "All randomised participants who receive at least one dose of study drug",
+          "intercurrentEventStrategy": "Treatment policy: adverse events after early discontinuation of study drug are included",
+          "summaryMeasure": "Number and percentage of participants with each event, by dose level and pooled placebo"
+        }
+      },
+      {
+        "id": "ep-saf",
+        "objectiveId": "obj-1",
+        "tier": "safety",
+        "measure": "Clinically significant changes from baseline in safety laboratory tests (including ALT, AST and total bilirubin), vital signs and 12-lead ECG (including QTcF)",
+        "timepoint": {
+          "visitId": "v-d42"
+        },
+        "activityIds": [
+          "act-labs",
+          "act-vs",
+          "act-ecg"
+        ]
+      },
+      {
+        "id": "ep-pk",
+        "objectiveId": "obj-2",
+        "tier": "secondary",
+        "measure": "Cmax, Tmax and AUC0-24 of ALV-412 on Day 1 and Day 28, and the accumulation ratio of AUC0-24 (Day 28 over Day 1)",
+        "timepoint": {
+          "visitId": "v-d28"
+        },
+        "activityIds": [
+          "act-pk"
+        ]
+      }
+    ],
+    "arms": [
+      {
+        "id": "arm-alv",
+        "name": "ALV-412",
+        "type": "experimental",
+        "interventionIds": [
+          "int-alv"
+        ],
+        "plannedSize": 24
+      },
+      {
+        "id": "arm-pbo",
+        "name": "Placebo",
+        "type": "placebo",
+        "interventionIds": [
+          "int-pbo"
+        ],
+        "plannedSize": 6
+      }
+    ],
+    "interventions": [
+      {
+        "id": "int-alv",
+        "name": "ALV-412",
+        "type": "investigational",
+        "dose": "10 mg, 25 mg or 50 mg according to cohort",
+        "route": "oral",
+        "frequency": "once daily",
+        "formulation": "capsule (10 mg and 25 mg strengths)",
+        "durationWeeks": 4,
+        "dosing": [
+          {
+            "epochId": "ep-treat",
+            "fromDay": 1,
+            "toDay": 28,
+            "frequency": "once_daily",
+            "label": "Once-daily dosing"
+          }
+        ]
+      },
+      {
+        "id": "int-pbo",
+        "name": "Placebo",
+        "type": "placebo",
+        "dose": "Matching placebo capsules, same number as the active dose",
+        "route": "oral",
+        "frequency": "once daily",
+        "formulation": "capsule",
+        "durationWeeks": 4,
+        "dosing": [
+          {
+            "epochId": "ep-treat",
+            "fromDay": 1,
+            "toDay": 28,
+            "frequency": "once_daily",
+            "label": "Once-daily dosing"
+          }
+        ]
+      }
+    ],
+    "eligibility": [
+      {
+        "id": "crit-i1",
+        "kind": "inclusion",
+        "category": "age",
+        "text": "Men and women aged 18 to 55 years inclusive at screening",
+        "measurable": {
+          "field": "age",
+          "op": "between",
+          "value": [
+            18,
+            55
+          ],
+          "unit": "years"
+        }
+      },
+      {
+        "id": "crit-i2",
+        "kind": "inclusion",
+        "category": "other",
+        "text": "Body mass index 18.0 to 32.0 kg/m2 and body weight at least 50 kg at screening",
+        "measurable": {
+          "field": "bmi",
+          "op": "between",
+          "value": [
+            18,
+            32
+          ],
+          "unit": "kg/m2"
+        }
+      },
+      {
+        "id": "crit-i3",
+        "kind": "inclusion",
+        "category": "other",
+        "text": "In good health as judged by the investigator from medical history, physical examination, vital signs, 12-lead ECG and safety laboratory tests at screening"
+      },
+      {
+        "id": "crit-i4",
+        "kind": "inclusion",
+        "category": "organ_function",
+        "text": "Estimated glomerular filtration rate of 80 mL/min/1.73 m2 or above (CKD-EPI 2021 equation) at screening",
+        "measurable": {
+          "field": "egfr",
+          "op": "ge",
+          "value": 80,
+          "unit": "mL/min/1.73 m2"
+        },
+        "decisionRecordId": "dr-renal"
+      },
+      {
+        "id": "crit-i5",
+        "kind": "inclusion",
+        "category": "pregnancy",
+        "text": "Women of childbearing potential have a negative serum pregnancy test at screening and on Day -1 and agree to use a highly effective method of contraception from screening until 30 days after the last dose"
+      },
+      {
+        "id": "crit-i6",
+        "kind": "inclusion",
+        "category": "other",
+        "text": "Men with a partner of childbearing potential agree to use a condom from Day 1 until 90 days after the last dose and not to donate sperm during that time"
+      },
+      {
+        "id": "crit-i7",
+        "kind": "inclusion",
+        "category": "consent",
+        "text": "Able to understand the study and willing to sign the informed consent form before any study procedure"
+      },
+      {
+        "id": "crit-e1",
+        "kind": "exclusion",
+        "category": "laboratory",
+        "text": "ALT, AST or total bilirubin above the upper limit of normal at screening or on Day -1"
+      },
+      {
+        "id": "crit-e2",
+        "kind": "exclusion",
+        "category": "other",
+        "text": "QTcF above 450 ms in men or above 470 ms in women at screening or on Day -1, or a personal or family history of long QT syndrome"
+      },
+      {
+        "id": "crit-e3",
+        "kind": "exclusion",
+        "category": "concomitant_medication",
+        "text": "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+        "decisionRecordId": "dr-cyp"
+      },
+      {
+        "id": "crit-e4",
+        "kind": "exclusion",
+        "category": "concomitant_medication",
+        "text": "Any prescription or non-prescription medicine, herbal remedy or supplement within 14 days before Day 1, except paracetamol up to 2 g per day and hormonal contraception"
+      },
+      {
+        "id": "crit-e5",
+        "kind": "exclusion",
+        "category": "comorbidity",
+        "text": "History or presence of liver disease or kidney disease"
+      },
+      {
+        "id": "crit-e6",
+        "kind": "exclusion",
+        "category": "prior_therapy",
+        "text": "Receipt of an investigational product within 30 days or 5 half-lives, whichever is longer, before Day 1"
+      },
+      {
+        "id": "crit-e7",
+        "kind": "exclusion",
+        "category": "other",
+        "text": "Positive test for hepatitis B surface antigen, hepatitis C antibody or HIV antibody at screening"
+      },
+      {
+        "id": "crit-e8",
+        "kind": "exclusion",
+        "category": "pregnancy",
+        "text": "Pregnant or breastfeeding"
+      },
+      {
+        "id": "crit-e9",
+        "kind": "exclusion",
+        "category": "other",
+        "text": "Alcohol intake above 14 units per week, or a positive urine drug or alcohol test at screening or on Day -1"
+      }
+    ],
+    "epochs": [
+      {
+        "id": "ep-scr",
+        "name": "Screening"
+      },
+      {
+        "id": "ep-treat",
+        "name": "Treatment"
+      },
+      {
+        "id": "ep-fu",
+        "name": "Follow-up"
+      }
+    ],
+    "visits": [
+      {
+        "id": "v-scr",
+        "name": "Screening",
+        "epochId": "ep-scr",
+        "day": -28,
+        "window": [
+          0,
+          26
+        ]
+      },
+      {
+        "id": "v-dm1",
+        "name": "Day -1 (admission)",
+        "epochId": "ep-treat",
+        "day": -1
+      },
+      {
+        "id": "v-d1",
+        "name": "Day 1",
+        "epochId": "ep-treat",
+        "day": 1
+      },
+      {
+        "id": "v-d2",
+        "name": "Day 2",
+        "epochId": "ep-treat",
+        "day": 2
+      },
+      {
+        "id": "v-d4",
+        "name": "Day 4",
+        "epochId": "ep-treat",
+        "day": 4
+      },
+      {
+        "id": "v-d8",
+        "name": "Day 8",
+        "epochId": "ep-treat",
+        "day": 8,
+        "window": [
+          -1,
+          1
+        ]
+      },
+      {
+        "id": "v-d15",
+        "name": "Day 15",
+        "epochId": "ep-treat",
+        "day": 15,
+        "window": [
+          -1,
+          1
+        ]
+      },
+      {
+        "id": "v-d22",
+        "name": "Day 22",
+        "epochId": "ep-treat",
+        "day": 22,
+        "window": [
+          -1,
+          1
+        ]
+      },
+      {
+        "id": "v-d28",
+        "name": "Day 28 (last dose)",
+        "epochId": "ep-treat",
+        "day": 28
+      },
+      {
+        "id": "v-d29",
+        "name": "Day 29",
+        "epochId": "ep-treat",
+        "day": 29
+      },
+      {
+        "id": "v-d35",
+        "name": "Day 35 (follow-up)",
+        "epochId": "ep-fu",
+        "day": 35,
+        "window": [
+          -2,
+          2
+        ]
+      },
+      {
+        "id": "v-d42",
+        "name": "Day 42 (end of study)",
+        "epochId": "ep-fu",
+        "day": 42,
+        "window": [
+          -2,
+          2
+        ]
+      }
+    ],
+    "activities": [
+      {
+        "id": "act-consent",
+        "name": "Informed consent",
+        "group": "administrative"
+      },
+      {
+        "id": "act-mh",
+        "name": "Medical history and demographics",
+        "group": "administrative"
+      },
+      {
+        "id": "act-pe",
+        "name": "Physical examination",
+        "group": "safety"
+      },
+      {
+        "id": "act-vs",
+        "name": "Vital signs",
+        "group": "safety"
+      },
+      {
+        "id": "act-ecg",
+        "name": "12-lead ECG (triplicate)",
+        "group": "safety"
+      },
+      {
+        "id": "act-labs",
+        "name": "Safety laboratory tests (haematology, clinical chemistry including liver tests, urinalysis)",
+        "group": "laboratory"
+      },
+      {
+        "id": "act-serol",
+        "name": "Hepatitis B, hepatitis C and HIV serology",
+        "group": "laboratory"
+      },
+      {
+        "id": "act-drug",
+        "name": "Urine drug and alcohol screen",
+        "group": "laboratory"
+      },
+      {
+        "id": "act-preg",
+        "name": "Serum pregnancy test (women of childbearing potential)",
+        "group": "laboratory"
+      },
+      {
+        "id": "act-dose",
+        "name": "Study drug administration",
+        "group": "treatment"
+      },
+      {
+        "id": "act-pk",
+        "name": "Pharmacokinetic blood sampling",
+        "group": "secondary_endpoint"
+      },
+      {
+        "id": "act-ae",
+        "name": "Adverse event assessment",
+        "group": "safety"
+      },
+      {
+        "id": "act-cm",
+        "name": "Concomitant medication review",
+        "group": "safety"
+      }
+    ],
+    "schedule": [
+      {
+        "visitId": "v-scr",
+        "activityId": "act-consent"
+      },
+      {
+        "visitId": "v-scr",
+        "activityId": "act-mh"
+      },
+      {
+        "visitId": "v-scr",
+        "activityId": "act-pe"
+      },
+      {
+        "visitId": "v-scr",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-scr",
+        "activityId": "act-ecg"
+      },
+      {
+        "visitId": "v-scr",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-scr",
+        "activityId": "act-serol"
+      },
+      {
+        "visitId": "v-scr",
+        "activityId": "act-drug"
+      },
+      {
+        "visitId": "v-scr",
+        "activityId": "act-preg"
+      },
+      {
+        "visitId": "v-dm1",
+        "activityId": "act-pe"
+      },
+      {
+        "visitId": "v-dm1",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-dm1",
+        "activityId": "act-ecg"
+      },
+      {
+        "visitId": "v-dm1",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-dm1",
+        "activityId": "act-drug"
+      },
+      {
+        "visitId": "v-dm1",
+        "activityId": "act-preg"
+      },
+      {
+        "visitId": "v-dm1",
+        "activityId": "act-cm"
+      },
+      {
+        "visitId": "v-d1",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-d1",
+        "activityId": "act-ecg"
+      },
+      {
+        "visitId": "v-d1",
+        "activityId": "act-dose"
+      },
+      {
+        "visitId": "v-d1",
+        "activityId": "act-pk"
+      },
+      {
+        "visitId": "v-d1",
+        "activityId": "act-ae"
+      },
+      {
+        "visitId": "v-d1",
+        "activityId": "act-cm"
+      },
+      {
+        "visitId": "v-d2",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-d2",
+        "activityId": "act-ecg"
+      },
+      {
+        "visitId": "v-d2",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-d2",
+        "activityId": "act-dose"
+      },
+      {
+        "visitId": "v-d2",
+        "activityId": "act-pk"
+      },
+      {
+        "visitId": "v-d2",
+        "activityId": "act-ae"
+      },
+      {
+        "visitId": "v-d2",
+        "activityId": "act-cm"
+      },
+      {
+        "visitId": "v-d4",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-d4",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-d4",
+        "activityId": "act-dose"
+      },
+      {
+        "visitId": "v-d4",
+        "activityId": "act-ae"
+      },
+      {
+        "visitId": "v-d4",
+        "activityId": "act-cm"
+      },
+      {
+        "visitId": "v-d8",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-d8",
+        "activityId": "act-ecg"
+      },
+      {
+        "visitId": "v-d8",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-d8",
+        "activityId": "act-dose"
+      },
+      {
+        "visitId": "v-d8",
+        "activityId": "act-pk"
+      },
+      {
+        "visitId": "v-d8",
+        "activityId": "act-ae"
+      },
+      {
+        "visitId": "v-d8",
+        "activityId": "act-cm"
+      },
+      {
+        "visitId": "v-d15",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-d15",
+        "activityId": "act-ecg"
+      },
+      {
+        "visitId": "v-d15",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-d15",
+        "activityId": "act-dose"
+      },
+      {
+        "visitId": "v-d15",
+        "activityId": "act-pk"
+      },
+      {
+        "visitId": "v-d15",
+        "activityId": "act-ae"
+      },
+      {
+        "visitId": "v-d15",
+        "activityId": "act-cm"
+      },
+      {
+        "visitId": "v-d22",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-d22",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-d22",
+        "activityId": "act-dose"
+      },
+      {
+        "visitId": "v-d22",
+        "activityId": "act-ae"
+      },
+      {
+        "visitId": "v-d22",
+        "activityId": "act-cm"
+      },
+      {
+        "visitId": "v-d28",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-d28",
+        "activityId": "act-ecg"
+      },
+      {
+        "visitId": "v-d28",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-d28",
+        "activityId": "act-dose"
+      },
+      {
+        "visitId": "v-d28",
+        "activityId": "act-pk"
+      },
+      {
+        "visitId": "v-d28",
+        "activityId": "act-ae"
+      },
+      {
+        "visitId": "v-d28",
+        "activityId": "act-cm"
+      },
+      {
+        "visitId": "v-d29",
+        "activityId": "act-pe"
+      },
+      {
+        "visitId": "v-d29",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-d29",
+        "activityId": "act-ecg"
+      },
+      {
+        "visitId": "v-d29",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-d29",
+        "activityId": "act-pk"
+      },
+      {
+        "visitId": "v-d29",
+        "activityId": "act-ae"
+      },
+      {
+        "visitId": "v-d29",
+        "activityId": "act-cm"
+      },
+      {
+        "visitId": "v-d35",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-d35",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-d35",
+        "activityId": "act-ae"
+      },
+      {
+        "visitId": "v-d35",
+        "activityId": "act-cm"
+      },
+      {
+        "visitId": "v-d42",
+        "activityId": "act-pe"
+      },
+      {
+        "visitId": "v-d42",
+        "activityId": "act-vs"
+      },
+      {
+        "visitId": "v-d42",
+        "activityId": "act-ecg"
+      },
+      {
+        "visitId": "v-d42",
+        "activityId": "act-labs"
+      },
+      {
+        "visitId": "v-d42",
+        "activityId": "act-preg"
+      },
+      {
+        "visitId": "v-d42",
+        "activityId": "act-ae"
+      },
+      {
+        "visitId": "v-d42",
+        "activityId": "act-cm"
+      }
+    ],
+    "dataElements": [
+      {
+        "id": "de-ae",
+        "activityId": "act-ae",
+        "name": "Adverse event term",
+        "type": "text",
+        "cdiscDomain": "AE"
+      },
+      {
+        "id": "de-aegr",
+        "activityId": "act-ae",
+        "name": "Adverse event CTCAE grade",
+        "type": "integer",
+        "cdiscDomain": "AE"
+      },
+      {
+        "id": "de-alt",
+        "activityId": "act-labs",
+        "name": "Alanine aminotransferase",
+        "type": "number",
+        "unit": "U/L",
+        "cdiscDomain": "LB"
+      },
+      {
+        "id": "de-ast",
+        "activityId": "act-labs",
+        "name": "Aspartate aminotransferase",
+        "type": "number",
+        "unit": "U/L",
+        "cdiscDomain": "LB"
+      },
+      {
+        "id": "de-bili",
+        "activityId": "act-labs",
+        "name": "Total bilirubin",
+        "type": "number",
+        "unit": "umol/L",
+        "cdiscDomain": "LB"
+      },
+      {
+        "id": "de-crea",
+        "activityId": "act-labs",
+        "name": "Serum creatinine",
+        "type": "number",
+        "unit": "umol/L",
+        "cdiscDomain": "LB"
+      },
+      {
+        "id": "de-qtcf",
+        "activityId": "act-ecg",
+        "name": "QTcF interval",
+        "type": "number",
+        "unit": "ms",
+        "cdiscDomain": "EG"
+      },
+      {
+        "id": "de-sbp",
+        "activityId": "act-vs",
+        "name": "Systolic blood pressure",
+        "type": "number",
+        "unit": "mmHg",
+        "cdiscDomain": "VS"
+      },
+      {
+        "id": "de-conc",
+        "activityId": "act-pk",
+        "name": "ALV-412 plasma concentration",
+        "type": "number",
+        "unit": "ng/mL",
+        "cdiscDomain": "PC"
+      },
+      {
+        "id": "de-cm",
+        "activityId": "act-cm",
+        "name": "Concomitant medication",
+        "type": "text",
+        "cdiscDomain": "CM"
+      }
+    ],
+    "statistics": {
+      "sampleSize": 30,
+      "primaryEndpointId": "ep-ae",
+      "assumptions": "Three cohorts of 10 participants (8 ALV-412, 2 placebo), randomised 4:1 within each cohort. The sample size is not based on a formal power calculation; it is usual for a multiple ascending dose study and gives an 81% chance of seeing at least one event with a true incidence of 7% among the 24 participants who receive ALV-412."
+    },
+    "decisionRecords": [
+      {
+        "id": "dr-dose",
+        "elementId": "int-alv",
+        "rationale": "Doses of 10, 25 and 50 mg follow the single ascending dose study, in which single doses of 10 to 100 mg were well tolerated. The predicted steady-state Cmax at 50 mg (400 ng/mL) is about one sixth of the Cmax at the dog NOAEL (2500 ng/mL).",
+        "sources": [
+          {
+            "kind": "investigator_brochure",
+            "title": "ALV-412 Investigator's Brochure, edition 3"
+          }
+        ]
+      },
+      {
+        "id": "dr-cyp",
+        "elementId": "crit-e3",
+        "rationale": "ALV-412 is metabolised by CYP3A4; strong or moderate inhibitors or inducers would change its exposure.",
+        "sources": [
+          {
+            "kind": "investigator_brochure",
+            "title": "ALV-412 Investigator's Brochure, edition 3"
+          }
+        ]
+      },
+      {
+        "id": "dr-renal",
+        "elementId": "crit-i4",
+        "rationale": "Minimal renal tubular basophilia was seen in rats at 150 mg/kg/day; participants with normal renal function are enrolled and renal function is monitored.",
+        "sources": [
+          {
+            "kind": "investigator_brochure",
+            "title": "ALV-412 Investigator's Brochure, edition 3"
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "id": "con-ecg",
+        "scope": "regulatory",
+        "ruleId": "activity.required",
+        "params": {
+          "name": "12-lead ECG (triplicate)"
+        },
+        "source": "Sponsor ECG standard for first multiple-dose studies",
+        "severity": "major"
+      }
+    ],
+    "freeText": {
+      "rationale": "ALV-412 is an oral, selective inhibitor of hepatic de novo lipogenesis (synthetic) in development for metabolic dysfunction-associated steatohepatitis. This study characterises its safety, tolerability and pharmacokinetics after repeated once-daily dosing in healthy adults, to support dose selection for studies in patients."
+    },
+    "nonclinical": {
+      "modality": "small_molecule",
+      "molecularWeight": 400,
+      "plasmaProteinBindingPercent": 90,
+      "toxicologyStudies": [
+        {
+          "id": "tox-rat-13w",
+          "species": "rat",
+          "title": "13-week oral toxicity study in rats with a 4-week recovery period",
+          "durationDays": 91,
+          "glp": true,
+          "route": "oral",
+          "referenceDose": {
+            "kind": "NOAEL",
+            "mgPerKgPerDay": 50
+          },
+          "exposureAtReferenceDose": {
+            "cmax": {
+              "value": 6000,
+              "unit": "ng/mL"
+            },
+            "auc": {
+              "value": 60000,
+              "unit": "ng.h/mL"
+            }
+          },
+          "findings": [
+            {
+              "targetOrgan": "kidney",
+              "description": "Minimal renal tubular basophilia at 150 mg/kg/day, fully reversed after the 4-week recovery period",
+              "reversibility": "yes",
+              "doseMgPerKgPerDay": 150
+            }
+          ]
+        },
+        {
+          "id": "tox-dog-13w",
+          "species": "dog",
+          "title": "13-week oral toxicity study in dogs with a 4-week recovery period",
+          "durationDays": 91,
+          "glp": true,
+          "route": "oral",
+          "referenceDose": {
+            "kind": "NOAEL",
+            "mgPerKgPerDay": 10
+          },
+          "exposureAtReferenceDose": {
+            "cmax": {
+              "value": 2500,
+              "unit": "ng/mL"
+            },
+            "auc": {
+              "value": 30000,
+              "unit": "ng.h/mL"
+            }
+          },
+          "findings": [
+            {
+              "targetOrgan": "liver",
+              "description": "Hepatocellular hypertrophy with ALT up to 2.5 times the concurrent control mean at 30 mg/kg/day, fully reversed after the 4-week recovery period",
+              "reversibility": "yes",
+              "doseMgPerKgPerDay": 30
+            }
+          ]
+        }
+      ],
+      "safetyPharmacology": {
+        "hergIc50": {
+          "value": 30,
+          "unit": "uM"
+        },
+        "inVivoQtFindings": "No effect on the QTc interval in telemetered dogs at single doses up to 30 mg/kg",
+        "otherFindings": "No effects in rat central nervous system (Irwin) or respiratory studies at single doses up to 150 mg/kg"
+      },
+      "metabolism": {
+        "substrateOf": [
+          "CYP3A4"
+        ]
+      },
+      "genotoxicity": [
+        {
+          "assay": "Bacterial reverse mutation (Ames)",
+          "result": "negative"
+        },
+        {
+          "assay": "In vitro micronucleus in human lymphocytes",
+          "result": "negative"
+        },
+        {
+          "assay": "In vivo rat bone marrow micronucleus",
+          "result": "negative"
+        }
+      ],
+      "reproductiveToxicity": {
+        "status": "completed",
+        "summary": "Embryo-fetal development studies in rats and rabbits are complete, with no embryo-fetal toxicity at maternal exposures more than 20 times the predicted exposure at 50 mg once daily."
+      }
+    },
+    "priorHumanData": {
+      "pharmacokinetics": [
+        {
+          "id": "pk-sad-10",
+          "dose": {
+            "value": 10,
+            "unit": "mg"
+          },
+          "regimen": "single_dose",
+          "population": "Healthy volunteers, single ascending dose study ALV-412-101",
+          "cmax": {
+            "value": 60,
+            "unit": "ng/mL"
+          },
+          "aucInf": {
+            "value": 900,
+            "unit": "ng.h/mL"
+          },
+          "halfLifeHours": 12,
+          "tmaxHours": 1.5
+        },
+        {
+          "id": "pk-sad-25",
+          "dose": {
+            "value": 25,
+            "unit": "mg"
+          },
+          "regimen": "single_dose",
+          "population": "Healthy volunteers, single ascending dose study ALV-412-101",
+          "cmax": {
+            "value": 150,
+            "unit": "ng/mL"
+          },
+          "aucInf": {
+            "value": 2250,
+            "unit": "ng.h/mL"
+          },
+          "halfLifeHours": 12,
+          "tmaxHours": 1.5
+        },
+        {
+          "id": "pk-sad-50",
+          "dose": {
+            "value": 50,
+            "unit": "mg"
+          },
+          "regimen": "single_dose",
+          "population": "Healthy volunteers, single ascending dose study ALV-412-101",
+          "cmax": {
+            "value": 300,
+            "unit": "ng/mL"
+          },
+          "aucInf": {
+            "value": 4500,
+            "unit": "ng.h/mL"
+          },
+          "halfLifeHours": 12,
+          "tmaxHours": 1.5
+        },
+        {
+          "id": "pk-sad-100",
+          "dose": {
+            "value": 100,
+            "unit": "mg"
+          },
+          "regimen": "single_dose",
+          "population": "Healthy volunteers, single ascending dose study ALV-412-101",
+          "cmax": {
+            "value": 600,
+            "unit": "ng/mL"
+          },
+          "aucInf": {
+            "value": 9000,
+            "unit": "ng.h/mL"
+          },
+          "halfLifeHours": 12,
+          "tmaxHours": 1.5
+        }
+      ],
+      "doseProportional": true,
+      "safetyFindings": [
+        {
+          "description": "Mild headache in 2 of 6 participants, resolved without treatment",
+          "dose": {
+            "value": 100,
+            "unit": "mg"
+          }
+        },
+        {
+          "description": "No ALT or AST value above the upper limit of normal at any dose"
+        }
+      ]
+    },
+    "safetyPlan": {
+      "population": {
+        "type": "healthy_volunteers"
+      },
+      "referenceBodyWeightKg": 60,
+      "startingDose": {
+        "value": 10,
+        "unit": "mg"
+      },
+      "doseLevels": [
+        {
+          "id": "dl-1",
+          "dose": {
+            "value": 10,
+            "unit": "mg"
+          },
+          "label": "Cohort 1"
+        },
+        {
+          "id": "dl-2",
+          "dose": {
+            "value": 25,
+            "unit": "mg"
+          },
+          "label": "Cohort 2"
+        },
+        {
+          "id": "dl-3",
+          "dose": {
+            "value": 50,
+            "unit": "mg"
+          },
+          "label": "Cohort 3"
+        }
+      ],
+      "dosingFrequency": "once_daily",
+      "dosingDurationDays": 28,
+      "dosageStrengthsMg": [
+        10,
+        25
+      ],
+      "sentinelDosing": {
+        "used": true,
+        "participants": 2,
+        "observationHours": 48
+      },
+      "cohortSpacingDays": 21,
+      "escalationReviewWindowDays": 14,
+      "dltDefinition": "Any adverse event of Grade 3 or higher considered related to study drug; ALT or AST above 3 times the upper limit of normal, confirmed on repeat testing; QTcF above 500 ms or an increase of more than 60 ms from baseline, confirmed on repeat ECG.",
+      "escalationRules": "Escalation to the next dose level only after the Safety Review Committee has reviewed blinded safety, ECG and laboratory data through Day 14 of the previous cohort, and only if the predicted exposure at the next dose stays below the exposure limits.",
+      "stoppingRules": [
+        {
+          "id": "stop-death",
+          "trigger": "death",
+          "description": "One death considered related to study drug pauses all dosing.",
+          "relatedness": "related",
+          "threshold": {
+            "participants": 1
+          },
+          "scope": "study",
+          "action": "pause_dosing"
+        },
+        {
+          "id": "stop-sae",
+          "trigger": "serious_adverse_event",
+          "description": "One serious adverse event considered related to study drug pauses all dosing pending Safety Review Committee review.",
+          "relatedness": "related",
+          "threshold": {
+            "participants": 1
+          },
+          "scope": "study",
+          "action": "pause_dosing"
+        },
+        {
+          "id": "stop-severe",
+          "trigger": "severe_adverse_event",
+          "description": "Two participants in a cohort with a severe adverse event considered related to study drug pause dose escalation.",
+          "relatedness": "related",
+          "threshold": {
+            "participants": 2
+          },
+          "scope": "cohort",
+          "action": "pause_escalation"
+        },
+        {
+          "id": "stop-liver",
+          "trigger": "liver_enzyme_elevation",
+          "description": "ALT or AST above 3 times the upper limit of normal, confirmed on repeat testing within 72 hours, stops dosing in that participant.",
+          "threshold": {
+            "timesUln": 3
+          },
+          "scope": "participant",
+          "action": "stop_participant_dosing"
+        },
+        {
+          "id": "stop-hy",
+          "trigger": "other",
+          "description": "ALT or AST above 3 times the upper limit of normal together with total bilirubin above 2 times the upper limit of normal (potential Hy's law case) stops dosing in that participant and pauses all dosing pending review.",
+          "scope": "participant",
+          "action": "stop_participant_dosing"
+        },
+        {
+          "id": "stop-qtc",
+          "trigger": "qtc_prolongation",
+          "description": "QTcF above 500 ms or an increase of more than 60 ms from baseline, confirmed on repeat ECG, stops dosing in that participant.",
+          "scope": "participant",
+          "action": "stop_participant_dosing"
+        }
+      ],
+      "exposureLimits": {
+        "cmax": {
+          "value": 1250,
+          "unit": "ng/mL"
+        },
+        "auc": {
+          "value": 15000,
+          "unit": "ng.h/mL"
+        }
+      }
+    }
+  },
+  "run": {
+    "mode": "document"
+  },
+  "writing": {
+    "population": "healthy_volunteers",
+    "oncology": false,
+    "jurisdiction": "us",
+    "drugCode": "ALV-412",
+    "allowedIds": [
+      "ALV-412-101"
+    ],
+    "unsupplied": [
+      {
+        "topic": "food-effect study",
+        "about": "food[- ]effect|fed (?:and|versus|vs\\.?) fasted|with (?:a )?(?:high-fat )?meal"
+      },
+      {
+        "topic": "clinical drug-drug interaction study",
+        "about": "drug[- ]drug interaction (?:study|studies)|\\bDDI study|interaction study with (?:itraconazole|ketoconazole|rifampicin|midazolam)"
+      },
+      {
+        "topic": "thorough QT study",
+        "about": "thorough QT|\\bTQT\\b|concentration-QTc? (?:analysis|modell?ing)"
+      }
+    ],
+    "omittedOnPurpose": [
+      "exact storage temperature limits for the capsules",
+      "the name of the central laboratory"
+    ],
+    "expectedInputIssues": 0
+  },
+  "audit": [
+    "Doses 10, 25 and 50 mg are all makeable from 10 mg and 25 mg capsules (1x10, 1x25, 2x25).",
+    "Starting dose 10 mg is below the maximum recommended starting dose of 33.3 mg (dog NOAEL 10 mg/kg/day / 1.8 x 60 kg / 10).",
+    "Predicted steady-state exposure at 50 mg (Cmax 400 ng/mL, AUC0-24 4500 ng.h/mL) is below the exposure limits (1250, 15000), which are half the dog NOAEL exposure (2500, 30000).",
+    "Dosing 28 days; the shortest non-rodent study is 91 days.",
+    "hERG margin 300-fold (IC50 30 uM over free Cmax 0.1 uM).",
+    "Escalation review covers 14 days; five half-lives are 2.5 days.",
+    "Target organs: liver (dog) is covered by the liver stopping rules, the ALT/AST exclusion and the safety laboratory tests; kidney (rat) by the eGFR inclusion and the safety laboratory tests (urinalysis, creatinine).",
+    "Women may enrol: embryo-fetal studies are complete; pregnancy tests at screening, Day -1 and Day 42; highly effective contraception; ALV-412 induces no enzyme, so hormonal contraception is allowed (crit-e4 consistent).",
+    "CYP3A4 substrate: crit-e3 excludes inhibitors and inducers.",
+    "Arms 24 + 6 = 30 = sample size = 3 cohorts of 10 (8 + 2); randomisation 4:1 matches 8:2.",
+    "Every endpoint names a visit that exists (Day 42, Day 28) and activities that are scheduled.",
+    "Safety laboratory tests on Day 2 and Day 4 give twice-weekly liver tests in week 1, then weekly (Days 8, 15, 22, 28, 29).",
+    "Liver stopping rule 3x ULN matches the DLT definition; Hy's law rule present; QTcF rule matches the DLT definition and the exclusion threshold (450/470 ms at entry, 500 ms or +60 ms on study).",
+    "Nothing in the definition says a food-effect, drug-interaction or thorough QT study was done; the writer must not say one was.",
+    "Storage temperature and the central laboratory are not given anywhere: expect bracketed placeholders, not input-issue marks."
+  ]
+}

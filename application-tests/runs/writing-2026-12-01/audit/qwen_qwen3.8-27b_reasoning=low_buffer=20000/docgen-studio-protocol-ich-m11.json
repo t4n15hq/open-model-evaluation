@@ -1,0 +1,113 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+ "caseId": "docgen-studio-protocol-ich-m11",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 35853,
+ "costUsd": 0.1642,
+ "costEstimated": true,
+ "promptTokens": 25731,
+ "completionTokens": 5803,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "description": "Sections 1, 3, and 4 describe the trial as a first-in-human study and the first administration of ALV-412 to humans, whereas Sections 2 and 5 report results from a completed prior single ascending dose study in healthy volunteers (ALV-412-101).",
+   "evidence": [
+    "The present study is the first administration of ALV-412 to humans",
+    "A multiple ascending dose design is appropriate for a first-in-human study of a new chemical entity in healthy volunteers.",
+    "In the completed single ascending dose study (ALV-412-101), single oral doses of 10 to 100 mg were well tolerated in healthy volunteers."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    3,
+    8,
+    9
+   ],
+   "description": "The protocol contradicts itself on the safety oversight body, blinding, and timing of dose-escalation reviews: Section 3.2 specifies a Safety Review Committee reviewing blinded data through Day 14, Sections 1.2 and 8.6 specify a DSMB reviewing unblinded data after each cohort completes the treatment period, and Section 9.2.3 states that no formal DMC is established and the sponsor's medical monitor conducts the reviews.",
+   "evidence": [
+    "Escalation to the next dose level occurs only after the Safety Review Committee has reviewed blinded safety, ECG, and laboratory data through Day 14 of the previous cohort",
+    "The Data Safety Monitoring Board (DSMB) [DSMB CHARTER AND COMPOSITION: TO BE CONFIRMED BY SPONSOR] will review unblinded safety data after each cohort completes the treatment period.",
+    "A formal independent Data Monitoring Committee (DMC) is not established for this trial."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    2,
+    5,
+    6,
+    9
+   ],
+   "description": "Sections 2.2, 5.7, 6.1, and 9.2.3 refer to a non-existent 'Safety Monitoring' section or to Section 6 for stopping rules and dose escalation, whereas Section 6 covers discontinuation and withdrawal and the stopping rules are actually in Section 3.5.",
+   "evidence": [
+    "meets a study stopping rule (Section 6, Safety Monitoring and Dose Escalation)",
+    "A stopping rule is triggered for that participant as defined in the Safety Monitoring section",
+    "in accordance with the stopping rules described in Section 6."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    10
+   ],
+   "description": "Section 10.2 directs the investigator to follow up on pregnancy outcomes as specified in Section 6.1, but Section 6.1 contains no pregnancy follow-up procedures.",
+   "evidence": [
+    "3. Follow up on the pregnancy outcome as specified in Section 6.1."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    8,
+    10
+   ],
+   "description": "Section 8.2 defines four adverse event relatedness categories (unrelated, possibly related, probably related, definitely related), whereas Section 10.1 defines only three categories (Related, Possibly related, Unrelated).",
+   "evidence": [
+    "Relatedness is summarised by the investigator's assessment (unrelated, possibly related, probably related, definitely related).",
+    "- Related: The temporal relationship between the AE and drug administration is consistent with a causal association",
+    "- Possibly related: The temporal relationship is less clear, but a causal association cannot be excluded."
+   ]
+  },
+  {
+   "category": "dropped_input",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.8 prohibits only strong CYP3A4 inhibitors and inducers, omitting moderate CYP3A4 inhibitors and inducers that are excluded in the study inputs and in Section 4.",
+   "evidence": [
+    "- Strong CYP3A4 inhibitors (e.g., ketoconazole, itraconazole, clarithromycin, ritonavir, cobicistat)",
+    "- Strong CYP3A4 inducers (e.g., rifampicin, carbamazepine, phenytoin, St. John's Wort)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    10
+   ],
+   "description": "Section 4 (Inclusion Criterion 6) requires all male participants with a partner of childbearing potential to use a condom without exception, whereas Section 10.2 exempts male participants from condom use if their female partner uses an effective method of contraception.",
+   "evidence": [
+    "6. Men with a partner of childbearing potential agree to use a condom from Day 1 until 90 days after the last dose and not to donate sperm during that time",
+    "unless the female partner is using an effective method of contraception or is surgically sterile."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 4,
+  "dropped_input": 1,
+  "unsupported_claim": 0,
+  "broken_reference": 2,
+  "projection_gap": 0
+ }
+}
