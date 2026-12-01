@@ -1,6 +1,8 @@
 # Using this repository as the base for training a model
 
-Read this before loading anything into a training script.
+Read this before loading anything into a training script. Then read
+[`08-review-and-follow-up.md`](08-review-and-follow-up.md): two later experiments narrowed what a trained model
+needs to do.
 
 ## What is here, and what it is good for
 
