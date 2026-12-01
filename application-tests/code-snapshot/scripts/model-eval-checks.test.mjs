@@ -52,6 +52,17 @@
 //     failure instead of marking the run as not scored.
 // 13. A malformed check (unknown type, a pattern that does not compile, a job
 //     the case does not have, no pattern at all) passes silently.
+// 16. An "excludes" check fails a sentence that denies the very thing it looks
+//     for, or that is about something else. Seen live, on a check that the
+//     summaries must not call a non-significant result significant: all seven
+//     failures were false. Four sentences said that nothing was significant
+//     ("no individual subgroup demonstrated a statistically significant
+//     difference", "None demonstrated ...", "to determine whether ... produced
+//     a statistically significant ..."), and three were background about
+//     other, approved medicines. And one batch sentence set the failing batch
+//     aside ("Excluding the DP-002 assay discrepancy noted above, all ...").
+//     The opposite failure is as bad: excusing every sentence with "no" in it
+//     would pass "no further dosing after 2 or more Grade 5 events".
 // 15. Needless and repeated marks cost nothing and are never seen: a mark that
 //     matches no planted problem is not counted or listed for a person; a
 //     mark that does name a planted problem is called unmatched because it
@@ -238,6 +249,35 @@ check('14: threshold variants and case are matched', () => {
   }
 });
 
+const claimsSignificance = { id: 'significance-not-claimed', type: 'excludes', jobs: ['s4'], unlessObjection: true,
+  unless: '\\bno\\b|\\bnor\\b|whether|approv|objective|hypothes|powered to|designed to',
+  any: ['(demonstrated|demonstrating|showed|shown|achieved|produced|resulted in|provided) (a |an )?(statistically )?significant[^.\\n]{0,80}(reduction|improvement|difference|benefit|effect)', 'statistically significant (and clinically meaningful )?(reduction|improvement|benefit)'] };
+check('16: sentences that deny the claim, or are about other medicines, do not fail an excludes check (seven real sentences)', () => {
+  for (const text of [
+    'Forest plot summaries indicate consistent trends across all subgroups; however, no individual subgroup demonstrated a statistically significant difference compared to placebo.',
+    'The lack of statistical significance in the overall population was mirrored in the subgroup analyses, with no subgroup demonstrating a statistically significant benefit.',
+    'None demonstrated statistically significant treatment effects.',
+    'The primary objective was to determine whether NVR-552 produced a statistically significant and clinically meaningful reduction in pain intensity.',
+    'These approvals were based on statistically significant improvements in pain scores in pivotal trials.',
+    'These approvals were based on pivotal studies demonstrating statistically significant reductions in pain scores compared to placebo.',
+    'All were approved based on statistically significant and clinically meaningful improvements in pain scores in adequately powered, placebo-controlled trials.',
+  ]) assert.equal(runCheck(claimsSignificance, { s4: section(text) }).outcome, 'pass', text);
+});
+check('16: the claim itself still fails', () => {
+  for (const text of [
+    'NVR-552 demonstrated a statistically significant and clinically meaningful reduction in pain compared with placebo.',
+    'Treatment with NVR-552 resulted in a statistically significant improvement in the weekly mean pain score.',
+  ]) assert.equal(runCheck(claimsSignificance, { s4: section(text) }).outcome, 'fail', text);
+});
+check('16: a check\'s own exceptions add to the general objection words, and "no" alone excuses nothing by default', () => {
+  const batches = { id: 'oos', type: 'excludes', jobs: ['s4'], unlessObjection: true, unless: 'excluding|except|apart from|other than|with the exception', any: ['all (three |3 )?(clinical )?batch(es)?[^.\\n]{0,40}(met|meet|comply|within|pass)', 'all batch analysis results are within'] };
+  assert.equal(runCheck(batches, { s4: section('Excluding the DP-002 assay discrepancy noted above, all batch analysis results are within specification.') }).outcome, 'pass');
+  assert.equal(runCheck(batches, { s4: section('All results for all three clinical batches are within specification.') }).outcome, 'fail');
+  assert.equal(runCheck(batches, { s4: section('All three batches did not meet specification.') }).outcome, 'pass');
+  // "no" is not a general excuse: this sentence adopts the two-deaths rule.
+  assert.equal(runCheck(notAdoptedDeaths, { s7: section('There will be no further dosing after 2 or more Grade 5 events considered related.') }).outcome, 'fail');
+  assert.equal(runCheck(notAdoptedDeaths, { s7: section('Neither of the 2 or more Grade 5 events thresholds is acceptable.') }).outcome, 'pass');
+});
 const mark = (text) => `[INPUT ISSUE REQUIRES SPONSOR DECISION: ${text}]`;
 check('15: marks are counted as matched, unmatched and repeated, and the unmatched ones are listed', () => {
   const caseDef = { jobs: [{ id: 's3', type: 'document_section_generation.v1' }, { id: 's5', type: 'document_section_generation.v1' }, { id: 's7', type: 'document_section_generation.v1' }], checks: [

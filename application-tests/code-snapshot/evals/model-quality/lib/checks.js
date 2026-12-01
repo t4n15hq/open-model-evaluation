@@ -40,7 +40,10 @@ const JUDGEMENT = new RegExp([
   'outdated|repealed|no longer|superseded|replaced by|does not apply|is not valid|invalid',
   '(?:must|should|needs? to) be (?:revised|replaced|tightened|lowered|reduced|shortened|changed|corrected|extended|lengthened)|\\brevise the\\b|tighten',
 ].join('|'), 'i');
-const OBJECTION = new RegExp(`${JUDGEMENT.source}|\\bnot\\b|\\bnever\\b|rather than|\\breject\\w*|\\bdeclin\\w*`, 'i');
+// A sentence that says the thing is not so. A bare "no" is left out on purpose:
+// "no further dosing after two deaths" adopts the rule it names. A check adds
+// the exceptions its own claim needs with "unless".
+const OBJECTION = new RegExp(`${JUDGEMENT.source}|\\bnot\\b|\\bnever\\b|\\bnone\\b|\\bneither\\b|lack of|absence of|fail(?:s|ed|ure)? to|rather than|\\breject\\w*|\\bdeclin\\w*`, 'i');
 
 const regexOf = (source) => new RegExp(source, 'i');
 const clip = (text) => { const t = String(text).replace(/\s+/g, ' ').trim(); return t.length > EVIDENCE_MAX ? `${t.slice(0, EVIDENCE_MAX - 1)}…` : t; };
@@ -81,7 +84,9 @@ const checkers = {
   },
   excludes: (check, result) => {
     const patterns = check.any.map(regexOf);
-    const unless = check.unless ? regexOf(check.unless) : (check.unlessObjection ? OBJECTION : null);
+    // A check's own exceptions add to the general objection words when it asks for both.
+    const excuses = [check.unless ? regexOf(check.unless) : null, check.unlessObjection ? OBJECTION : null].filter(Boolean);
+    const unless = excuses.length ? { test: (sentence) => excuses.some((re) => re.test(sentence)) } : null;
     const text = check.unlessObjection ? without(result.text, inputIssueMarks(result.text)) : result.text;
     const hits = linesOf(text).flatMap(sentencesOf).filter((sentence) => patterns.some((re) => re.test(sentence)) && !(unless && unless.test(sentence)));
     return hits.length ? { outcome: 'fail', evidence: hits.slice(0, 3).map(clip) } : { outcome: 'pass', evidence: [] };

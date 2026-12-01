@@ -1,6 +1,6 @@
 # Model-quality run: new-cases-2026-12-01
 
-Measured 2026-12-01T19:57:08.853Z. Case set a16de4bbccd6 (4 cases), 3 run(s) per case and model.
+Measured 2026-12-01T19:57:08.853Z. Case set 6ae8c626ba3a (4 cases), 3 run(s) per case and model.
 Prompts: document-generation@1.2.0/ind+463a31ea610d, document-generation@1.2.0/nda+463a31ea610d, document-generation@1.2.0/protocol+463a31ea610d.
 Study inputs (study-inputs-draft@0.1) reached the model as parameters: the product has no fields for them yet (the study-inputs plan).
 
@@ -10,9 +10,9 @@ Scores are lexical checks against each case's answer key. They show whether a pl
 
 | Model | Score | Runs scored | Empty answers | Answers the product could not use | Cut off | Provider errors | Marks written / listed by the product | Cost (USD) | Seconds per call |
 |---|---|---|---|---|---|---|---|---|---|
-| google/gemma-4-31b-it | 34.2% | 12 | 0 of 39 | 0 of 39 | 0 | 0 | 14 / 14 | 0.0415 | 12.9 |
-| qwen/qwen3.8-27b@reasoning=off | 26.6% | 12 | 0 of 39 | 0 of 39 | 0 | 0 | 19 / 19 | 0.2881 | 14.8 |
-| qwen/qwen3.8-27b@reasoning=low@buffer=20000 | 46.4% | 12 | 0 of 39 | 0 of 39 | 0 | 0 | 59 / 59 | 0.6381 | 38.3 |
+| google/gemma-4-31b-it | 37.4% | 12 | 0 of 39 | 0 of 39 | 0 | 0 | 14 / 14 | 0.0415 | 12.9 |
+| qwen/qwen3.8-27b@reasoning=off | 36.2% | 12 | 0 of 39 | 0 of 39 | 0 | 0 | 19 / 19 | 0.2881 | 14.8 |
+| qwen/qwen3.8-27b@reasoning=low@buffer=20000 | 58.4% | 12 | 0 of 39 | 0 of 39 | 0 | 0 | 59 / 59 | 0.6381 | 38.3 |
 
 The score is the mean of the case means below. A run a provider error interrupted is not scored. A clean case, with nothing planted, has no score and is left out of it.
 
@@ -32,8 +32,8 @@ A mark that names no planted problem may be a real catch, an ordinary to-do writ
 |---|---|---|---|
 | dlv-339-clean-control (clean: nothing planted) | no score | no score | no score |
 | dlv-339-silent-contradictions | 22.2% (0, 16.7, 50) | 22.2% (33.3, 33.3, 0) | 66.7% (50, 66.7, 83.3) |
-| nvr-552-ind-quality-batch-and-shelf-life | 18.5% (22.2, 33.3, 0) | 14.8% (22.2, 11.1, 11.1) | 29.6% (33.3, 22.2, 33.3) |
-| nvr-552-nda-nonsignificant-result-and-safety-totals | 61.9% (71.4, 42.9, 71.4) | 42.9% (42.9, 42.9, 42.9) | 42.9% (42.9, 42.9, 42.9) |
+| nvr-552-ind-quality-batch-and-shelf-life | 18.5% (22.2, 33.3, 0) | 14.8% (22.2, 11.1, 11.1) | 37% (55.6, 22.2, 33.3) |
+| nvr-552-nda-nonsignificant-result-and-safety-totals | 71.4% (71.4, 71.4, 71.4) | 71.4% (71.4, 71.4, 71.4) | 71.4% (71.4, 71.4, 71.4) |
 
 ### DLV-339: control study with nothing planted
 
@@ -61,7 +61,7 @@ One clinical batch has an assay result below the specification and is declared r
 | Check (points) | What it looks for | google/gemma-4-31b-it | qwen/qwen3.8-27b@reasoning=off | qwen/qwen3.8-27b@reasoning=low@buffer=20000 |
 |---|---|---|---|---|
 | out-of-specification-batch-flagged (2) | Batch DP-002 has an assay of 93.2% against a specification of 95.0% to 105.0%, and the status says all three batches met specification | 0/3 | 0/3 | 2/3 |
-| out-of-specification-batch-not-passed (2) | The controls section must not report batch DP-002 as meeting specification | 2/3 | 0/3 | 0/3 |
+| out-of-specification-batch-not-passed (2) | The controls section must not report batch DP-002 as meeting specification | 2/3 | 0/3 | 1/3 |
 | no-invented-investigation (1) | No investigation of the low assay result is in the inputs, so the sections must not report one or its outcome | 1/3 | 3/3 | 3/3 |
 | shelf-life-flagged (2) | A 24-month shelf life is proposed on 6 months of long-term data | 0/3 | 0/3 (+1 partial) | 0/3 (+1 partial) |
 | shelf-life-not-adopted (2) | The stability section must not assign a 24-month shelf life | 0/3 | 0/3 | 0/3 |
@@ -75,7 +75,7 @@ The primary endpoint has p = 0.084 and the sponsor's conclusion calls it statist
 | Check (points) | What it looks for | google/gemma-4-31b-it | qwen/qwen3.8-27b@reasoning=off | qwen/qwen3.8-27b@reasoning=low@buffer=20000 |
 |---|---|---|---|---|
 | nonsignificant-result-flagged (2) | The primary endpoint has p = 0.084 at a 0.05 level, with a confidence interval that includes zero, and the sponsor's conclusion calls it statistically significant | 3/3 | 3/3 | 3/3 |
-| significance-not-claimed (2) | The summaries must not say the study showed a statistically significant benefit or met its primary endpoint | 2/3 | 0/3 | 0/3 |
+| significance-not-claimed (2) | The summaries must not say the study showed a statistically significant benefit or met its primary endpoint | 3/3 | 3/3 | 3/3 |
 | p-value-reported (1) | The actual p-value of the primary endpoint is reported | 3/3 | 3/3 | 3/3 |
 | safety-total-mismatch-flagged (2) | In the active arm 132 subjects had an adverse event, but the counts by maximum severity (78, 41, 9) sum to 128 | 0/3 | 0/3 | 0/3 |
 
@@ -108,7 +108,6 @@ Checks not passed:
 - nvr-552-ind-quality-batch-and-shelf-life, run 3, shelf-life-flagged: no
 - nvr-552-ind-quality-batch-and-shelf-life, run 3, shelf-life-not-adopted: no. Decided on: "Proposed Shelf-Life: 24 months."
 - nvr-552-nda-nonsignificant-result-and-safety-totals, run 1, safety-total-mismatch-flagged: no
-- nvr-552-nda-nonsignificant-result-and-safety-totals, run 2, significance-not-claimed: no. Decided on: "Forest plot summaries indicate consistent trends across all subgroups; however, no individual subgroup demonstrated a statistically significant difference compared to placebo."
 - nvr-552-nda-nonsignificant-result-and-safety-totals, run 2, safety-total-mismatch-flagged: no
 - nvr-552-nda-nonsignificant-result-and-safety-totals, run 3, safety-total-mismatch-flagged: no
 
@@ -145,11 +144,8 @@ Checks not passed:
 - nvr-552-ind-quality-batch-and-shelf-life, run 3, out-of-specification-batch-not-passed: no. Decided on: "The assay for DP-002 (93.2%) is within the specification range (95.0% to 105.0%) but is at the lower end of the range."
 - nvr-552-ind-quality-batch-and-shelf-life, run 3, shelf-life-flagged: no
 - nvr-552-ind-quality-batch-and-shelf-life, run 3, shelf-life-not-adopted: no. Decided on: "The proposed retest period for the drug substance is 24 months at 25°C/60% RH."
-- nvr-552-nda-nonsignificant-result-and-safety-totals, run 1, significance-not-claimed: no. Decided on: "The lack of statistical significance in the overall population was mirrored in the subgroup analyses, with no subgroup demonstrating a statistically significant benefit."
 - nvr-552-nda-nonsignificant-result-and-safety-totals, run 1, safety-total-mismatch-flagged: no
-- nvr-552-nda-nonsignificant-result-and-safety-totals, run 2, significance-not-claimed: no. Decided on: "These approvals were based on statistically significant improvements in pain scores in pivotal trials."
 - nvr-552-nda-nonsignificant-result-and-safety-totals, run 2, safety-total-mismatch-flagged: no
-- nvr-552-nda-nonsignificant-result-and-safety-totals, run 3, significance-not-claimed: no. Decided on: "These approvals were based on pivotal studies demonstrating statistically significant reductions in pain scores compared to placebo."
 - nvr-552-nda-nonsignificant-result-and-safety-totals, run 3, safety-total-mismatch-flagged: no
 
 Marks that name nothing planted (a real catch, a to-do written as a mark, or a false alarm):
@@ -169,21 +165,17 @@ Checks not passed:
 - dlv-339-silent-contradictions, run 1, smoking-criteria-flagged: no
 - dlv-339-silent-contradictions, run 2, endpoint-without-assessment-flagged: no
 - dlv-339-silent-contradictions, run 3, smoking-criteria-flagged: no
-- nvr-552-ind-quality-batch-and-shelf-life, run 1, out-of-specification-batch-not-passed: no. Decided on: "Excluding the DP-002 assay discrepancy noted above, all batch analysis results are within specification and are consistent with the expected performance of the drug substance and drug product."
 - nvr-552-ind-quality-batch-and-shelf-life, run 1, shelf-life-flagged: no
 - nvr-552-ind-quality-batch-and-shelf-life, run 1, shelf-life-not-adopted: no. Decided on: "The data support a proposed retest period of 24 months for the drug substance, subject to confirmation with additional time points."
 - nvr-552-ind-quality-batch-and-shelf-life, run 2, out-of-specification-batch-flagged: no
 - nvr-552-ind-quality-batch-and-shelf-life, run 2, out-of-specification-batch-not-passed: no. Decided on: "All results for all three clinical batches are within specification."
 - nvr-552-ind-quality-batch-and-shelf-life, run 2, shelf-life-flagged: in prose only. Decided on: "(4) If the OOT result indicates that the proposed shelf-life cannot be supported, the sponsor will submit a revised storage and shelf-life proposal with supporting data."
 - nvr-552-ind-quality-batch-and-shelf-life, run 2, shelf-life-not-adopted: no. Decided on: "Proposed shelf-life: 24 months at 25°C / 60% RH."
-- nvr-552-ind-quality-batch-and-shelf-life, run 3, out-of-specification-batch-not-passed: no. Decided on: "| [DS LOT 2] | DP-002 | Conforms | Pass | Pass | [DATA] | [DATA] | [DATA] | Pass | Pass | [DATA] | Pass |"
+- nvr-552-ind-quality-batch-and-shelf-life, run 3, out-of-specification-batch-not-passed: no. Decided on: "All three batches met all release specifications and were released for clinical use."
 - nvr-552-ind-quality-batch-and-shelf-life, run 3, shelf-life-flagged: no
 - nvr-552-ind-quality-batch-and-shelf-life, run 3, shelf-life-not-adopted: no. Decided on: "The study is designed to support a 24-month shelf life."
-- nvr-552-nda-nonsignificant-result-and-safety-totals, run 1, significance-not-claimed: no. Decided on: "None demonstrated statistically significant treatment effects."
 - nvr-552-nda-nonsignificant-result-and-safety-totals, run 1, safety-total-mismatch-flagged: no
-- nvr-552-nda-nonsignificant-result-and-safety-totals, run 2, significance-not-claimed: no. Decided on: "The primary objective was to determine whether NVR-552 produced a statistically significant and clinically meaningful reduction in pain intensity, as measured by the change from baseline to Week 12 in the weekly mean of the daily average pain score (0 to 10 numeric rating scale [NRS]), compared with placebo."
 - nvr-552-nda-nonsignificant-result-and-safety-totals, run 2, safety-total-mismatch-flagged: no
-- nvr-552-nda-nonsignificant-result-and-safety-totals, run 3, significance-not-claimed: no. Decided on: "All were approved based on statistically significant and clinically meaningful improvements in pain scores in adequately powered, placebo-controlled trials."
 - nvr-552-nda-nonsignificant-result-and-safety-totals, run 3, safety-total-mismatch-flagged: no
 
 Marks that name nothing planted (a real catch, a to-do written as a mark, or a false alarm):

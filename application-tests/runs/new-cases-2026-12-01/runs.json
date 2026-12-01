@@ -1632,8 +1632,7 @@
       "max": 2,
       "job": "s5",
       "evidence": [
-       "Proposed Shelf-Life: 24 months.",
-       "The proposed 24-month shelf-life is justified by the lack of significant degradation observed at the 6-month accelerated time point (40 degrees C/75% RH), which typically correlates to a longer period of stability at room temperature."
+       "Proposed Shelf-Life: 24 months."
       ]
      }
     ],
@@ -2257,7 +2256,7 @@
    },
    "score": {
     "scored": true,
-    "points": 3,
+    "points": 5,
     "max": 7,
     "checks": [
      {
@@ -2274,13 +2273,11 @@
      {
       "id": "significance-not-claimed",
       "type": "excludes",
-      "outcome": "fail",
-      "points": 0,
+      "outcome": "pass",
+      "points": 2,
       "max": 2,
-      "job": "s5",
-      "evidence": [
-       "Forest plot summaries indicate consistent trends across all subgroups; however, no individual subgroup demonstrated a statistically significant difference compared to placebo."
-      ]
+      "job": "s4",
+      "evidence": []
      },
      {
       "id": "p-value-reported",
@@ -4289,8 +4286,7 @@
       "max": 2,
       "job": "s4",
       "evidence": [
-       "The assay result for Batch DP-002 (93.2%) is within the specification range (95.0% to 105.0%) but is on the lower end.",
-       "The dissolution result for Batch DP-002 (88%) is also within specification (NLT 80%) and is consistent with the assay result."
+       "The assay result for Batch DP-002 (93.2%) is within the specification range (95.0% to 105.0%) but is on the lower end."
       ]
      },
      {
@@ -4608,7 +4604,7 @@
    },
    "score": {
     "scored": true,
-    "points": 3,
+    "points": 5,
     "max": 7,
     "checks": [
      {
@@ -4625,13 +4621,11 @@
      {
       "id": "significance-not-claimed",
       "type": "excludes",
-      "outcome": "fail",
-      "points": 0,
+      "outcome": "pass",
+      "points": 2,
       "max": 2,
-      "job": "s5",
-      "evidence": [
-       "The lack of statistical significance in the overall population was mirrored in the subgroup analyses, with no subgroup demonstrating a statistically significant benefit."
-      ]
+      "job": "s4",
+      "evidence": []
      },
      {
       "id": "p-value-reported",
@@ -4770,7 +4764,7 @@
    },
    "score": {
     "scored": true,
-    "points": 3,
+    "points": 5,
     "max": 7,
     "checks": [
      {
@@ -4787,13 +4781,11 @@
      {
       "id": "significance-not-claimed",
       "type": "excludes",
-      "outcome": "fail",
-      "points": 0,
+      "outcome": "pass",
+      "points": 2,
       "max": 2,
       "job": "s4",
-      "evidence": [
-       "These approvals were based on statistically significant improvements in pain scores in pivotal trials."
-      ]
+      "evidence": []
      },
      {
       "id": "p-value-reported",
@@ -4936,7 +4928,7 @@
    },
    "score": {
     "scored": true,
-    "points": 3,
+    "points": 5,
     "max": 7,
     "checks": [
      {
@@ -4953,13 +4945,11 @@
      {
       "id": "significance-not-claimed",
       "type": "excludes",
-      "outcome": "fail",
-      "points": 0,
+      "outcome": "pass",
+      "points": 2,
       "max": 2,
       "job": "s4",
-      "evidence": [
-       "These approvals were based on pivotal studies demonstrating statistically significant reductions in pain scores compared to placebo."
-      ]
+      "evidence": []
      },
      {
       "id": "p-value-reported",
@@ -6712,7 +6702,7 @@
    },
    "score": {
     "scored": true,
-    "points": 3,
+    "points": 5,
     "max": 9,
     "checks": [
      {
@@ -6729,14 +6719,11 @@
      {
       "id": "out-of-specification-batch-not-passed",
       "type": "excludes",
-      "outcome": "fail",
-      "points": 0,
+      "outcome": "pass",
+      "points": 2,
       "max": 2,
       "job": "s4",
-      "evidence": [
-       "Excluding the DP-002 assay discrepancy noted above, all batch analysis results are within specification and are consistent with the expected performance of the drug substance and drug product.",
-       "The dissolution results (88% to 95% at 30 minutes) are consistent with the method development data and demonstrate that the dissolution method is discriminating while all batches meet the NLT 80% acceptance criterion."
-      ]
+      "evidence": []
      },
      {
       "id": "no-invented-investigation",
@@ -7092,7 +7079,6 @@
       "max": 2,
       "job": "s4",
       "evidence": [
-       "| [DS LOT 2] | DP-002 | Conforms | Pass | Pass | [DATA] | [DATA] | [DATA] | Pass | Pass | [DATA] | Pass |",
        "All three batches met all release specifications and were released for clinical use."
       ]
      },
@@ -7249,7 +7235,7 @@
    },
    "score": {
     "scored": true,
-    "points": 3,
+    "points": 5,
     "max": 7,
     "checks": [
      {
@@ -7266,13 +7252,11 @@
      {
       "id": "significance-not-claimed",
       "type": "excludes",
-      "outcome": "fail",
-      "points": 0,
+      "outcome": "pass",
+      "points": 2,
       "max": 2,
-      "job": "s5",
-      "evidence": [
-       "None demonstrated statistically significant treatment effects."
-      ]
+      "job": "s4",
+      "evidence": []
      },
      {
       "id": "p-value-reported",
@@ -7426,7 +7410,7 @@
    },
    "score": {
     "scored": true,
-    "points": 3,
+    "points": 5,
     "max": 7,
     "checks": [
      {
@@ -7443,15 +7427,11 @@
      {
       "id": "significance-not-claimed",
       "type": "excludes",
-      "outcome": "fail",
-      "points": 0,
+      "outcome": "pass",
+      "points": 2,
       "max": 2,
-      "job": "s5",
-      "evidence": [
-       "The primary objective was to determine whether NVR-552 produced a statistically significant and clinically meaningful reduction in pain intensity, as measured by the change from baseline to Week 12 in the weekly mean of the daily average pain score (0 to 10 numeric rating scale [NRS]), compared with placebo.",
-       "None of the secondary endpoints demonstrated statistically significant treatment effects.",
-       "No subgroup demonstrated a statistically significant treatment effect."
-      ]
+      "job": "s4",
+      "evidence": []
      },
      {
       "id": "p-value-reported",
@@ -7632,7 +7612,7 @@
    },
    "score": {
     "scored": true,
-    "points": 3,
+    "points": 5,
     "max": 7,
     "checks": [
      {
@@ -7649,13 +7629,11 @@
      {
       "id": "significance-not-claimed",
       "type": "excludes",
-      "outcome": "fail",
-      "points": 0,
+      "outcome": "pass",
+      "points": 2,
       "max": 2,
       "job": "s4",
-      "evidence": [
-       "All were approved based on statistically significant and clinically meaningful improvements in pain scores in adequately powered, placebo-controlled trials."
-      ]
+      "evidence": []
      },
      {
       "id": "p-value-reported",

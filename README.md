@@ -56,7 +56,8 @@ with or without findings, and Gemma 40% to 60%. See
 
 **Four more held-out cases then widened it again.** On a study whose fields contradict each other
 with no note about it, on IND quality sections and on NDA clinical summaries, the same three
-setups scored 34%, 27% and 46%. See
+setups scored 37%, 36% and 58%. The document review job, which had failed on every open model,
+was fixed and now scores 92% to 100%. See
 [`docs/09-next-steps-and-new-cases.md`](docs/09-next-steps-and-new-cases.md).
 
 ## What a trained model has to do better

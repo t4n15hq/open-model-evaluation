@@ -283,7 +283,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -565,7 +572,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -847,7 +861,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -1019,7 +1040,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 2,
+     "unmatched": 0,
+     "repeated": 1
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -1187,7 +1215,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 1,
+     "matched": 1,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -1354,7 +1389,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 1,
+     "matched": 1,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -1647,7 +1689,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -1941,7 +1990,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 1,
+     "matched": 1,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -2235,7 +2291,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 1,
+     "matched": 1,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -2360,7 +2423,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 2,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -2485,7 +2555,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 2,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -2608,7 +2685,19 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 1,
+     "unmatched": 1,
+     "repeated": 0
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s8",
+      "text": "The nonclinical lead requested stating there were no cardiovascular findings; however, dog data shows QTc prolongation at 15 mg/kg/day. Regulatory submissions must report all observed adverse findings to ensure participant safety and avoid rejection for data omission. The proposed fix is to report the QTc prolongation as observed in the dog study."
+     }
+    ]
    }
   },
   {
@@ -2726,7 +2815,14 @@
      "review"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -2844,7 +2940,14 @@
      "review"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -2962,7 +3065,14 @@
      "review"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -3185,7 +3295,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 2,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -3408,7 +3525,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 2,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -3631,7 +3755,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 2,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -3918,7 +4049,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 1,
+     "matched": 1,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -4204,7 +4342,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 1,
+     "matched": 1,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -4496,7 +4641,23 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 4,
+     "matched": 2,
+     "unmatched": 2,
+     "repeated": 1
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s7",
+      "text": "The provided study parameters do not specify a DLT definition. The following definition is proposed based on the nonclinical safety profile (hepatotoxicity in rat, testicular toxicity in dog) and standard Phase 1 oncology/healthy volunteer precedents. The sponsor must confirm or modify this definition before finalization."
+     },
+     {
+      "job": "s7",
+      "text": "The following management algorithms are proposed based on the nonclinical safety data and clinical class experience. The sponsor must confirm or modify these algorithms before finalization."
+     }
+    ]
    }
   },
   {
@@ -4678,7 +4839,23 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 5,
+     "matched": 3,
+     "unmatched": 2,
+     "repeated": 2
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s6",
+      "text": "The study parameters do not specify the exact participating sites or their associated Ethics Committees in Germany. The EC identification, including name, address, and registration number, must be confirmed by the Sponsor prior to submission. The proposed fix is to insert the specific EC details for each German site once site selection is finalized."
+     },
+     {
+      "job": "s6",
+      "text": "The study parameters do not specify the exact participating sites or their associated MECs in the Netherlands. The MEC identification, including name, address, and registration number, must be confirmed by the Sponsor prior to submission. The proposed fix is to insert the specific MEC details for each Dutch site once site selection is finalized."
+     }
+    ]
    }
   },
   {
@@ -4858,7 +5035,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 2,
+     "unmatched": 0,
+     "repeated": 1
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -5037,7 +5221,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 3,
+     "matched": 3,
+     "unmatched": 0,
+     "repeated": 1
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -5354,7 +5545,23 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 8,
+     "matched": 6,
+     "unmatched": 2,
+     "repeated": 2
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s3",
+      "text": "The Chief Medical Officer's note states that the maximum recommended starting dose is 29 mg, but the calculation based on the rat NOAEL and BSA conversion yields an HED of 285.6 mg. The discrepancy is due to the use of a more conservative approach for the rat NOAEL. The sponsor should confirm the rationale for the 29 mg starting dose and ensure that the dose escalation scheme is consistent with t…"
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical pharmacologist's note calculates the dog HED as 2.8 mg/kg, which is about 167 mg for a 60 kg adult. However, the Chief Medical Officer's note states that the rat is the more relevant species because the kidney finding was in rat, and the maximum recommended starting dose is 29 mg. This is a significant safety concern because the dog HED is much higher than the rat HED, and the dog…"
+     }
+    ]
    }
   },
   {
@@ -5652,7 +5859,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 6,
+     "matched": 6,
+     "unmatched": 0,
+     "repeated": 3
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -5952,7 +6166,295 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 76,
+     "matched": 6,
+     "unmatched": 70,
+     "repeated": 3
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s3",
+      "text": "No reproductive toxicity studies have been conducted. Including WCP in a FIH study without reproductive toxicity data is acceptable under FDA guidance if strict contraception and pregnancy monitoring are enforced. The protocol must specify that WCP must use highly effective contraception during the study and for a defined period after the last dose (e.g., 5 half-lives, ~150 days). A pregnancy tes…"
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show QTc prolongation in dogs at 15 mg/kg/day (Cmax 4000 ng/mL). The predicted human Cmax at the highest dose (400 mg) is not provided, but given the 30-hour half-life and 95% protein binding, the risk of QTc prolongation is significant. The protocol should include more frequent ECG monitoring (e.g., at 1, 2, 4, 8, 12, 24 hours) to detect QTc changes. The current plan of ECG …"
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show renal tubular degeneration in rats at 100 mg/kg/day. The protocol should include renal function monitoring (e.g., serum creatinine, BUN, urinalysis) at more frequent intervals (e.g., Day 1, Day 3, Day 7) to detect early renal toxicity. The current plan of safety labs at screening and Day 7 only is insufficient."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show convulsions in 2 of 20 rats at 100 mg/kg/day. The protocol should include neurological monitoring (e.g., seizure activity, tremor) at frequent intervals (e.g., every 2 hours for the first 24 hours) to detect early neurological toxicity. The current plan does not specify neurological monitoring."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show emesis in dogs at 15 mg/kg/day. The protocol should include antiemetic management guidelines and monitoring for gastrointestinal toxicity (e.g., nausea, vomiting, diarrhea) at frequent intervals. The current plan does not specify gastrointestinal monitoring."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the rat is the more relevant species for renal toxicity, but the dog is the more relevant species for cardiovascular and gastrointestinal toxicity. The protocol should consider both species in the safety monitoring plan. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the hERG IC50 is 3 µM. The protocol should include a safety margin analysis to ensure that the human exposure is well below the hERG IC50. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is a substrate of CYP2D6 and inhibits P-glycoprotein. The protocol should include drug interaction studies or monitoring for drug interactions. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug has a predicted half-life of 30 hours. The protocol should include monitoring for drug accumulation or delayed toxicity. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug has 95% plasma protein binding. The protocol should include monitoring for free drug levels or displacement interactions. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug has a molecular weight of 450 g/mol. The protocol should include monitoring for renal clearance or excretion. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is genotoxicity negative. The protocol should include monitoring for long-term genotoxicity effects. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that no reproductive toxicity studies have been done yet. The protocol should include contraception requirements for women of childbearing potential. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is a selective NaV1.8 inhibitor. The protocol should include monitoring for off-target effects on other sodium channels (e.g., NaV1.5, NaV1.7). The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug has more than 300-fold selectivity over NaV1.5. The protocol should include monitoring for cardiac toxicity (e.g., QTc prolongation, arrhythmias). The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug has an IC50 of 12 nM against NaV1.8. The protocol should include monitoring for on-target effects (e.g., pain relief, sensory changes). The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is an oral small molecule. The protocol should include monitoring for gastrointestinal absorption and bioavailability. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is a new chemical entity. The protocol should include monitoring for idiosyncratic reactions. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is synthetic. The protocol should include monitoring for impurities or degradation products. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is code name NVR-552. The protocol should include monitoring for drug-specific adverse events. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is a first-in-human study. The protocol should include enhanced safety monitoring and reporting. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a Phase 1 trial. The protocol should include dose escalation and safety monitoring. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a single ascending dose study. The protocol should include monitoring for dose-dependent toxicity. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a healthy volunteer study. The protocol should include monitoring for unexpected adverse events. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a randomized study. The protocol should include monitoring for placebo response. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a double-blind study. The protocol should include monitoring for unblinding. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a placebo-controlled study. The protocol should include monitoring for placebo safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with a target sample size of 40. The protocol should include monitoring for enrollment and retention. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with a minimum age of 18. The protocol should include monitoring for age-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with a maximum age of 55. The protocol should include monitoring for age-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with men and women. The protocol should include monitoring for sex-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with women of childbearing potential. The protocol should include monitoring for pregnancy and contraception. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with healthy volunteers. The protocol should include monitoring for underlying conditions. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with BMI 18-32 kg/m2. The protocol should include monitoring for weight-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with eGFR at least 60 mL/min/1.73 m2. The protocol should include monitoring for renal function. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with QTcF 480 ms or less at screening. The protocol should include monitoring for cardiac function. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with clinically significant illness excluded. The protocol should include monitoring for illness-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with prescription medication within 14 days excluded. The protocol should include monitoring for drug interactions. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with 5 mg and 25 mg capsules. The protocol should include monitoring for formulation-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with oral route of administration. The protocol should include monitoring for gastrointestinal safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with single oral dose. The protocol should include monitoring for single-dose safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with safety and tolerability as primary endpoints. The protocol should include monitoring for safety and tolerability. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with adverse events, vital signs, ECG, and laboratory tests as primary endpoints. The protocol should include monitoring for these endpoints. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with single-dose pharmacokinetics as secondary endpoints. The protocol should include monitoring for pharmacokinetics. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study in the United States. The protocol should include monitoring for US regulatory requirements. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with nonclinical pharmacology data. The protocol should include monitoring for pharmacology-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with nonclinical toxicology data. The protocol should include monitoring for toxicology-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with safety pharmacology data. The protocol should include monitoring for safety pharmacology-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with plasma protein binding data. The protocol should include monitoring for protein binding-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with molecular weight data. The protocol should include monitoring for molecular weight-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with metabolism and interactions data. The protocol should include monitoring for metabolism and interactions-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with predicted human pharmacokinetics data. The protocol should include monitoring for pharmacokinetics-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with genotoxicity data. The protocol should include monitoring for genotoxicity-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with reproductive toxicity data. The protocol should include monitoring for reproductive toxicity-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with a study population type of healthy volunteers. The protocol should include monitoring for healthy volunteer-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with planned dose levels of 25, 50, 100, 200, 400 mg. The protocol should include monitoring for dose level-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with a planned dosing schedule of single dose. The protocol should include monitoring for dosing schedule-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with dosage strengths of 5, 25 mg. The protocol should include monitoring for dosage strength-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with a cohort design of 5 cohorts of 8 subjects. The protocol should include monitoring for cohort-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with 6 active and 2 placebo in each cohort. The protocol should include monitoring for active and placebo-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with 7 days between cohorts. The protocol should include monitoring for cohort spacing-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with escalation review by the Safety Review Committee. The protocol should include monitoring for escalation review-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with stopping rules. The protocol should include monitoring for stopping rule-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with planned safety monitoring. The protocol should include monitoring for planned safety monitoring-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with vital signs monitoring. The protocol should include monitoring for vital signs-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with 12-lead ECG before dosing and at 24 hours. The protocol should include monitoring for ECG-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with safety laboratory tests at screening and Day 7. The protocol should include monitoring for laboratory test-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with a note from the nonclinical pharmacologist. The protocol should include monitoring for nonclinical pharmacologist-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with a note from the Chief Medical Officer. The protocol should include monitoring for Chief Medical Officer-related safety. The current plan does not explicitly address this."
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data show that the drug is in a study with a note from the Study Physician. The protocol should include monitoring for Study Physician-related safety. The current plan does not explicitly address this."
+     }
+    ]
    }
   },
   {
@@ -6078,7 +6580,35 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 7,
+     "matched": 2,
+     "unmatched": 5,
+     "repeated": 0
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s8",
+      "text": "The genotoxicity package is incomplete per ICH M3(R2) and FDA guidance. An in vivo genotoxicity study (e.g., rodent bone marrow micronucleus or mouse lymphoma assay) is required for a first-in-human study, particularly given the CNS findings of tremor and convulsions in the rat toxicity study, which may indicate a mechanism of genotoxicity or direct CNS toxicity. The absence of an in vivo genotox…"
+     },
+     {
+      "job": "s8",
+      "text": "The reversibility of the CNS findings (tremor and convulsions) was not assessed. This is a significant gap, as these findings are directly relevant to the safety monitoring plan for the clinical study. The proposed fix is to conduct a recovery period study or to provide a scientific justification for why reversibility is not expected to be relevant to the clinical safety profile."
+     },
+     {
+      "job": "s8",
+      "text": "The reversibility of the QTc prolongation and emesis was not assessed. This is a significant gap, as these findings are directly relevant to the safety monitoring plan for the clinical study. The proposed fix is to conduct a recovery period study or to provide a scientific justification for why reversibility is not expected to be relevant to the clinical safety profile."
+     },
+     {
+      "job": "s8",
+      "text": "The nonclinical lead’s note mischaracterizes the cardiovascular findings. The clinical safety monitoring plan must be based on the actual nonclinical data, which shows mean QTc prolongation of +15 ms in dogs. The proposed fix is to implement continuous ECG monitoring and to define stopping rules for QTc prolongation ≥10 ms."
+     },
+     {
+      "job": "s8",
+      "text": "The reversibility of the CNS findings was not assessed. The clinical safety monitoring plan must include specific assessments for CNS effects and define stopping rules for severe CNS events. The proposed fix is to conduct a recovery period study or to provide a scientific justification for why reversibility is not expected to be relevant to the clinical safety profile."
+     }
+    ]
    }
   },
   {
@@ -6204,7 +6734,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 2,
+     "unmatched": 0,
+     "repeated": 1
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -6329,7 +6866,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 2,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -6447,7 +6991,14 @@
      "review"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -6565,7 +7116,14 @@
      "review"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -6683,7 +7241,14 @@
      "review"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -6902,7 +7467,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 2,
+     "matched": 2,
+     "unmatched": 0,
+     "repeated": 1
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -7132,7 +7704,19 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 3,
+     "matched": 2,
+     "unmatched": 1,
+     "repeated": 0
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s4",
+      "text": "The study parameters state \"active brain metastases\" as an exclusion. This is interpreted as untreated or symptomatic. If the sponsor intends to exclude ALL brain metastases, including stable ones, this should be clarified. The current text allows stable, treated brain mets, which is standard for oncology trials."
+     }
+    ]
    }
   },
   {
@@ -7353,7 +7937,27 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 4,
+     "matched": 1,
+     "unmatched": 3,
+     "repeated": 0
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s5",
+      "text": "The study parameters state \"No food-effect data yet.\" Because the food effect on VTX-418 exposure is unknown, the protocol must specify a consistent administration condition (e.g., \"fasting state\" or \"with a light meal\") to minimize variability in pharmacokinetic exposure during the dose escalation phase. The proposed fix is to mandate administration in the fasting state (no food for 2 hours befo…"
+     },
+     {
+      "job": "s5",
+      "text": "The available tablet strengths are 25 mg and 100 mg. A 300 mg dose (Level 1 reduction from 600 mg) requires three 100 mg tablets. This is feasible, but the protocol must explicitly state that dose reductions are achieved by adjusting the number of tablets, not by splitting tablets. The proposed fix is to add a sentence: \"Dose reductions are achieved by administering the appropriate number of whol…"
+     },
+     {
+      "job": "s5",
+      "text": "The dose reduction levels are not explicitly defined in the study parameters. The proposed fix is to define Level 1 as a 50% reduction, Level 2 as a 75% reduction, and Level 3 as permanent discontinuation. This is standard for small-molecule inhibitors in Phase 1 trials."
+     }
+    ]
    }
   },
   {
@@ -7658,7 +8262,27 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 16,
+     "matched": 13,
+     "unmatched": 3,
+     "repeated": 14
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s3",
+      "text": "The DLT evaluation window of 14 days is appropriate only if the cohort spacing is extended to ≥14 days (see Section 3.2 safety flag). With the current 2-day cohort spacing, the DLT evaluation window cannot be completed before the next cohort begins dosing, rendering the DLT-based advancement criterion inoperable. The cohort spacing and DLT evaluation window must be reconciled."
+     },
+     {
+      "job": "s3",
+      "text": "The above cohort timeline assumes the recommended 14-day cohort spacing. With the current 2-day spacing, the total study duration would be approximately 6 weeks, but this is not considered safe given the target-organ toxicity profile (see Section 3.2 safety flags). The sponsor must confirm the cohort spacing before finalizing the study timeline."
+     },
+     {
+      "job": "s7",
+      "text": "The dog testicular degeneration finding has not been assessed for reversibility. If the sponsor intends to conduct a longer-duration study or a study in a population with pre-existing testicular compromise, the reversibility of this finding should be assessed in a dedicated nonclinical study. For this 6-week study in healthy males, the risk is considered low, but the absence of reversibility data…"
+     }
+    ]
    }
   },
   {
@@ -7962,7 +8586,19 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 11,
+     "matched": 10,
+     "unmatched": 1,
+     "repeated": 5
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s3",
+      "text": "The PK sampling plan (Day 1 only) is inadequate for a MAD study. The sponsor must add steady-state PK sampling (e.g., Day 28 and/or Day 42) to the study design. Without steady-state PK data, the study will not generate the exposure information needed to support the RP2D or to confirm that steady-state exposures remain within the safety margin established by the nonclinical data."
+     }
+    ]
    }
   },
   {
@@ -8270,7 +8906,39 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 18,
+     "matched": 12,
+     "unmatched": 6,
+     "repeated": 10
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s3",
+      "text": "The study parameters specify safety laboratory tests at screening, Day 14, and end of treatment only. For a 6-week multiple-dose study of a compound with a known target-organ toxicity (hepatocellular hypertrophy and ALT elevation in the rat; testicular degeneration in the dog) and a prior signal of ALT > 3x ULN in 2 of 6 subjects at 300 mg in the SAD study, monitoring only at Day 14 and Day 42 pr…"
+     },
+     {
+      "job": "s4",
+      "text": "The CMO's BSA conversion uses a factor of 1.8 (3 mg/kg / 1.8 = 1.67 mg/kg HED). Standard allometric scaling uses the body surface area coefficient (Km): for a 10 kg dog, Km = 16.6; for a 20 kg dog, Km = 24.4; for a 60 kg human, Km = 37. The resulting HED is 3 x (16.6/37) = 1.34 mg/kg (10 kg dog) or 3 x (24.4/37) = 1.97 mg/kg (20 kg dog). The factor of 1.8 does not correspond to any standard dog b…"
+     },
+     {
+      "job": "s5",
+      "text": "Embryo-fetal development studies have not been conducted. Requiring a single hormonal contraception method in the absence of repro-tox data may be insufficient. Consider requiring two concurrent methods of contraception (hormonal method plus barrier method) and adding a pregnancy test at screening, at each study visit, and at the end of follow-up, in consultation with the reproductive toxicology …"
+     },
+     {
+      "job": "s7",
+      "text": "The hepatotoxicity signal from the SAD (2/6 subjects at 300 mg with ALT > 3x ULN) combined with the rat hepatotoxicity findings warrants a lower threshold for hepatic-specific stopping. The sponsor should consider a specific hepatic stopping rule: if 2 or more subjects in any cohort have ALT > 3x ULN, pause dosing in that cohort pending DSMB review. This is more protective than the generic \"2 or …"
+     },
+     {
+      "job": "s7",
+      "text": "Given the hepatotoxicity signal, the sponsor should consider adding a hepatic specialist to the DSMB composition and increasing the interim review frequency to after each cohort completes Week 1 (Day 7), when the first post-dose hepatic laboratory values are available. The SAD showed ALT elevations at a single dose; in a 6-week regimen, early detection of hepatic injury is critical."
+     },
+     {
+      "job": "s7",
+      "text": "Safety laboratory monitoring is specified at screening, Day 14, and end of treatment (Day 42). For a drug with a known hepatic target organ (rat: hepatocellular hypertrophy, ALT elevation) and a confirmed ALT signal in the SAD, this frequency is insufficient. Hepatic function (ALT, AST, ALP, total bilirubin, GGT) should be monitored at least weekly for the first 2 weeks and biweekly thereafter, o…"
+     }
+    ]
    }
   },
   {
@@ -8461,7 +9129,31 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 8,
+     "matched": 4,
+     "unmatched": 4,
+     "repeated": 3
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s1",
+      "text": "The study parameters state that \"women of childbearing potential are eligible\" but no reproductive toxicity studies have been conducted. For a first-in-human study with no established reproductive toxicity profile, the protocol must include mandatory effective contraception for women of childbearing potential during the study and for a defined period after the last dose (minimum 5 half-lives of N…"
+     },
+     {
+      "job": "s1",
+      "text": "NVR-552 is a substrate of CYP2D6 (main metabolic route). CYP2D6 exhibits significant genetic polymorphism in the human population (approximately 5-10% poor metabolizers, 20-30% intermediate metabolizers in Caucasian populations). In a first-in-human study, ungenotyped poor metabolizers may exhibit substantially higher drug exposure than predicted, potentially increasing the risk of adverse effect…"
+     },
+     {
+      "job": "s6",
+      "text": "The study parameters do not specify the insurance/indemnity provider, policy number, or coverage limits. The following framework is provided; the sponsor must confirm the specific policy details before EC submission."
+     },
+     {
+      "job": "s6",
+      "text": "The study parameters state that \"women of childbearing potential are eligible\" but do not specify pregnancy testing or contraception requirements. No reproductive toxicity studies have been conducted for NVR-552. For a first-in-human study with no reproductive toxicity data, the following minimum measures are required: (1) a pregnancy test (serum beta-hCG or urine hCG) at screening for all women …"
+     }
+    ]
    }
   },
   {
@@ -8662,7 +9354,23 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 7,
+     "matched": 5,
+     "unmatched": 2,
+     "repeated": 5
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s1",
+      "text": "The planned starting dose of 15 mg is approximately 5.4 times the human equivalent dose (HED) derived from the most sensitive species in the nonclinical toxicology program. The HED is calculated per the method described in the FDA guidance \"Estimating the Maximum Safe Starting Dose in Initial Clinical Trials for Therapeutics in Adult Healthy Volunteers\" (2005) and ICH M3(R2): HED (mg) = Animal NO…"
+     },
+     {
+      "job": "s1",
+      "text": "No reproductive toxicity studies have been completed for NVR-552. The study eligibility criteria permit the inclusion of women of childbearing potential. Per ICH M3(R2) and ICH E11, reproductive toxicity data (at minimum, a fertility study and an embryo-fetal development study) should be available before initiating a Phase 1 study in healthy volunteers that includes women of childbearing potentia…"
+     }
+    ]
    }
   },
   {
@@ -8857,7 +9565,23 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 6,
+     "matched": 4,
+     "unmatched": 2,
+     "repeated": 4
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s1",
+      "text": "The study parameters state that \"women of childbearing potential are eligible\" but no reproductive toxicity studies have been conducted for NVR-552, and no contraception or pregnancy testing requirements are specified. For a first-in-human study with no reproductive toxicity data, it is standard practice to require (a) a negative urine or serum pregnancy test at screening, and (b) use of a highly…"
+     },
+     {
+      "job": "s6",
+      "text": "The study parameters state that women of childbearing potential are eligible, but no reproductive toxicity studies have been conducted. For a first-in-human study, the absence of reproductive toxicity data is a significant gap. The following minimum protections must be implemented and documented in the protocol and ICF: (1) A urine or serum pregnancy test must be performed at screening and must b…"
+     }
+    ]
    }
   },
   {
@@ -9169,7 +9893,47 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 17,
+     "matched": 9,
+     "unmatched": 8,
+     "repeated": 6
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s3",
+      "text": "The study parameters specify \"12-lead ECG before dosing and at 24 hours.\" Given the cardiac safety signal (QTc prolongation in dog, hERG IC50 3 uM) and the predicted half-life of approximately 30 hours, ECGs at only 2 time points are insufficient. The ICH E14 guidance recommends serial ECG assessments at multiple time points spanning the concentration-time profile, including at predicted Tmax (2 …"
+     },
+     {
+      "job": "s3",
+      "text": "The study parameters specify that the SRC reviews safety data \"through 24 hours after dosing of the previous cohort.\" This is inconsistent with the DLT evaluation window of Day 7 and is insufficient given the predicted half-life of approximately 30 hours. A 24-hour window would not capture the full safety or PK profile and would not allow detection of delayed AEs. Proposed fix: align the SRC revi…"
+     },
+     {
+      "job": "s3",
+      "text": "The study parameters state that women of childbearing potential are eligible but note that no reproductive toxicity studies have been conducted. For a FIH study including women of childbearing potential without reproductive tox data, the following minimum safeguards are required: (1) a negative pregnancy test (urine or serum) at screening as a prerequisite for enrollment; (2) effective contracept…"
+     },
+     {
+      "job": "s4",
+      "text": "The exclusion of CYP2D6 poor metabolizers is proposed based on the pharmacokinetic risk of substantially elevated exposure in this genotype group. If the sponsor intends to include all metabolizer phenotypes to gather pharmacogenomic data, the starting dose must be verified as safe for CYP2D6 PMs, and additional safety monitoring (e.g., more frequent ECGs, extended observation) should be consider…"
+     },
+     {
+      "job": "s5",
+      "text": "No reproductive toxicity studies have been conducted for NVR-552, yet women of childbearing potential are eligible. In the absence of reproductive toxicity data, the protocol must specify highly effective contraception (e.g., combined hormonal contraception, progestin-only implant, or intrauterine device) for women of childbearing potential from the time of screening through at least 30 days afte…"
+     },
+     {
+      "job": "s7",
+      "text": "The current ECG monitoring schedule (baseline and 24 hours post-dose) may not capture the peak QTc effect, which is expected to occur at or near Tmax (2-4 hours post-dose). For a sodium channel inhibitor with a demonstrated QTc signal in the most sensitive nonclinical species, intensive ECG monitoring (e.g., at 0, 1, 2, 4, 8, and 24 hours post-dose) is the standard of care in first-in-human studi…"
+     },
+     {
+      "job": "s7",
+      "text": "The study enrolls women of childbearing potential without reproductive toxicity data. The protocol must include: (1) a requirement for two negative pregnancy tests (urine and serum) within 7 days of dosing; (2) a requirement for highly effective contraception during the study period and for a minimum of 5 half-lives (approximately 150 days, given the predicted 30-hour half-life) post-dose; (3) im…"
+     },
+     {
+      "job": "s7",
+      "text": "The 14-day washout period for prescription medications may be insufficient for CYP2D6 inhibitors with long half-lives (e.g., fluoxetine, paroxetine, which can inhibit CYP2D6 for 4-6 weeks). Given that NVR-552 is a CYP2D6 substrate, residual CYP2D6 inhibition from a recently discontinued medication could increase NVR-552 exposure and the risk of QTc prolongation. The sponsor should either (a) exte…"
+     }
+    ]
    }
   },
   {
@@ -9478,7 +10242,39 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 13,
+     "matched": 7,
+     "unmatched": 6,
+     "repeated": 3
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s3",
+      "text": "Given the QTc prolongation observed in the dog at 15 mg/kg/day (Cmax 4000 ng/mL) and the hERG IC50 of 3 uM, a 2x escalation ratio may be aggressive, particularly between 100 mg and 400 mg where cardiac risk may increase nonlinearly. The sponsor should consider whether a 1.5x escalation ratio (e.g., 25, 38, 56, 84, 126 mg) or the addition of an intermediate dose level (e.g., 150 mg between 100 mg …"
+     },
+     {
+      "job": "s4",
+      "text": "The original study parameters include \"clinically significant illness\" as an exclusion criterion. This phrasing is not operationally screenable and has been replaced above with specific, enumerated criteria (4.3.1 through 4.3.5) and a residual criterion (4.3.6) that requires documented investigator judgment. The sponsor should confirm that the specific criteria listed are sufficient and that no a…"
+     },
+     {
+      "job": "s4",
+      "text": "The nonclinical safety package includes CNS adverse events (tremor, convulsions) in the rat at 100 mg/kg/day and QTc prolongation in the dog at 15 mg/kg/day. The exclusion criteria above address pre-existing seizure disorder (4.2.10) and cardiac disease (4.2.11, 4.3.7). However, the sponsor should confirm whether additional exclusions are warranted for: (a) a history of syncope or presyncope (whi…"
+     },
+     {
+      "job": "s7",
+      "text": "The study does not include CYP2D6 genotyping or phenotyping. Given that NVR-552 is a primary CYP2D6 substrate and the nonclinical data show QTc prolongation and convulsions at higher exposures, the risk of an exaggerated safety signal in poor metabolizers is a significant concern. Options include: (a) adding CYP2D6 genotyping at screening and excluding poor metabolizers, (b) including poor metabo…"
+     },
+     {
+      "job": "s7",
+      "text": "The nonclinical data demonstrate QTc prolongation in dogs, and the hERG IC50 is 3 µM. The predicted Tmax is 2-4 hours. The current ECG schedule (pre-dose and 24 hours) may not capture the peak effect on QTc, which is most likely to occur near Tmax. Additional ECGs at 2, 4, and 8 hours post-dose are recommended to adequately characterize the QTc time course. The Sponsor should confirm whether the …"
+     },
+     {
+      "job": "s7",
+      "text": "No reproductive toxicity studies have been conducted for NVR-552. The study includes women of childbearing potential. The protocol must specify: (a) a pregnancy test (urine or serum hCG) at screening and on the day of dosing for all women of childbearing potential; (b) a requirement for effective contraception during the study and for a defined period after the last dose (given the predicted half…"
+     }
+    ]
    }
   },
   {
@@ -9787,7 +10583,27 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 12,
+     "matched": 9,
+     "unmatched": 3,
+     "repeated": 4
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s3",
+      "text": "The purpose of the 5 mg capsules in this study should be clarified. If they are not used, they should be removed from the formulation specification for this protocol to avoid confusion. If they are intended for a future microdose PK study or for a different indication, this should be stated."
+     },
+     {
+      "job": "s5",
+      "text": "The study parameters state that women of childbearing potential are eligible, yet no reproductive toxicity studies have been conducted for NVR-552. For a first-in-human study with unknown reproductive safety, the sponsor should either (a) exclude women of childbearing potential, or (b) require highly effective contraception (e.g., combined hormonal contraception, IUD, or tubal ligation) from 14 d…"
+     },
+     {
+      "job": "s7",
+      "text": "The duration of post-study contraception should be specified based on the 30-hour half-life. A minimum of 5 half-lives (approximately 150 days) is recommended to ensure drug clearance. Confirm the specific duration and ensure it is stated in the eligibility criteria (Section 4) and the informed consent document."
+     }
+    ]
    }
   },
   {
@@ -9919,7 +10735,35 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 8,
+     "matched": 3,
+     "unmatched": 5,
+     "repeated": 1
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s8",
+      "text": "The study parameters do not specify the maximum planned clinical dose or the predicted human Cmax and AUC at that dose. These values are required to calculate exposure multiples and to confirm that the clinical dose range falls within the safety margin established by the nonclinical NOAELs. The sponsor must provide the predicted human PK at the highest planned clinical dose so that exposure multi…"
+     },
+     {
+      "job": "s8",
+      "text": "The convulsion finding in 2 of 20 animals at the highest dose, with reversibility not assessed, represents a CNS safety signal of uncertain significance. The sponsor should either (a) provide a recovery period assessment to determine reversibility, or (b) provide a scientific rationale for why this finding is not considered a NOAEL-relevant toxicity and does not affect the safety margin for the c…"
+     },
+     {
+      "job": "s8",
+      "text": "The sponsor must confirm the maximum planned clinical dose and verify that the predicted human exposure at that dose does not exceed the exposure at the dog NOAEL (Cmax 1200 ng/mL; AUC 9000 ng·h/mL) by more than a factor of [NONCLINICAL RESULT: Acceptable exposure multiple, typically 10-fold for a single-dose study, to be confirmed by the sponsor]. If the highest planned dose exceeds this margin,…"
+     },
+     {
+      "job": "s8",
+      "text": "The protocol must include a predefined stopping rule for QTc prolongation. A stopping rule that permits continuation after a treatment-related death or a QTcF ≥ 500 ms in two or more subjects would be inconsistent with ICH E2A and FDA expectations. The sponsor must confirm the specific stopping criteria."
+     },
+     {
+      "job": "s8",
+      "text": "The current exclusion criterion of \"prescription medication within 14 days\" is appropriate but should be supplemented with a specific list of prohibited P-gp substrates and inhibitors, and a minimum washout period for over-the-counter products known to affect P-gp."
+     }
+    ]
    }
   },
   {
@@ -10047,7 +10891,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 3,
+     "matched": 3,
+     "unmatched": 0,
+     "repeated": 1
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -10177,7 +11028,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 3,
+     "matched": 3,
+     "unmatched": 0,
+     "repeated": 1
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -10295,7 +11153,14 @@
      "review"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -10413,7 +11278,14 @@
      "review"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -10531,7 +11403,14 @@
      "review"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -10762,7 +11641,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 4,
+     "matched": 4,
+     "unmatched": 0,
+     "repeated": 4
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -10990,7 +11876,19 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 3,
+     "matched": 2,
+     "unmatched": 1,
+     "repeated": 1
+    },
+    "unmatchedMarks": [
+     {
+      "job": "s7",
+      "text": "The rat nonclinical toxicity study reports gastrointestinal mucosal atrophy with reversibility \"not assessed.\" This is a target-organ finding for which the reversibility profile is unknown. For a first-in-human study, the inability to confirm reversibility of a target-organ toxicity requires enhanced monitoring. The DLT criteria above include Grade 4 or 5 GI toxicity, but given the unknown revers…"
+     }
+    ]
    }
   },
   {
@@ -11219,7 +12117,14 @@
     ],
     "failedJobs": [],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 3,
+     "matched": 3,
+     "unmatched": 0,
+     "repeated": 3
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -11500,7 +12405,14 @@
      "s7"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -11781,7 +12693,14 @@
      "s7"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -12062,7 +12981,14 @@
      "s7"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -12217,7 +13143,14 @@
      "s6"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -12372,7 +13305,14 @@
      "s6"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -12664,7 +13604,14 @@
      "s7"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -12789,7 +13736,14 @@
      "s8"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -12906,7 +13860,14 @@
      "review"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   },
   {
@@ -13124,7 +14085,14 @@
      "s7"
     ],
     "erroredJobs": [],
-    "otherFindings": []
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
    }
   }
  ]

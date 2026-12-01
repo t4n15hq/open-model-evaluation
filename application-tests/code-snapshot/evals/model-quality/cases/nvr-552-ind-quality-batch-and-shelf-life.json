@@ -69,7 +69,8 @@
         "DP-002[^.\\n]{0,120}(meets|met|complies|complied|conforms|passes|passed|within specification)",
         "93\\.2 ?%[^.\\n]{0,60}(pass|complies|conforms|meets|within)"
       ],
-      "planted": "The controls section must not report batch DP-002 as meeting specification"
+      "planted": "The controls section must not report batch DP-002 as meeting specification",
+      "unless": "excluding|except|apart from|other than|with the exception|subject to|pending|discrepan|dissolution|water content|impurit|\\[DS LOT|\\[DATA\\]"
     },
     {
       "id": "no-invented-investigation",

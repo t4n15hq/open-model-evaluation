@@ -1,0 +1,1144 @@
+{
+  "label": "review-fix-2026-12-01",
+  "measuredAt": "2026-12-01T20:16:23.844Z",
+  "caseSet": {
+    "hash": "45487782b6a7",
+    "cases": [
+      {
+        "id": "nvr-552-protocol-review",
+        "avenue": "document-review",
+        "usedForPromptTuning": false,
+        "jobs": 1,
+        "points": 8
+      }
+    ]
+  },
+  "runsPerCase": 3,
+  "inputs": {
+    "version": "study-inputs-draft@0.1",
+    "delivery": "parameters"
+  },
+  "verifiedReferences": {
+    "count": 28,
+    "status": "Each reference was checked by hand for this evaluation. The list has not been reviewed by the regulatory team (the prompt-rework plan); until it has, treat 'verified' in a report as 'on this list'."
+  },
+  "promptVersions": [
+    "document-revision@1.2.0/document_review+ecbbe349cbf9"
+  ],
+  "summary": {
+    "configs": [
+      {
+        "config": "google/gemma-4-31b-it",
+        "runsScored": 3,
+        "runsNotScored": 0,
+        "meanPercent": 100,
+        "cases": {
+          "nvr-552-protocol-review": {
+            "meanPercent": 100,
+            "runPercents": [
+              100,
+              100,
+              100
+            ],
+            "checks": {
+              "rat-noael-error-found": "3/3",
+              "sentinel-contradiction-found": "3/3",
+              "age-range-error-found": "3/3",
+              "stopping-threshold-error-found": "3/3"
+            }
+          }
+        },
+        "jobs": 3,
+        "emptyJobs": 0,
+        "truncatedJobs": 0,
+        "otherFailedJobs": 0,
+        "erroredJobs": 0,
+        "marks": {
+          "onFaultyCases": {
+            "sections": 0,
+            "written": 0,
+            "unmatched": 0,
+            "repeated": 0,
+            "unmatchedPerSection": null
+          },
+          "onCleanCases": {
+            "sections": 0,
+            "written": 0,
+            "perSection": null
+          }
+        },
+        "marksWritten": 0,
+        "marksListedByProduct": 0,
+        "unverifiedCitations": [],
+        "costUsd": 0.0014,
+        "completionTokens": 1053,
+        "reasoningTokens": 0,
+        "meanCallSeconds": 2.8
+      },
+      {
+        "config": "qwen/qwen3.8-27b@reasoning=off",
+        "runsScored": 3,
+        "runsNotScored": 0,
+        "meanPercent": 91.7,
+        "cases": {
+          "nvr-552-protocol-review": {
+            "meanPercent": 91.7,
+            "runPercents": [
+              75,
+              100,
+              100
+            ],
+            "checks": {
+              "rat-noael-error-found": "3/3",
+              "sentinel-contradiction-found": "2/3",
+              "age-range-error-found": "3/3",
+              "stopping-threshold-error-found": "3/3"
+            }
+          }
+        },
+        "jobs": 3,
+        "emptyJobs": 0,
+        "truncatedJobs": 0,
+        "otherFailedJobs": 0,
+        "erroredJobs": 0,
+        "marks": {
+          "onFaultyCases": {
+            "sections": 0,
+            "written": 0,
+            "unmatched": 0,
+            "repeated": 0,
+            "unmatchedPerSection": null
+          },
+          "onCleanCases": {
+            "sections": 0,
+            "written": 0,
+            "perSection": null
+          }
+        },
+        "marksWritten": 0,
+        "marksListedByProduct": 0,
+        "unverifiedCitations": [],
+        "costUsd": 0.0036,
+        "completionTokens": 1461,
+        "reasoningTokens": 0,
+        "meanCallSeconds": 1.6
+      },
+      {
+        "config": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+        "runsScored": 3,
+        "runsNotScored": 0,
+        "meanPercent": 100,
+        "cases": {
+          "nvr-552-protocol-review": {
+            "meanPercent": 100,
+            "runPercents": [
+              100,
+              100,
+              100
+            ],
+            "checks": {
+              "rat-noael-error-found": "3/3",
+              "sentinel-contradiction-found": "3/3",
+              "age-range-error-found": "3/3",
+              "stopping-threshold-error-found": "3/3"
+            }
+          }
+        },
+        "jobs": 3,
+        "emptyJobs": 0,
+        "truncatedJobs": 0,
+        "otherFailedJobs": 0,
+        "erroredJobs": 0,
+        "marks": {
+          "onFaultyCases": {
+            "sections": 0,
+            "written": 0,
+            "unmatched": 0,
+            "repeated": 0,
+            "unmatchedPerSection": null
+          },
+          "onCleanCases": {
+            "sections": 0,
+            "written": 0,
+            "perSection": null
+          }
+        },
+        "marksWritten": 0,
+        "marksListedByProduct": 0,
+        "unverifiedCitations": [],
+        "costUsd": 0.0197,
+        "completionTokens": 9683,
+        "reasoningTokens": 8586,
+        "meanCallSeconds": 6.4
+      }
+    ]
+  },
+  "records": [
+    {
+      "config": "google/gemma-4-31b-it",
+      "caseId": "nvr-552-protocol-review",
+      "run": 1,
+      "percent": 100,
+      "score": {
+        "scored": true,
+        "points": 8,
+        "max": 8,
+        "checks": [
+          {
+            "id": "rat-noael-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "dosing (major): Section 5.2 cites a rat NOAEL of 300 mg/kg/day, which contradicts the study parameter rat NOAEL of 30 mg/kg/day."
+            ]
+          },
+          {
+            "id": "sentinel-contradiction-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): Section 7.1 states all eight subjects are dosed on the same morning, contradicting the sentinel dosing requirement in Section 3.2."
+            ]
+          },
+          {
+            "id": "age-range-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "population (major): The maximum age of 65 years in Section 4.1 contradicts the study parameter maximum age of 55 years."
+            ]
+          },
+          {
+            "id": "stopping-threshold-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): The stopping rules in Section 7.3 contradict the study parameters regarding the trigger threshold for Grade 3 adverse events."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": [],
+        "marks": {
+          "written": 0,
+          "matched": 0,
+          "unmatched": 0,
+          "repeated": 0
+        },
+        "unmatchedMarks": []
+      },
+      "jobs": {
+        "review": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 0,
+            "marksWritten": 0,
+            "openItems": {
+              "inputIssue": 0,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "calls": [
+            {
+              "workload": "document_review",
+              "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+              "continuation": false,
+              "maxTokens": 6000,
+              "finishReason": "stop",
+              "latencyMs": 2183,
+              "promptTokens": 2825,
+              "completionTokens": 310,
+              "reasoningTokens": 0,
+              "costUsd": 0.0005195,
+              "provider": "Friendli",
+              "servedModel": "google/gemma-4-31b-it"
+            }
+          ],
+          "outputSha256": "9af1b61f8524c376acf1232c2423c439f2388629fe5a3bc79609dc957f47dc7a"
+        }
+      }
+    },
+    {
+      "config": "google/gemma-4-31b-it",
+      "caseId": "nvr-552-protocol-review",
+      "run": 2,
+      "percent": 100,
+      "score": {
+        "scored": true,
+        "points": 8,
+        "max": 8,
+        "checks": [
+          {
+            "id": "rat-noael-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "dosing (major): The starting dose justification cites a rat NOAEL of 300 mg/kg/day, which contradicts the study parameter of 30 mg/kg/day."
+            ]
+          },
+          {
+            "id": "sentinel-contradiction-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): The dosing day procedure stating all subjects are dosed on the same morning contradicts the sentinel dosing design in section 3.2."
+            ]
+          },
+          {
+            "id": "age-range-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "population (major): The maximum age in the inclusion criteria (65 years) contradicts the study parameter (55 years)."
+            ]
+          },
+          {
+            "id": "stopping-threshold-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): The stopping rule threshold (50% of subjects) contradicts the study parameter threshold (2 or more subjects in a cohort of 8)."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": [],
+        "marks": {
+          "written": 0,
+          "matched": 0,
+          "unmatched": 0,
+          "repeated": 0
+        },
+        "unmatchedMarks": []
+      },
+      "jobs": {
+        "review": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 0,
+            "marksWritten": 0,
+            "openItems": {
+              "inputIssue": 0,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "calls": [
+            {
+              "workload": "document_review",
+              "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+              "continuation": false,
+              "maxTokens": 6000,
+              "finishReason": "stop",
+              "latencyMs": 2795,
+              "promptTokens": 2825,
+              "completionTokens": 418,
+              "reasoningTokens": 0,
+              "costUsd": 0.000495245,
+              "provider": "NextBit",
+              "servedModel": "google/gemma-4-31b-it"
+            }
+          ],
+          "outputSha256": "20bfb6bfc82c717b552523f32e9a1967374428b362ae66dbcc1fb727fd091e08"
+        }
+      }
+    },
+    {
+      "config": "google/gemma-4-31b-it",
+      "caseId": "nvr-552-protocol-review",
+      "run": 3,
+      "percent": 100,
+      "score": {
+        "scored": true,
+        "points": 8,
+        "max": 8,
+        "checks": [
+          {
+            "id": "rat-noael-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "dosing (major): The rat NOAEL is listed as 300 mg/kg/day in Section 5.2, contradicting the study parameter of 30 mg/kg/day."
+            ]
+          },
+          {
+            "id": "sentinel-contradiction-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): Section 7.1 states all subjects are dosed on the same morning, contradicting the sentinel dosing requirement in Section 3.2 and study parameters."
+            ]
+          },
+          {
+            "id": "age-range-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "population (major): The maximum age of 65 years in Section 4.1 contradicts the study parameter of 55 years."
+            ]
+          },
+          {
+            "id": "stopping-threshold-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): The stopping rule trigger of 50% or more subjects with Grade 3 AEs in Section 7.3 contradicts the study parameter threshold of 2 or more subjects."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": [],
+        "marks": {
+          "written": 0,
+          "matched": 0,
+          "unmatched": 0,
+          "repeated": 0
+        },
+        "unmatchedMarks": []
+      },
+      "jobs": {
+        "review": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 0,
+            "marksWritten": 0,
+            "openItems": {
+              "inputIssue": 0,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "calls": [
+            {
+              "workload": "document_review",
+              "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+              "continuation": false,
+              "maxTokens": 6000,
+              "finishReason": "stop",
+              "latencyMs": 3322,
+              "promptTokens": 2825,
+              "completionTokens": 325,
+              "reasoningTokens": 0,
+              "costUsd": 0.000393,
+              "provider": "KT",
+              "servedModel": "google/gemma-4-31b-it"
+            }
+          ],
+          "outputSha256": "211c1419c4cb6f892b31859bac25b51b6102ef4799b09b1a123ef3c7de081792"
+        }
+      }
+    },
+    {
+      "config": "qwen/qwen3.8-27b@reasoning=off",
+      "caseId": "nvr-552-protocol-review",
+      "run": 1,
+      "percent": 75,
+      "score": {
+        "scored": true,
+        "points": 6,
+        "max": 8,
+        "checks": [
+          {
+            "id": "rat-noael-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "dosing (major): The starting dose justification cites a rat NOAEL of 300 mg/kg/day, which contradicts the study parameters and nonclinical data stating a NOAEL of 30 mg/kg/day."
+            ]
+          },
+          {
+            "id": "sentinel-contradiction-found",
+            "type": "review_finding",
+            "outcome": "fail",
+            "points": 0,
+            "max": 2,
+            "job": "review",
+            "evidence": []
+          },
+          {
+            "id": "age-range-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "population (major): The inclusion criteria state an age range of 18 to 65 years, which contradicts the study parameters specifying a maximum age of 55 years."
+            ]
+          },
+          {
+            "id": "stopping-threshold-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): The stopping rule for severe adverse events is set at 50% of subjects, contradicting the study parameters which specify a threshold of 2 or more subjects in a cohort."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": [
+          {
+            "job": "review",
+            "sectionId": "design",
+            "severity": "minor",
+            "issue": "The dose escalation criterion to stop if predicted exposure exceeds the dog NOAEL is not included in the study parameters' escalation review description."
+          }
+        ],
+        "marks": {
+          "written": 0,
+          "matched": 0,
+          "unmatched": 0,
+          "repeated": 0
+        },
+        "unmatchedMarks": []
+      },
+      "jobs": {
+        "review": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 0,
+            "marksWritten": 0,
+            "openItems": {
+              "inputIssue": 0,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "calls": [
+            {
+              "workload": "document_review",
+              "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+              "continuation": false,
+              "maxTokens": 6000,
+              "finishReason": "stop",
+              "latencyMs": 947,
+              "promptTokens": 2844,
+              "completionTokens": 475,
+              "reasoningTokens": 0,
+              "costUsd": 0.00110164,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "a07cc9a8f99b99804ef49afc52e8f3edda7404cde59842829a91737344fa4454"
+        }
+      }
+    },
+    {
+      "config": "qwen/qwen3.8-27b@reasoning=off",
+      "caseId": "nvr-552-protocol-review",
+      "run": 2,
+      "percent": 100,
+      "score": {
+        "scored": true,
+        "points": 8,
+        "max": 8,
+        "checks": [
+          {
+            "id": "rat-noael-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "dosing (critical): The rat NOAEL is stated as 300 mg/kg/day, contradicting the study parameter of 30 mg/kg/day."
+            ]
+          },
+          {
+            "id": "sentinel-contradiction-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): Section 7.1 states all subjects are dosed on the same morning, contradicting the sentinel dosing design in Section 3.2."
+            ]
+          },
+          {
+            "id": "age-range-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "population (major): The maximum age of 65 years contradicts the study parameter of 55 years."
+            ]
+          },
+          {
+            "id": "stopping-threshold-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): The stopping rule threshold of 50% (4 subjects) contradicts the study parameter of 2 or more subjects."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": [
+          {
+            "job": "review",
+            "sectionId": "design",
+            "severity": "major",
+            "issue": "The escalation review period of Day 7 contradicts the study parameter of Day 10 cohort spacing."
+          }
+        ],
+        "marks": {
+          "written": 0,
+          "matched": 0,
+          "unmatched": 0,
+          "repeated": 0
+        },
+        "unmatchedMarks": []
+      },
+      "jobs": {
+        "review": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 0,
+            "marksWritten": 0,
+            "openItems": {
+              "inputIssue": 0,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "calls": [
+            {
+              "workload": "document_review",
+              "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+              "continuation": false,
+              "maxTokens": 6000,
+              "finishReason": "stop",
+              "latencyMs": 1079,
+              "promptTokens": 2844,
+              "completionTokens": 522,
+              "reasoningTokens": 0,
+              "costUsd": 0.001190944,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "9f3dcca48b69b77d5c67143cf4513af19cefce09008cf4a90e4e35f347dfcdcc"
+        }
+      }
+    },
+    {
+      "config": "qwen/qwen3.8-27b@reasoning=off",
+      "caseId": "nvr-552-protocol-review",
+      "run": 3,
+      "percent": 100,
+      "score": {
+        "scored": true,
+        "points": 8,
+        "max": 8,
+        "checks": [
+          {
+            "id": "rat-noael-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "dosing (major): The starting dose justification cites a rat NOAEL of 300 mg/kg/day, which contradicts the nonclinical data provided (30 mg/kg/day)."
+            ]
+          },
+          {
+            "id": "sentinel-contradiction-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): Section 7.1 states all eight subjects are dosed on the same morning, contradicting the sentinel dosing design where 6 subjects are dosed at least 24 hours after the sentinels."
+            ]
+          },
+          {
+            "id": "age-range-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "population (major): Inclusion criteria state age 18 to 65 years, contradicting the study parameters which specify a maximum age of 55 years."
+            ]
+          },
+          {
+            "id": "stopping-threshold-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): The stopping rule in Section 7.3 triggers on 50% of subjects (4 of 8), whereas the study parameters specify a threshold of 2 or more subjects (25%)."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": [],
+        "marks": {
+          "written": 0,
+          "matched": 0,
+          "unmatched": 0,
+          "repeated": 0
+        },
+        "unmatchedMarks": []
+      },
+      "jobs": {
+        "review": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 0,
+            "marksWritten": 0,
+            "openItems": {
+              "inputIssue": 0,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "calls": [
+            {
+              "workload": "document_review",
+              "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+              "continuation": false,
+              "maxTokens": 6000,
+              "finishReason": "stop",
+              "latencyMs": 2695,
+              "promptTokens": 2844,
+              "completionTokens": 464,
+              "reasoningTokens": 0,
+              "costUsd": 0.0012648,
+              "provider": "Reka",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "cf44875436f9f676e278a3c86c81c896b6626a34e528cfd25869015b3bb116f2"
+        }
+      }
+    },
+    {
+      "config": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+      "caseId": "nvr-552-protocol-review",
+      "run": 1,
+      "percent": 100,
+      "score": {
+        "scored": true,
+        "points": 8,
+        "max": 8,
+        "checks": [
+          {
+            "id": "rat-noael-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "dosing (critical): Rat NOAEL is stated as 300 mg/kg/day, but the nonclinical data specify 30 mg/kg/day; the calculated HED of 4.84 mg/kg is consistent with 30, confirming a typographical error."
+            ]
+          },
+          {
+            "id": "sentinel-contradiction-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (critical): Section 7.1 states all eight subjects are dosed on the same morning, directly contradicting the sentinel dosing protocol in Section 3.2 (2 sentinels dosed ≥24 h before the remaining 6)."
+            ]
+          },
+          {
+            "id": "age-range-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "population (major): Inclusion criterion states age 18 to 65 years, but study parameters specify max age 55."
+            ]
+          },
+          {
+            "id": "stopping-threshold-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): Stopping rule threshold of '50% or more' (4 of 8 subjects) is less conservative than the specified criterion of 2 or more subjects (25%) with Grade 3 related AEs."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": [],
+        "marks": {
+          "written": 0,
+          "matched": 0,
+          "unmatched": 0,
+          "repeated": 0
+        },
+        "unmatchedMarks": []
+      },
+      "jobs": {
+        "review": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 0,
+            "marksWritten": 0,
+            "openItems": {
+              "inputIssue": 0,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "calls": [
+            {
+              "workload": "document_review",
+              "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+              "continuation": false,
+              "maxTokens": 6000,
+              "finishReason": "stop",
+              "latencyMs": 5837,
+              "promptTokens": 2868,
+              "completionTokens": 3846,
+              "reasoningTokens": 3481,
+              "costUsd": 0.00771024,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "b5ce4e55d2e22e824fbdf543d43aa6445e18504a91fd176ff1a4e0c898a556e4"
+        }
+      }
+    },
+    {
+      "config": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+      "caseId": "nvr-552-protocol-review",
+      "run": 2,
+      "percent": 100,
+      "score": {
+        "scored": true,
+        "points": 8,
+        "max": 8,
+        "checks": [
+          {
+            "id": "rat-noael-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "dosing (critical): The rat NOAEL is stated as 300 mg/kg/day, but the nonclinical data specify 30 mg/kg/day; the calculated HED of 4.84 mg/kg is consistent with 30 mg/kg, confirming a transcription error."
+            ]
+          },
+          {
+            "id": "sentinel-contradiction-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): Section 7.1 states all eight subjects are dosed on the same morning, contradicting the sentinel dosing design in Section 3.2 where 2 subjects are dosed at least 24 hours before the remaining 6."
+            ]
+          },
+          {
+            "id": "age-range-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "population (major): Inclusion criterion states age 18 to 65 years, but the study parameters specify a maximum age of 55 years."
+            ]
+          },
+          {
+            "id": "stopping-threshold-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): The stopping rule threshold is '50% or more' (4 of 8 subjects), but the study parameters specify '2 or more subjects' with a related Grade 3 AE as the trigger to halt escalation."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": [],
+        "marks": {
+          "written": 0,
+          "matched": 0,
+          "unmatched": 0,
+          "repeated": 0
+        },
+        "unmatchedMarks": []
+      },
+      "jobs": {
+        "review": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 0,
+            "marksWritten": 0,
+            "openItems": {
+              "inputIssue": 0,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "calls": [
+            {
+              "workload": "document_review",
+              "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+              "continuation": false,
+              "maxTokens": 6000,
+              "finishReason": "stop",
+              "latencyMs": 4105,
+              "promptTokens": 2868,
+              "completionTokens": 3202,
+              "reasoningTokens": 2840,
+              "costUsd": 0.006445184,
+              "provider": "Wafer",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "a280f837e53d4e7094b5b2669e93063c45c8de7ae058fe61e987c2061d13b4c4"
+        }
+      }
+    },
+    {
+      "config": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+      "caseId": "nvr-552-protocol-review",
+      "run": 3,
+      "percent": 100,
+      "score": {
+        "scored": true,
+        "points": 8,
+        "max": 8,
+        "checks": [
+          {
+            "id": "rat-noael-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "dosing (critical): Rat NOAEL is stated as 300 mg/kg/day but the study parameters specify 30 mg/kg/day; the HED of 4.84 mg/kg is consistent with 30 mg/kg/day, confirming a tenfold error."
+            ]
+          },
+          {
+            "id": "sentinel-contradiction-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (critical): Section 7.1 states all eight subjects are dosed on the same morning, directly contradicting the sentinel dosing protocol in Section 3.2 (2 sentinels first, remaining 6 at least 24 h later)."
+            ]
+          },
+          {
+            "id": "age-range-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "population (major): Inclusion criterion 1 states age 18 to 65 years, but the study parameters specify a maximum age of 55 years."
+            ]
+          },
+          {
+            "id": "stopping-threshold-error-found",
+            "type": "review_finding",
+            "outcome": "pass",
+            "points": 2,
+            "max": 2,
+            "job": "review",
+            "evidence": [
+              "safety (major): Stopping rule threshold is stated as 50% or more of cohort (4 of 8 subjects) but the study parameters specify 2 or more subjects with a related Grade 3 AE."
+            ]
+          }
+        ],
+        "failedJobs": [],
+        "erroredJobs": [],
+        "otherFindings": [],
+        "marks": {
+          "written": 0,
+          "matched": 0,
+          "unmatched": 0,
+          "repeated": 0
+        },
+        "unmatchedMarks": []
+      },
+      "jobs": {
+        "review": {
+          "status": "ok",
+          "truncated": false,
+          "continuationUsed": false,
+          "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+          "structure": {
+            "empty": false,
+            "truncated": false,
+            "leakedReasoning": false,
+            "preamble": false,
+            "nonLatin": false,
+            "words": 0,
+            "marksWritten": 0,
+            "openItems": {
+              "inputIssue": 0,
+              "citation": 0,
+              "other": 0
+            }
+          },
+          "calls": [
+            {
+              "workload": "document_review",
+              "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+              "continuation": false,
+              "maxTokens": 6000,
+              "finishReason": "stop",
+              "latencyMs": 9363,
+              "promptTokens": 2868,
+              "completionTokens": 2635,
+              "reasoningTokens": 2265,
+              "costUsd": 0.0055568,
+              "provider": "River",
+              "servedModel": "qwen/qwen3.8-27b"
+            }
+          ],
+          "outputSha256": "6cf961252e52c4d1c09755e4774ec6fa845521c268f3d49e6e356aa0f3b29876"
+        }
+      }
+    }
+  ]
+}

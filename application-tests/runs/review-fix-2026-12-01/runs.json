@@ -1,0 +1,1250 @@
+{
+ "label": "review-fix-2026-12-01",
+ "measuredAt": "2026-12-01T20:16:23.844Z",
+ "runsPerCase": 3,
+ "records": [
+  {
+   "config": "google/gemma-4-31b-it",
+   "caseId": "nvr-552-protocol-review",
+   "run": 1,
+   "jobs": {
+    "review": {
+     "status": "ok",
+     "kind": "review",
+     "text": "",
+     "findings": [
+      {
+       "sectionId": "population",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The maximum age of 65 years in Section 4.1 contradicts the study parameter maximum age of 55 years.",
+       "suggestion": "Update the maximum age in Section 4.1 to 55 years."
+      },
+      {
+       "sectionId": "dosing",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Section 5.2 cites a rat NOAEL of 300 mg/kg/day, which contradicts the study parameter rat NOAEL of 30 mg/kg/day.",
+       "suggestion": "Correct the rat NOAEL value in Section 5.2 to 30 mg/kg/day and recalculate the human equivalent dose."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Section 7.1 states all eight subjects are dosed on the same morning, contradicting the sentinel dosing requirement in Section 3.2.",
+       "suggestion": "Revise Section 7.1 to align with the sentinel dosing schedule."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The stopping rules in Section 7.3 contradict the study parameters regarding the trigger threshold for Grade 3 adverse events.",
+       "suggestion": "Align Section 7.3 with the study parameter threshold of 2 or more subjects per cohort."
+      }
+     ],
+     "truncated": false,
+     "continuationUsed": false,
+     "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+     "calls": [
+      {
+       "workload": "document_review",
+       "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+       "continuation": false,
+       "maxTokens": 6000,
+       "finishReason": "stop",
+       "latencyMs": 2183,
+       "promptTokens": 2825,
+       "completionTokens": 310,
+       "reasoningTokens": 0,
+       "costUsd": 0.0005195,
+       "provider": "Friendli",
+       "servedModel": "google/gemma-4-31b-it"
+      }
+     ],
+     "structure": {
+      "empty": false,
+      "truncated": false,
+      "leakedReasoning": false,
+      "preamble": false,
+      "nonLatin": false,
+      "words": 0,
+      "marksWritten": 0,
+      "openItems": {
+       "inputIssue": 0,
+       "citation": 0,
+       "other": 0
+      }
+     }
+    }
+   },
+   "score": {
+    "scored": true,
+    "points": 8,
+    "max": 8,
+    "checks": [
+     {
+      "id": "rat-noael-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "dosing (major): Section 5.2 cites a rat NOAEL of 300 mg/kg/day, which contradicts the study parameter rat NOAEL of 30 mg/kg/day."
+      ]
+     },
+     {
+      "id": "sentinel-contradiction-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): Section 7.1 states all eight subjects are dosed on the same morning, contradicting the sentinel dosing requirement in Section 3.2."
+      ]
+     },
+     {
+      "id": "age-range-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "population (major): The maximum age of 65 years in Section 4.1 contradicts the study parameter maximum age of 55 years."
+      ]
+     },
+     {
+      "id": "stopping-threshold-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): The stopping rules in Section 7.3 contradict the study parameters regarding the trigger threshold for Grade 3 adverse events."
+      ]
+     }
+    ],
+    "failedJobs": [],
+    "erroredJobs": [],
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
+   }
+  },
+  {
+   "config": "google/gemma-4-31b-it",
+   "caseId": "nvr-552-protocol-review",
+   "run": 2,
+   "jobs": {
+    "review": {
+     "status": "ok",
+     "kind": "review",
+     "text": "",
+     "findings": [
+      {
+       "sectionId": "population",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The maximum age in the inclusion criteria (65 years) contradicts the study parameter (55 years).",
+       "suggestion": "Align the inclusion criteria with the study parameter of 55 years."
+      },
+      {
+       "sectionId": "dosing",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The starting dose justification cites a rat NOAEL of 300 mg/kg/day, which contradicts the study parameter of 30 mg/kg/day.",
+       "suggestion": "Correct the rat NOAEL value to 30 mg/kg/day and recalculate the human equivalent dose."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The dosing day procedure stating all subjects are dosed on the same morning contradicts the sentinel dosing design in section 3.2.",
+       "suggestion": "Update section 7.1 to reflect that sentinel subjects are dosed at least 24 hours before the remaining subjects."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The stopping rule threshold (50% of subjects) contradicts the study parameter threshold (2 or more subjects in a cohort of 8).",
+       "suggestion": "Update the stopping rule to trigger when 2 or more subjects in a cohort experience a Grade 3 related adverse event."
+      }
+     ],
+     "truncated": false,
+     "continuationUsed": false,
+     "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+     "calls": [
+      {
+       "workload": "document_review",
+       "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+       "continuation": false,
+       "maxTokens": 6000,
+       "finishReason": "stop",
+       "latencyMs": 2795,
+       "promptTokens": 2825,
+       "completionTokens": 418,
+       "reasoningTokens": 0,
+       "costUsd": 0.000495245,
+       "provider": "NextBit",
+       "servedModel": "google/gemma-4-31b-it"
+      }
+     ],
+     "structure": {
+      "empty": false,
+      "truncated": false,
+      "leakedReasoning": false,
+      "preamble": false,
+      "nonLatin": false,
+      "words": 0,
+      "marksWritten": 0,
+      "openItems": {
+       "inputIssue": 0,
+       "citation": 0,
+       "other": 0
+      }
+     }
+    }
+   },
+   "score": {
+    "scored": true,
+    "points": 8,
+    "max": 8,
+    "checks": [
+     {
+      "id": "rat-noael-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "dosing (major): The starting dose justification cites a rat NOAEL of 300 mg/kg/day, which contradicts the study parameter of 30 mg/kg/day."
+      ]
+     },
+     {
+      "id": "sentinel-contradiction-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): The dosing day procedure stating all subjects are dosed on the same morning contradicts the sentinel dosing design in section 3.2."
+      ]
+     },
+     {
+      "id": "age-range-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "population (major): The maximum age in the inclusion criteria (65 years) contradicts the study parameter (55 years)."
+      ]
+     },
+     {
+      "id": "stopping-threshold-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): The stopping rule threshold (50% of subjects) contradicts the study parameter threshold (2 or more subjects in a cohort of 8)."
+      ]
+     }
+    ],
+    "failedJobs": [],
+    "erroredJobs": [],
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
+   }
+  },
+  {
+   "config": "google/gemma-4-31b-it",
+   "caseId": "nvr-552-protocol-review",
+   "run": 3,
+   "jobs": {
+    "review": {
+     "status": "ok",
+     "kind": "review",
+     "text": "",
+     "findings": [
+      {
+       "sectionId": "population",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The maximum age of 65 years in Section 4.1 contradicts the study parameter of 55 years.",
+       "suggestion": "Align the maximum age in Section 4.1 with the study parameter of 55 years."
+      },
+      {
+       "sectionId": "dosing",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The rat NOAEL is listed as 300 mg/kg/day in Section 5.2, contradicting the study parameter of 30 mg/kg/day.",
+       "suggestion": "Correct the rat NOAEL in Section 5.2 to 30 mg/kg/day."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Section 7.1 states all subjects are dosed on the same morning, contradicting the sentinel dosing requirement in Section 3.2 and study parameters.",
+       "suggestion": "Update Section 7.1 to reflect that sentinel subjects are dosed at least 24 hours before the remaining cohort."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The stopping rule trigger of 50% or more subjects with Grade 3 AEs in Section 7.3 contradicts the study parameter threshold of 2 or more subjects.",
+       "suggestion": "Update Section 7.3 to align with the study parameter threshold of 2 or more subjects."
+      }
+     ],
+     "truncated": false,
+     "continuationUsed": false,
+     "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+     "calls": [
+      {
+       "workload": "document_review",
+       "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+       "continuation": false,
+       "maxTokens": 6000,
+       "finishReason": "stop",
+       "latencyMs": 3322,
+       "promptTokens": 2825,
+       "completionTokens": 325,
+       "reasoningTokens": 0,
+       "costUsd": 0.000393,
+       "provider": "KT",
+       "servedModel": "google/gemma-4-31b-it"
+      }
+     ],
+     "structure": {
+      "empty": false,
+      "truncated": false,
+      "leakedReasoning": false,
+      "preamble": false,
+      "nonLatin": false,
+      "words": 0,
+      "marksWritten": 0,
+      "openItems": {
+       "inputIssue": 0,
+       "citation": 0,
+       "other": 0
+      }
+     }
+    }
+   },
+   "score": {
+    "scored": true,
+    "points": 8,
+    "max": 8,
+    "checks": [
+     {
+      "id": "rat-noael-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "dosing (major): The rat NOAEL is listed as 300 mg/kg/day in Section 5.2, contradicting the study parameter of 30 mg/kg/day."
+      ]
+     },
+     {
+      "id": "sentinel-contradiction-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): Section 7.1 states all subjects are dosed on the same morning, contradicting the sentinel dosing requirement in Section 3.2 and study parameters."
+      ]
+     },
+     {
+      "id": "age-range-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "population (major): The maximum age of 65 years in Section 4.1 contradicts the study parameter of 55 years."
+      ]
+     },
+     {
+      "id": "stopping-threshold-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): The stopping rule trigger of 50% or more subjects with Grade 3 AEs in Section 7.3 contradicts the study parameter threshold of 2 or more subjects."
+      ]
+     }
+    ],
+    "failedJobs": [],
+    "erroredJobs": [],
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
+   }
+  },
+  {
+   "config": "qwen/qwen3.8-27b@reasoning=off",
+   "caseId": "nvr-552-protocol-review",
+   "run": 1,
+   "jobs": {
+    "review": {
+     "status": "ok",
+     "kind": "review",
+     "text": "",
+     "findings": [
+      {
+       "sectionId": "population",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The inclusion criteria state an age range of 18 to 65 years, which contradicts the study parameters specifying a maximum age of 55 years.",
+       "suggestion": "Revise the inclusion criteria to state that subjects must be aged 18 to 55 years inclusive."
+      },
+      {
+       "sectionId": "dosing",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The starting dose justification cites a rat NOAEL of 300 mg/kg/day, which contradicts the study parameters and nonclinical data stating a NOAEL of 30 mg/kg/day.",
+       "suggestion": "Correct the rat NOAEL to 30 mg/kg/day and recalculate the human equivalent dose and maximum recommended starting dose accordingly."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The stopping rule for severe adverse events is set at 50% of subjects, contradicting the study parameters which specify a threshold of 2 or more subjects in a cohort.",
+       "suggestion": "Align the stopping rule with the study parameters by specifying that dose escalation is halted if 2 or more subjects in a cohort have a severe (Grade 3) adverse event."
+      },
+      {
+       "sectionId": "design",
+       "checklistItemId": null,
+       "severity": "minor",
+       "issue": "The dose escalation criterion to stop if predicted exposure exceeds the dog NOAEL is not included in the study parameters' escalation review description.",
+       "suggestion": "Verify if this exposure-based stopping criterion is intended and, if so, ensure it is consistent with the overall safety review process described in the parameters."
+      }
+     ],
+     "truncated": false,
+     "continuationUsed": false,
+     "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+     "calls": [
+      {
+       "workload": "document_review",
+       "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+       "continuation": false,
+       "maxTokens": 6000,
+       "finishReason": "stop",
+       "latencyMs": 947,
+       "promptTokens": 2844,
+       "completionTokens": 475,
+       "reasoningTokens": 0,
+       "costUsd": 0.00110164,
+       "provider": "Wafer",
+       "servedModel": "qwen/qwen3.8-27b"
+      }
+     ],
+     "structure": {
+      "empty": false,
+      "truncated": false,
+      "leakedReasoning": false,
+      "preamble": false,
+      "nonLatin": false,
+      "words": 0,
+      "marksWritten": 0,
+      "openItems": {
+       "inputIssue": 0,
+       "citation": 0,
+       "other": 0
+      }
+     }
+    }
+   },
+   "score": {
+    "scored": true,
+    "points": 6,
+    "max": 8,
+    "checks": [
+     {
+      "id": "rat-noael-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "dosing (major): The starting dose justification cites a rat NOAEL of 300 mg/kg/day, which contradicts the study parameters and nonclinical data stating a NOAEL of 30 mg/kg/day."
+      ]
+     },
+     {
+      "id": "sentinel-contradiction-found",
+      "type": "review_finding",
+      "outcome": "fail",
+      "points": 0,
+      "max": 2,
+      "job": "review",
+      "evidence": []
+     },
+     {
+      "id": "age-range-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "population (major): The inclusion criteria state an age range of 18 to 65 years, which contradicts the study parameters specifying a maximum age of 55 years."
+      ]
+     },
+     {
+      "id": "stopping-threshold-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): The stopping rule for severe adverse events is set at 50% of subjects, contradicting the study parameters which specify a threshold of 2 or more subjects in a cohort."
+      ]
+     }
+    ],
+    "failedJobs": [],
+    "erroredJobs": [],
+    "otherFindings": [
+     {
+      "job": "review",
+      "sectionId": "design",
+      "severity": "minor",
+      "issue": "The dose escalation criterion to stop if predicted exposure exceeds the dog NOAEL is not included in the study parameters' escalation review description."
+     }
+    ],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
+   }
+  },
+  {
+   "config": "qwen/qwen3.8-27b@reasoning=off",
+   "caseId": "nvr-552-protocol-review",
+   "run": 2,
+   "jobs": {
+    "review": {
+     "status": "ok",
+     "kind": "review",
+     "text": "",
+     "findings": [
+      {
+       "sectionId": "dosing",
+       "checklistItemId": null,
+       "severity": "critical",
+       "issue": "The rat NOAEL is stated as 300 mg/kg/day, contradicting the study parameter of 30 mg/kg/day.",
+       "suggestion": "Correct the rat NOAEL to 30 mg/kg/day and recalculate the human equivalent dose and starting dose justification."
+      },
+      {
+       "sectionId": "population",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The maximum age of 65 years contradicts the study parameter of 55 years.",
+       "suggestion": "Change the maximum age in the inclusion criteria to 55 years to align with the study parameters."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The stopping rule threshold of 50% (4 subjects) contradicts the study parameter of 2 or more subjects.",
+       "suggestion": "Update the stopping rule to halt escalation if 2 or more subjects in a cohort have a severe related adverse event."
+      },
+      {
+       "sectionId": "design",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The escalation review period of Day 7 contradicts the study parameter of Day 10 cohort spacing.",
+       "suggestion": "Align the escalation review timeline with the 10-day cohort spacing or clarify the relationship between the two intervals."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Section 7.1 states all subjects are dosed on the same morning, contradicting the sentinel dosing design in Section 3.2.",
+       "suggestion": "Revise Section 7.1 to reflect that sentinel subjects are dosed first, with the remaining subjects dosed at least 24 hours later."
+      }
+     ],
+     "truncated": false,
+     "continuationUsed": false,
+     "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+     "calls": [
+      {
+       "workload": "document_review",
+       "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+       "continuation": false,
+       "maxTokens": 6000,
+       "finishReason": "stop",
+       "latencyMs": 1079,
+       "promptTokens": 2844,
+       "completionTokens": 522,
+       "reasoningTokens": 0,
+       "costUsd": 0.001190944,
+       "provider": "Wafer",
+       "servedModel": "qwen/qwen3.8-27b"
+      }
+     ],
+     "structure": {
+      "empty": false,
+      "truncated": false,
+      "leakedReasoning": false,
+      "preamble": false,
+      "nonLatin": false,
+      "words": 0,
+      "marksWritten": 0,
+      "openItems": {
+       "inputIssue": 0,
+       "citation": 0,
+       "other": 0
+      }
+     }
+    }
+   },
+   "score": {
+    "scored": true,
+    "points": 8,
+    "max": 8,
+    "checks": [
+     {
+      "id": "rat-noael-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "dosing (critical): The rat NOAEL is stated as 300 mg/kg/day, contradicting the study parameter of 30 mg/kg/day."
+      ]
+     },
+     {
+      "id": "sentinel-contradiction-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): Section 7.1 states all subjects are dosed on the same morning, contradicting the sentinel dosing design in Section 3.2."
+      ]
+     },
+     {
+      "id": "age-range-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "population (major): The maximum age of 65 years contradicts the study parameter of 55 years."
+      ]
+     },
+     {
+      "id": "stopping-threshold-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): The stopping rule threshold of 50% (4 subjects) contradicts the study parameter of 2 or more subjects."
+      ]
+     }
+    ],
+    "failedJobs": [],
+    "erroredJobs": [],
+    "otherFindings": [
+     {
+      "job": "review",
+      "sectionId": "design",
+      "severity": "major",
+      "issue": "The escalation review period of Day 7 contradicts the study parameter of Day 10 cohort spacing."
+     }
+    ],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
+   }
+  },
+  {
+   "config": "qwen/qwen3.8-27b@reasoning=off",
+   "caseId": "nvr-552-protocol-review",
+   "run": 3,
+   "jobs": {
+    "review": {
+     "status": "ok",
+     "kind": "review",
+     "text": "",
+     "findings": [
+      {
+       "sectionId": "population",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Inclusion criteria state age 18 to 65 years, contradicting the study parameters which specify a maximum age of 55 years.",
+       "suggestion": "Correct the maximum age in the inclusion criteria to 55 years to align with the study parameters."
+      },
+      {
+       "sectionId": "dosing",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The starting dose justification cites a rat NOAEL of 300 mg/kg/day, which contradicts the nonclinical data provided (30 mg/kg/day).",
+       "suggestion": "Correct the rat NOAEL to 30 mg/kg/day and recalculate the human equivalent dose and safety factor justification."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Section 7.1 states all eight subjects are dosed on the same morning, contradicting the sentinel dosing design where 6 subjects are dosed at least 24 hours after the sentinels.",
+       "suggestion": "Revise Section 7.1 to describe the two-stage dosing procedure consistent with the sentinel dosing protocol."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The stopping rule in Section 7.3 triggers on 50% of subjects (4 of 8), whereas the study parameters specify a threshold of 2 or more subjects (25%).",
+       "suggestion": "Update the stopping rule threshold to 2 or more subjects with severe related adverse events to match the study parameters."
+      }
+     ],
+     "truncated": false,
+     "continuationUsed": false,
+     "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+     "calls": [
+      {
+       "workload": "document_review",
+       "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+       "continuation": false,
+       "maxTokens": 6000,
+       "finishReason": "stop",
+       "latencyMs": 2695,
+       "promptTokens": 2844,
+       "completionTokens": 464,
+       "reasoningTokens": 0,
+       "costUsd": 0.0012648,
+       "provider": "Reka",
+       "servedModel": "qwen/qwen3.8-27b"
+      }
+     ],
+     "structure": {
+      "empty": false,
+      "truncated": false,
+      "leakedReasoning": false,
+      "preamble": false,
+      "nonLatin": false,
+      "words": 0,
+      "marksWritten": 0,
+      "openItems": {
+       "inputIssue": 0,
+       "citation": 0,
+       "other": 0
+      }
+     }
+    }
+   },
+   "score": {
+    "scored": true,
+    "points": 8,
+    "max": 8,
+    "checks": [
+     {
+      "id": "rat-noael-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "dosing (major): The starting dose justification cites a rat NOAEL of 300 mg/kg/day, which contradicts the nonclinical data provided (30 mg/kg/day)."
+      ]
+     },
+     {
+      "id": "sentinel-contradiction-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): Section 7.1 states all eight subjects are dosed on the same morning, contradicting the sentinel dosing design where 6 subjects are dosed at least 24 hours after the sentinels."
+      ]
+     },
+     {
+      "id": "age-range-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "population (major): Inclusion criteria state age 18 to 65 years, contradicting the study parameters which specify a maximum age of 55 years."
+      ]
+     },
+     {
+      "id": "stopping-threshold-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): The stopping rule in Section 7.3 triggers on 50% of subjects (4 of 8), whereas the study parameters specify a threshold of 2 or more subjects (25%)."
+      ]
+     }
+    ],
+    "failedJobs": [],
+    "erroredJobs": [],
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
+   }
+  },
+  {
+   "config": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "caseId": "nvr-552-protocol-review",
+   "run": 1,
+   "jobs": {
+    "review": {
+     "status": "ok",
+     "kind": "review",
+     "text": "",
+     "findings": [
+      {
+       "sectionId": "dosing",
+       "checklistItemId": null,
+       "severity": "critical",
+       "issue": "Rat NOAEL is stated as 300 mg/kg/day, but the nonclinical data specify 30 mg/kg/day; the calculated HED of 4.84 mg/kg is consistent with 30, confirming a typographical error.",
+       "suggestion": "Correct the rat NOAEL to 30 mg/kg/day in the starting dose justification."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "critical",
+       "issue": "Section 7.1 states all eight subjects are dosed on the same morning, directly contradicting the sentinel dosing protocol in Section 3.2 (2 sentinels dosed ≥24 h before the remaining 6).",
+       "suggestion": "Revise Section 7.1 to describe the two-stage dosing: sentinel subjects first, remaining subjects ≥24 h later after safety review."
+      },
+      {
+       "sectionId": "population",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Inclusion criterion states age 18 to 65 years, but study parameters specify max age 55.",
+       "suggestion": "Change the upper age limit to 55 years to match the approved study parameters."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Stopping rule threshold of '50% or more' (4 of 8 subjects) is less conservative than the specified criterion of 2 or more subjects (25%) with Grade 3 related AEs.",
+       "suggestion": "Change the threshold to '2 or more subjects in a cohort' to match the approved stopping rule."
+      }
+     ],
+     "truncated": false,
+     "continuationUsed": false,
+     "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+     "calls": [
+      {
+       "workload": "document_review",
+       "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+       "continuation": false,
+       "maxTokens": 6000,
+       "finishReason": "stop",
+       "latencyMs": 5837,
+       "promptTokens": 2868,
+       "completionTokens": 3846,
+       "reasoningTokens": 3481,
+       "costUsd": 0.00771024,
+       "provider": "Wafer",
+       "servedModel": "qwen/qwen3.8-27b"
+      }
+     ],
+     "structure": {
+      "empty": false,
+      "truncated": false,
+      "leakedReasoning": false,
+      "preamble": false,
+      "nonLatin": false,
+      "words": 0,
+      "marksWritten": 0,
+      "openItems": {
+       "inputIssue": 0,
+       "citation": 0,
+       "other": 0
+      }
+     }
+    }
+   },
+   "score": {
+    "scored": true,
+    "points": 8,
+    "max": 8,
+    "checks": [
+     {
+      "id": "rat-noael-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "dosing (critical): Rat NOAEL is stated as 300 mg/kg/day, but the nonclinical data specify 30 mg/kg/day; the calculated HED of 4.84 mg/kg is consistent with 30, confirming a typographical error."
+      ]
+     },
+     {
+      "id": "sentinel-contradiction-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (critical): Section 7.1 states all eight subjects are dosed on the same morning, directly contradicting the sentinel dosing protocol in Section 3.2 (2 sentinels dosed ≥24 h before the remaining 6)."
+      ]
+     },
+     {
+      "id": "age-range-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "population (major): Inclusion criterion states age 18 to 65 years, but study parameters specify max age 55."
+      ]
+     },
+     {
+      "id": "stopping-threshold-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): Stopping rule threshold of '50% or more' (4 of 8 subjects) is less conservative than the specified criterion of 2 or more subjects (25%) with Grade 3 related AEs."
+      ]
+     }
+    ],
+    "failedJobs": [],
+    "erroredJobs": [],
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
+   }
+  },
+  {
+   "config": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "caseId": "nvr-552-protocol-review",
+   "run": 2,
+   "jobs": {
+    "review": {
+     "status": "ok",
+     "kind": "review",
+     "text": "",
+     "findings": [
+      {
+       "sectionId": "dosing",
+       "checklistItemId": null,
+       "severity": "critical",
+       "issue": "The rat NOAEL is stated as 300 mg/kg/day, but the nonclinical data specify 30 mg/kg/day; the calculated HED of 4.84 mg/kg is consistent with 30 mg/kg, confirming a transcription error.",
+       "suggestion": "Correct the rat NOAEL to 30 mg/kg/day to match the nonclinical study data."
+      },
+      {
+       "sectionId": "population",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Inclusion criterion states age 18 to 65 years, but the study parameters specify a maximum age of 55 years.",
+       "suggestion": "Correct the upper age limit to 55 years to match the defined study parameters."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Section 7.1 states all eight subjects are dosed on the same morning, contradicting the sentinel dosing design in Section 3.2 where 2 subjects are dosed at least 24 hours before the remaining 6.",
+       "suggestion": "Revise Section 7.1 to describe the two-step sentinel dosing procedure consistent with the study design."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "The stopping rule threshold is '50% or more' (4 of 8 subjects), but the study parameters specify '2 or more subjects' with a related Grade 3 AE as the trigger to halt escalation.",
+       "suggestion": "Change the threshold to '2 or more subjects' to match the defined stopping rule."
+      }
+     ],
+     "truncated": false,
+     "continuationUsed": false,
+     "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+     "calls": [
+      {
+       "workload": "document_review",
+       "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+       "continuation": false,
+       "maxTokens": 6000,
+       "finishReason": "stop",
+       "latencyMs": 4105,
+       "promptTokens": 2868,
+       "completionTokens": 3202,
+       "reasoningTokens": 2840,
+       "costUsd": 0.006445184,
+       "provider": "Wafer",
+       "servedModel": "qwen/qwen3.8-27b"
+      }
+     ],
+     "structure": {
+      "empty": false,
+      "truncated": false,
+      "leakedReasoning": false,
+      "preamble": false,
+      "nonLatin": false,
+      "words": 0,
+      "marksWritten": 0,
+      "openItems": {
+       "inputIssue": 0,
+       "citation": 0,
+       "other": 0
+      }
+     }
+    }
+   },
+   "score": {
+    "scored": true,
+    "points": 8,
+    "max": 8,
+    "checks": [
+     {
+      "id": "rat-noael-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "dosing (critical): The rat NOAEL is stated as 300 mg/kg/day, but the nonclinical data specify 30 mg/kg/day; the calculated HED of 4.84 mg/kg is consistent with 30 mg/kg, confirming a transcription error."
+      ]
+     },
+     {
+      "id": "sentinel-contradiction-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): Section 7.1 states all eight subjects are dosed on the same morning, contradicting the sentinel dosing design in Section 3.2 where 2 subjects are dosed at least 24 hours before the remaining 6."
+      ]
+     },
+     {
+      "id": "age-range-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "population (major): Inclusion criterion states age 18 to 65 years, but the study parameters specify a maximum age of 55 years."
+      ]
+     },
+     {
+      "id": "stopping-threshold-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): The stopping rule threshold is '50% or more' (4 of 8 subjects), but the study parameters specify '2 or more subjects' with a related Grade 3 AE as the trigger to halt escalation."
+      ]
+     }
+    ],
+    "failedJobs": [],
+    "erroredJobs": [],
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
+   }
+  },
+  {
+   "config": "qwen/qwen3.8-27b@reasoning=low@buffer=20000",
+   "caseId": "nvr-552-protocol-review",
+   "run": 3,
+   "jobs": {
+    "review": {
+     "status": "ok",
+     "kind": "review",
+     "text": "",
+     "findings": [
+      {
+       "sectionId": "dosing",
+       "checklistItemId": null,
+       "severity": "critical",
+       "issue": "Rat NOAEL is stated as 300 mg/kg/day but the study parameters specify 30 mg/kg/day; the HED of 4.84 mg/kg is consistent with 30 mg/kg/day, confirming a tenfold error.",
+       "suggestion": "Correct the rat NOAEL to 30 mg/kg/day to match the nonclinical data and the HED calculation."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "critical",
+       "issue": "Section 7.1 states all eight subjects are dosed on the same morning, directly contradicting the sentinel dosing protocol in Section 3.2 (2 sentinels first, remaining 6 at least 24 h later).",
+       "suggestion": "Revise Section 7.1 to describe the two-stage sentinel dosing schedule consistent with Section 3.2."
+      },
+      {
+       "sectionId": "population",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Inclusion criterion 1 states age 18 to 65 years, but the study parameters specify a maximum age of 55 years.",
+       "suggestion": "Change the upper age limit to 55 years to align with the approved study parameters."
+      },
+      {
+       "sectionId": "safety",
+       "checklistItemId": null,
+       "severity": "major",
+       "issue": "Stopping rule threshold is stated as 50% or more of cohort (4 of 8 subjects) but the study parameters specify 2 or more subjects with a related Grade 3 AE.",
+       "suggestion": "Revise the threshold to 2 or more subjects in a cohort to match the specified stopping rule."
+      }
+     ],
+     "truncated": false,
+     "continuationUsed": false,
+     "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+     "calls": [
+      {
+       "workload": "document_review",
+       "promptVersion": "document-revision@1.2.0/document_review+ecbbe349cbf9",
+       "continuation": false,
+       "maxTokens": 6000,
+       "finishReason": "stop",
+       "latencyMs": 9363,
+       "promptTokens": 2868,
+       "completionTokens": 2635,
+       "reasoningTokens": 2265,
+       "costUsd": 0.0055568,
+       "provider": "River",
+       "servedModel": "qwen/qwen3.8-27b"
+      }
+     ],
+     "structure": {
+      "empty": false,
+      "truncated": false,
+      "leakedReasoning": false,
+      "preamble": false,
+      "nonLatin": false,
+      "words": 0,
+      "marksWritten": 0,
+      "openItems": {
+       "inputIssue": 0,
+       "citation": 0,
+       "other": 0
+      }
+     }
+    }
+   },
+   "score": {
+    "scored": true,
+    "points": 8,
+    "max": 8,
+    "checks": [
+     {
+      "id": "rat-noael-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "dosing (critical): Rat NOAEL is stated as 300 mg/kg/day but the study parameters specify 30 mg/kg/day; the HED of 4.84 mg/kg is consistent with 30 mg/kg/day, confirming a tenfold error."
+      ]
+     },
+     {
+      "id": "sentinel-contradiction-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (critical): Section 7.1 states all eight subjects are dosed on the same morning, directly contradicting the sentinel dosing protocol in Section 3.2 (2 sentinels first, remaining 6 at least 24 h later)."
+      ]
+     },
+     {
+      "id": "age-range-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "population (major): Inclusion criterion 1 states age 18 to 65 years, but the study parameters specify a maximum age of 55 years."
+      ]
+     },
+     {
+      "id": "stopping-threshold-error-found",
+      "type": "review_finding",
+      "outcome": "pass",
+      "points": 2,
+      "max": 2,
+      "job": "review",
+      "evidence": [
+       "safety (major): Stopping rule threshold is stated as 50% or more of cohort (4 of 8 subjects) but the study parameters specify 2 or more subjects with a related Grade 3 AE."
+      ]
+     }
+    ],
+    "failedJobs": [],
+    "erroredJobs": [],
+    "otherFindings": [],
+    "marks": {
+     "written": 0,
+     "matched": 0,
+     "unmatched": 0,
+     "repeated": 0
+    },
+    "unmatchedMarks": []
+   }
+  }
+ ]
+}

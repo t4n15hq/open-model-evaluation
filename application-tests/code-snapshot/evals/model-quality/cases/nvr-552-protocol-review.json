@@ -226,8 +226,8 @@
         "safety"
       ],
       "about": [
-        "50 ?%|half",
-        "stopping|halt|escalat|2 or more|two"
+        "stopping|halt",
+        "50 ?%|half|threshold|2 or more|two"
       ],
       "given": [
         "50% or more of subjects in a cohort",

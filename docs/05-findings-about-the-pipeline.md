@@ -42,7 +42,8 @@ given only in an output schema. On the application's OpenAI-compatible path the
 schema is not sent, only a request for JSON, and the prompt text never names the fields. Gemma
 wrote `section` and `finding`; Qwen wrote `checklistItem`.
 
-Fix: name the fields in the review prompt, or send the schema on this path. Not done yet.
+Fixed on 1 December: the schema is now written into the system message on this path. The review
+case went from 0% to between 92% and 100% (see [`09-next-steps-and-new-cases.md`](09-next-steps-and-new-cases.md)).
 
 ## 4. A reasoning model returned empty sections
 
@@ -99,6 +100,7 @@ endpoints were present. Nothing tested what a model does with an unsafe input.
 | Long input-issue marks count as open items | Yes |
 | The test runner, six cases and their tests | No |
 | A reasoning buffer and a reasoning effort setting for OpenAI-compatible model profiles | Only when a profile sets them |
+| A job's output schema written into the system message on the OpenAI-compatible path | Only for requests that carry a schema, on that path |
 
 None of this had been merged or deployed when this record was made. No end-to-end scenario covers
 the open-item fix or the new settings yet.
