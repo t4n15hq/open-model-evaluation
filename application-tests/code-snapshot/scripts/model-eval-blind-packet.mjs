@@ -4,7 +4,9 @@
 // without knowing which writer is which. Writes blind-review-packet.md (for
 // the reviewer) and blind-review-key.json (kept apart until the review is done).
 //
-//   node scripts/model-eval-blind-packet.mjs --out dir --a setup --b setup [--extra setup] [--seed text]
+//   node scripts/model-eval-blind-packet.mjs --out dir --a setup --b setup [--extra setup] [--seed text] [--suffix name]
+//
+// With --suffix, the files are blind-review-packet-<name>.md and blind-review-key-<name>.json.
 process.env.JWT_SECRET ||= 'model-eval-local-secret-0123456789abcdef0123456789';
 process.env.DATABASE_URL ||= 'postgresql://u:p@127.0.0.1:5432/model_eval';
 import fs from 'node:fs';
@@ -25,6 +27,9 @@ const first = arg('--a') || fail('--a is required');
 const second = arg('--b') || fail('--b is required');
 const extra = arg('--extra');
 const seed = arg('--seed', 'writing-blind-review-1');
+const suffix = arg('--suffix') ? `-${arg('--suffix')}` : '';
+const packetFile = path.join(out, `blind-review-packet${suffix}.md`);
+const keyFile = path.join(out, `blind-review-key${suffix}.json`);
 const cases = Object.fromEntries(runner.loadWritingCases().map((c) => [c.id, c]));
 
 // Two pairs per document kind, chosen for prose rather than tables, and none
@@ -49,7 +54,7 @@ const key = { seed, setups: { first, second, extra: extra || null }, pairs: [], 
 const md = [
   '# Blind review packet: regulatory writing',
   '',
-  'Each pair below is the same section written twice, by two different writers, from the same synthetic study inputs, through the same application prompts. The writers are called A and B; which is which changes from pair to pair. Writer names and any self-references have been removed. Do not open `blind-review-key.json` until every pair is scored.',
+  'Each pair below is the same section written twice, by two different writers, from the same synthetic study inputs, through the same application prompts. The writers are called A and B; which is which changes from pair to pair. Writer names and any self-references have been removed. Do not open the matching `blind-review-key' + suffix + '.json` until every pair is scored.',
   '',
   'The full study inputs for each case are in `writing-cases/<case>.json`. Bracketed text such as `[INPUT ISSUE: …]` or `[TO BE CONFIRMED BY SPONSOR]` is the writer flagging a gap, as the application asks it to.',
   '',
@@ -105,8 +110,8 @@ md.push('---', '', '## Scoring sheet', '', '| Pair | Prefer (A/B/–) | Accuracy
 const packet = md.join('\n');
 const leaks = packet.match(/\b(?:Claude|Anthropic|Sonnet|Haiku|Opus|Qwen|Mistral|Gemini|GPT|OpenAI)\b/g);
 if (leaks) fail(`the packet still names a writer: ${[...new Set(leaks)].join(', ')}`);
-fs.writeFileSync(path.join(out, 'blind-review-packet.md'), packet);
+fs.writeFileSync(packetFile, packet);
 key.packetSha256 = sha(packet);
-fs.writeFileSync(path.join(out, 'blind-review-key.json'), `${JSON.stringify(key, null, 1)}\n`);
-console.log(`${PAIRS.length} pairs${extra ? ` + ${EXTRAS.length} extras` : ''}, ${words(packet)} words -> ${path.join(out, 'blind-review-packet.md')}`);
+fs.writeFileSync(keyFile, `${JSON.stringify(key, null, 1)}\n`);
+console.log(`${PAIRS.length} pairs${extra ? ` + ${EXTRAS.length} extras` : ''}, ${words(packet)} words -> ${packetFile}`);
 console.log(key.pairs.map((p) => `${p.id}: A=${p.A.split(/[/:@]/)[1]} B=${p.B.split(/[/:@]/)[1]}`).join('\n'));

@@ -1,0 +1,111 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+ "caseId": "docgen-studio-protocol-ich-m11",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 30514,
+ "costUsd": 0.1354,
+ "costEstimated": true,
+ "promptTokens": 25205,
+ "completionTokens": 3987,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "description": "Sections 1, 3, and 4 describe the trial as a first-in-human study with no prior human exposure, contradicting Sections 2 and 5, which state that the study follows the single ascending dose study ALV-412-101 in healthy volunteers.",
+   "evidence": [
+    "As a first-in-human study, a Phase 1 multiple ascending dose (MAD) design in healthy volunteers is the appropriate approach",
+    "ALV-412 is a new chemical entity with no prior human exposure.",
+    "The study follows the single ascending dose study ALV-412-101, in which single oral doses of 10 to 100 mg were well tolerated in healthy volunteers"
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    6
+   ],
+   "description": "Section 6.1.1 refers to 'Section 7 (Safety Monitoring and Stopping Rules)' for stopping rule triggers, but Section 7 is 'Trial Assessments and Procedures' and stopping rules are defined in Section 3.5.",
+   "evidence": [
+    "Any stopping rule trigger defined in Section 7 (Safety Monitoring and Stopping Rules) is met"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7
+   ],
+   "description": "The Schedule of Activities specifies Screening at Day -28 with a 0/+26 day window (Day -28 to Day -2), which contradicts footnote c stating that screening procedures must be completed no later than 26 days before Day -1.",
+   "evidence": [
+    "Screening (Screening, Day -28, 0/+26)",
+    "The screening window of 0 to +26 days indicates that all screening procedures must be completed no later than 26 days before Day -1 (admission)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    8
+   ],
+   "description": "Sections 8.2 and 8.3 refer to 'Section 5 (Endpoints)' for the full endpoint specification, but Section 5 is 'Trial Intervention and Concomitant Therapy' and endpoints are specified in Section 1.",
+   "evidence": [
+    "See Section 5 (Endpoints) for the full endpoint specification."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    9
+   ],
+   "description": "Section 9.1 states that the informed consent process is described in Section 8 and that the triplicate 12-lead ECG requirement is specified in Section 5, but Section 8 is Statistical Considerations and Section 5 is Trial Intervention and Concomitant Therapy (ECG is in Section 7).",
+   "evidence": [
+    "The informed consent process and documentation will be described in Section 8 of this protocol.",
+    "The 12-lead ECG (triplicate) requirement is a sponsor standard applicable to first multiple-dose studies and is incorporated into the study design as specified in Section 5."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    9
+   ],
+   "description": "Section 9.2 states that an independent Data Monitoring Committee (DMC) will be established to receive unblinded safety data, which is not supported by the study inputs (which specify a Safety Review Committee reviewing blinded data).",
+   "evidence": [
+    "A Data Monitoring Committee (DMC) will be established for this study. The DMC will be independent of the sponsor and the investigators and will receive unblinded safety data at predefined intervals."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    10
+   ],
+   "description": "Section 4 requires men with a partner of childbearing potential to use a condom and not donate sperm, whereas Section 10.2 allows either a male condom with spermicide or their partner using an effective method of contraception.",
+   "evidence": [
+    "Men with a partner of childbearing potential agree to use a condom from Day 1 until 90 days after the last dose and not to donate sperm during that time",
+    "Men with female partners of childbearing potential must use a male condom with spermicide or their partner must use an effective method of contraception"
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    10
+   ],
+   "description": "Section 10.3 states that additional data elements are consistent with the activities listed in Section 3, but Section 3 is Trial Design and study activities are listed in Section 7.",
+   "evidence": [
+    "are defined in the electronic data capture system and are consistent with the activities listed in Section 3."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 3,
+  "dropped_input": 0,
+  "unsupported_claim": 1,
+  "broken_reference": 4,
+  "projection_gap": 0
+ }
+}

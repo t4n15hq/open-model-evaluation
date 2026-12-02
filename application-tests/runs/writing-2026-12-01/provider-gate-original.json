@@ -1,0 +1,14 @@
+{
+ "qwen_qwen3.8-27b_reasoning=low_buffer=20000": {
+  "section_calls": 43,
+  "revision_calls": 4,
+  "providers": {
+   "null": 47
+  },
+  "reasoning_min": 255,
+  "reasoning_median": 1554,
+  "reasoning_max": 8181,
+  "at_255": 12,
+  "gate": false
+ }
+}

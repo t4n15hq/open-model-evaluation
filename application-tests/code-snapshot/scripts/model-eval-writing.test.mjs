@@ -361,6 +361,8 @@ check('W6f: SPECIFICATION in a placeholder, and chemotherapy in a medication lis
 //     b. an input-issue mark of several sentences that objects to the template's oncology wording was
 //        split into sentences before its brackets were removed, so its middle read as bleed;
 //     c. "section 505 certification" (the statute) was read as a reference to this document's section 505.
+//     d. (clean-provider rerun) a formula ending in a variable, "1 − (1 − p)^n", followed by a paragraph
+//        starting "where p = 0.07", was read as a word split across a blank line.
 check('W8a: "are not applied to this study" sets the oncology criteria aside (a real Haiku passage)', () => {
   assert.deepEqual(bleed('The DLT evaluation window and the hematologic and non-hematologic DLT criteria applied in the oncology setting (for example, Grade 4 neutropenia lasting longer than 7 days, or febrile neutropenia) are not applied to this study, because the study does not enrol patients and the nonclinical profile does not identify haematological toxicity as a primary concern.'), []);
 });
@@ -374,6 +376,13 @@ check('W8c: a statute\'s section number is not this document\'s; a section past 
   assert.deepEqual(nda('| Listed drug and section 505 certification | Not applicable if 505(b)(1) is confirmed. |'), []);
   assert.equal(refs('No participant will receive a potential clinical benefit, which is stated in the informed consent form (Section 12).').length, 1);
   assert.equal(refs('The Monitoring Plan document is referenced in Section 14.').length, 1);
+});
+
+check('W8d: a formula followed by its "where" line is no splice; a sentence broken across a blank line still is (real passages)', () => {
+  const qwen = 'With 24 participants receiving ALV-412 and an assumed true incidence of 7%, the probability of observing at least one such event is:\n\nP(at least one event) = 1 − (1 − p)^n\n\nwhere p = 0.07 (assumed true incidence) and n = 24 (number of ALV-412-treated participants).';
+  assert.deepEqual(entityIntegrity(qwen, { drugCode: 'ALV-412' }).hits.filter((h) => h.kind === 'splice'), []);
+  const sonnet = 'Treatment discontinuations due to adverse events were associated with a loss of\n\napproximately 3% of participants in each arm across the two studies.';
+  assert.ok(entityIntegrity(sonnet, { drugCode: 'CRN-710' }).hits.some((h) => h.kind === 'splice'));
 });
 
 // W9. Revision scoring (lib/revisionChecks.js), from the first run's real revisions. It can:

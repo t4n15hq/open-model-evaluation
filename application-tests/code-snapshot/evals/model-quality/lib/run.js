@@ -218,7 +218,7 @@ const runCase = async (caseDef, { execute, concurrency = 4 }) => {
   return { caseId: caseDef.id, jobs, score: scoreRun(caseDef, jobs) };
 };
 
-// "model", or "model@reasoning=low@buffer=20000@provider=Name": the model and
+// "model", or "model@reasoning=low@buffer=20000@provider=Name@ignore=Name@temp=0.6": the model and
 // what its profile would set. reasoning (off, low, medium, high) and buffer
 // (output tokens added to every limit) are the product's own profile settings,
 // NIM_REASONING_EFFORT and NIM_REASONING_BUFFER. provider pins one OpenRouter
@@ -247,13 +247,21 @@ const parseModelSpec = (spec) => {
       profile.NIM_REASONING_EFFORT = value;
     } else if (key === 'provider') {
       if (!value) throw new Error('provider needs a name');
-      extras.provider = { order: [value], allow_fallbacks: false };
+      extras.provider = { ...(extras.provider || {}), order: [value], allow_fallbacks: false };
+    } else if (key === 'ignore') {
+      // Never route to this OpenRouter provider (a test-only request option).
+      if (!value) throw new Error('ignore needs a provider name');
+      extras.provider = { ...(extras.provider || {}), ignore: [...(extras.provider?.ignore || []), value] };
+    } else if (key === 'temp') {
+      // The profile's sampling temperature (NIM_TEMPERATURE; 0.2 if not given).
+      if (!/^\d+(?:\.\d+)?$/.test(value || '') || Number(value) > 2) throw new Error('temp must be a number from 0 to 2');
+      profile.NIM_TEMPERATURE = Number(value);
     } else if (key === 'buffer') {
       // The product's own profile setting (NIM_REASONING_BUFFER): output
       // tokens added to every request's limit for a model that reasons.
       if (!/^\d+$/.test(value || '')) throw new Error('buffer must be a number of tokens');
       profile.NIM_REASONING_BUFFER = Number(value);
-    } else throw new Error(`unknown model option ${key}; use reasoning, provider or buffer`);
+    } else throw new Error(`unknown model option ${key}; use reasoning, provider, ignore, temp or buffer`);
     options[key] = value;
   }
   return { label: String(spec).trim(), provider: 'openrouter', model, options, extras, profile };

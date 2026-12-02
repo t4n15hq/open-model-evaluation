@@ -225,6 +225,8 @@ const entityIntegrity = (text, { drugCode = '', allowedIds = [], vocabulary = ''
     const lineStart = t.lastIndexOf('\n', m.index) + 1;
     const line = t.slice(lineStart, m.index + m[1].length);
     if (/^\s*(?:#|\|)/.test(line) || line.trim().length < 20) continue;
+    // A formula's last variable ("(1 − p)^n") before its "where" line.
+    if (/[\^_=+*/−)]$/.test(t.slice(0, m.index))) continue;
     hits.push({ kind: 'splice', text: collapse(t.slice(Math.max(0, m.index - 60), m.index + m[0].length + 40)) });
   }
   let depth = 0; let openAt = -1;

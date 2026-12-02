@@ -140,6 +140,8 @@ const recorder = (execute) => {
       reasoningTokens: generated.raw?.usage?.completion_tokens_details?.reasoning_tokens ?? null,
       costUsd: generated.raw?.usage?.cost ?? null,
       ...(generated.raw?.costIsEstimate ? { costEstimated: true } : {}),
+      provider: generated.raw?.provider ?? null,
+      servedModel: generated.provenance?.servedModel ?? null,
     });
     if (request.sectionNumber && !requests.has(request.sectionNumber)) requests.set(request.sectionNumber, request.messages.map((m) => m.content).join('\n'));
     return generated;

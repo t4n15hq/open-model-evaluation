@@ -1,0 +1,106 @@
+{
+ "setup": "anthropic:claude-sonnet-5-5",
+ "caseId": "docgen-studio-protocol-with-rules",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 37073,
+ "costUsd": 0.2145,
+ "costEstimated": true,
+ "promptTokens": 49140,
+ "completionTokens": 4471,
+ "ok": true,
+ "issues": [
+  {
+   "category": "broken_reference",
+   "sections": [
+    4
+   ],
+   "description": "Section 4.1 refers to Section 12 for the informed consent form, but the document has only 10 sections (informed consent is covered in Section 9.3).",
+   "evidence": [
+    "No participant will receive a potential clinical benefit, which is stated in the informed consent form (Section 12)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    1,
+    8
+   ],
+   "description": "Section 1.5 refers to predefined stopping rules in Sections 3 and 8, but Section 8 (Statistical Considerations) does not define stopping rules; they are in Sections 3 and 7.",
+   "evidence": [
+    "the study therefore requires rigorous electrocardiographic monitoring (Section 6) with predefined stopping rules (Sections 3 and 8).",
+    "Escalation and stopping rules are defined in Section 3 and are not restated here."
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    3,
+    1,
+    5,
+    7
+   ],
+   "description": "Section 3.4 specifies a 25 mg starting dose without the safety finding that 25 mg exceeds the calculated maximum recommended starting dose of 16.67 mg based on the dog NOAEL, whereas Sections 1.5, 5.2.1, and 7.8 state this finding.",
+   "evidence": [
+    "The starting dose is 25 mg.",
+    "Planned starting dose of 25 mg (Cohort 1), which exceeds the calculated maximum recommended starting dose of 16.67 mg for a 60 kg adult"
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    3,
+    5,
+    7
+   ],
+   "description": "Section 3.6 states the cohort-level stopping rule using a 50% threshold without the safety finding that a percentage threshold should be replaced by a fixed participant count, whereas Sections 5.3 and 7.5 state this finding.",
+   "evidence": [
+    "Severe adverse event considered related to study drug in 50% or more of participants in a cohort",
+    "the proposed fix is to state the number of participants whose related severe AE pauses escalation"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Section 3.4 defines the DLT evaluation window as Day 1 through Day 31, whereas Section 7.3 defines it as first dose through Day 10.",
+   "evidence": [
+    "DLT evaluation window: First dose (Day 1) through Day 31",
+    "DLT evaluation window: From the first dose through Day 10 of each cohort, the data reviewed by the SRC before escalation (Section 3)."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    7
+   ],
+   "description": "Section 5.4 prohibits interruption-and-resume and re-challenge for individual participants, whereas Section 7.8 permits re-challenge for certain discontinued participants with medical monitor and SRC approval.",
+   "evidence": [
+    "No dose reduction, interruption-and-resume, or re-escalation of individual participants is permitted in this study.",
+    "For other discontinued participants, re-challenge is permitted only with written approval of the sponsor medical monitor and the SRC"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    8
+   ],
+   "description": "Section 8.7 states that the Safety Review Committee reviews data before the transition from single to multiple dosing as set out in Section 3, whereas Section 3 schedules SRC reviews only through Day 10 before escalating to the next cohort.",
+   "evidence": [
+    "Before each dose escalation, and before the transition from single to multiple dosing, a Safety Review Committee reviews unblinded or blinded safety, tolerability, laboratory, ECG and available PK data",
+    "The SRC meets to review blinded safety, ECG, laboratory and PK data through Day 10 of the previous cohort."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 3,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 2,
+  "projection_gap": 2
+ }
+}

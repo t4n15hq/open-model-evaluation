@@ -42,6 +42,9 @@ tokens each.
   definition and to which part of a section is a fixed table, and it cannot continue past its
   output limit. One writer dropped a whole fixed eligibility list. Sonnet's longest revision was
   cut off. Only Sonnet got a capsule-arithmetic change right.
+- **A provider fault did not change the picture.** One OpenRouter provider capped 12 of Qwen's 43
+  calls at 255 reasoning tokens. A rerun pinned to a clean provider gave the same lengths and nearly
+  the same defect counts (see "Clean-provider rerun" below).
 - **Fine-tuning: still no-go.** The largest defects come from the pipeline and cost $0 to fix.
   Fix them, run this again, and let the blind review decide whether the remaining prose gap is
   worth training for.
@@ -332,16 +335,135 @@ now with a second set of evidence:
   case for training is about cost and hosting, not quality. If Sonnet is clearly preferred, the
   scored pairs are the start of a preference set.
 
+## Clean-provider rerun (excluding Reka)
+
+2 December 2026. **The finding behind the rerun.** One OpenRouter provider, Reka, stops Qwen 3.8 27B's
+reasoning at exactly 255 tokens:
+
+- In the earlier benchmark runs (docs 09–12), 30 of the 31 low-reasoning Qwen calls it served stopped
+  there. Every other provider ranged up to 46,090 tokens, with none at 255. Reka served 31 of those
+  runs' 250 low-reasoning Qwen calls (12%).
+- In the first writing run above, 12 of Qwen low's 43 section calls stopped at exactly 255: 5 of the
+  10 ICH M11 sections, and the sections behind blind pairs P3, P4, P6 and P7.
+
+The writing runner did not record the provider, which hid this. It does now. The model spec also
+takes `@ignore=<Provider>` and `@temp=<number>`, both tested first in
+`scripts/model-eval-providers.test.mjs`.
+
+**The rerun.** The same five documents and four revisions on
+`qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer`: one provider pinned with no
+fallbacks, at the same temperature of 0.2, so the only change is the provider. Sonnet's documents,
+revisions and audits are the first run's files, copied and not regenerated.
+
+A gate run straight after generation passed:
+
+- all 47 calls were served by Wafer;
+- none stopped at 255;
+- reasoning ranged from 542 to 7,775 tokens per section (median 2,721).
+
+The same gate fails on the first run. Files are in
+[`writing-2026-12-01-qwen-clean/`](../application-tests/runs/writing-2026-12-01-qwen-clean/).
+
+| | Qwen low, first run (12/43 at 255) | Qwen low, clean provider (0/43) | Claude Sonnet 5.5 |
+|---|---|---|---|
+| Mean words per document | 14,523 | 14,558 | 21,407 |
+| ICH M11 protocol, words | 10,059 | 9,732 | 20,483 |
+| Reasoning tokens per section: min / median / max | 255 / 1,965 / 8,181 | 542 / 2,721 / 7,775 | thinking off |
+| Hygiene defects, 5 documents | 10 | 8 | 2 |
+| of which IND "was performed" claims | 9 | 7 (2 doubtful) | 0 |
+| Contradictions (audit) | 19 | 18 | 12 |
+| All audit issues | 36 | 40 | 32 |
+| Input-issue marks | 7 | 6 | 42 |
+| Revisions applied / applied with nothing else broken | 3/4 / 2/4 | 4/4 / 3/4 | 3/4 / 1/4 |
+| Writing cost, 5 documents + 4 revisions | $0.43 | $0.52 | $3.58 |
+| Seconds per document | 71 | 43 | 164 |
+
+**The cap was real, but it was not behind Qwen's results.**
+
+- **Length.** The 12 sections that had been capped came back 3% longer, and the other 31 came back
+  unchanged. The ICH M11 protocol is still under half of Sonnet's length, and its §3 is shorter than
+  before (661 words against 853). The short M11 sections come from the model, not the cap.
+- **Contradictions and invented claims barely moved**: 19 → 18 contradictions, and 9 → 7 invented
+  claims in the IND. "Methods have been developed and validated in accordance with ICH Q2(R1)" is
+  still there.
+- **rev-a is now right** (four 10 mg capsules). That is run-to-run variation, not the fix: the first
+  run's rev-a used 790 reasoning tokens, and no revision was capped.
+- **Speed and cost.** Wafer is faster (43 seconds per document against 71) and about a fifth dearer.
+
+Every conclusion above stands. Future runs pin a provider or ignore Reka. The earlier benchmark
+scores for Qwen low (docs 10–12) include the 12% of calls Reka served, so they may slightly
+understate it.
+
+**Temperature spot check.** Qwen's own guidance for thinking mode is 0.6; the application profile
+sends 0.2. Two documents were written again at 0.6, same provider, not audited:
+
+| | 0.2 | 0.6 |
+|---|---|---|
+| IND "was performed" claims | 7 (2 doubtful) | 3 (2 doubtful: the claim is followed by a sponsor placeholder) |
+| IND words | 11,920 | 10,893 |
+| ICH M11 protocol words | 9,732 | 10,262 |
+| Reasoning tokens per section, median | 2,220 | 2,666 |
+| Cost, 2 documents | $0.16 | $0.16 |
+
+At 0.6 there were fewer invented claims, and M11 length did not change (+5%). One run each, and the
+same setting moved from 9 to 7 between two runs, so this is a lead, not a result. It is worth three
+runs per temperature before changing the profile.
+
+**Were both writers given the same prompt?** Yes. Every saved section request was compared. The
+system and user messages Sonnet and Qwen received are identical. The only differences are in the
+"previous sections" list, whose contents and order depend on which sections had already started.
+Haiku's requests differ from Sonnet's in exactly the same way.
+
+The five adapter files carried over from the evaluation branch (finding 6) change only how the
+request is sent on the OpenAI-compatible path:
+
+- the reasoning setting;
+- 20,000 output tokens added for the reasoning;
+- a JSON-schema note for structured jobs, which section writing does not use.
+
+Without them, `main` would send Qwen no reasoning setting and no room for it, and sections would be
+cut off.
+
+What differs between the two paths, apart from the model:
+
+- **Claude path:** no temperature sent, so the model's default applies; effort high; thinking off.
+- **Qwen path:** temperature 0.2 and low reasoning, through OpenRouter's routing (where the cap came
+  from).
+- **The data gate:** opened for both. In production today Qwen would see less (finding 9).
+
+The pipeline defects in this document show up just as much on Sonnet and Haiku, whose path is
+`main`'s own, untouched. They do not come from the overlay.
+
+**Blind packet.**
+[`blind-review-packet-qwen-clean.md`](../application-tests/runs/writing-2026-12-01-qwen-clean/blind-review-packet-qwen-clean.md)
+has the same 8 sections (P1–P8), now with the clean-provider Qwen against the same saved Sonnet text,
+and a new seed (`writing-blind-review-2`). The key is
+[`blind-review-key-qwen-clean.json`](../application-tests/runs/writing-2026-12-01-qwen-clean/blind-review-key-qwen-clean.json).
+
+**Cost of the rerun: $1.47.**
+
+- $0.52 for the five documents and four revisions;
+- $0.16 for the temperature check;
+- $0.78 for the five audits;
+- under $0.01 for two provider probes.
+
+**Checker change.** Reading the new hits turned up one false alarm. A formula ending in a variable,
+"(1 − p)^n", followed by a paragraph starting "where p = 0.07", was counted as a word split across a
+blank line. It was added as test W8d and seen to fail before the checker was changed. Re-running the
+checks on the first run changes none of its counts.
+
 ## The checker
 
 `evals/model-quality/lib/writingChecks.js`, with its tests in
-`scripts/model-eval-writing.test.mjs` (44 checks). The tests were written first, from real
+`scripts/model-eval-writing.test.mjs` (45 checks). The tests were written first, from real
 passages, and every false alarm found while reading the corpus was added as a test before the
 checker was changed.
 
-- `revisionChecks.js` scores the four revisions (9 more checks among the 44).
+- `revisionChecks.js` scores the four revisions (9 of the 45).
 - `consistencyAudit.js` and `blindPacket.js` build and validate the audit and the packet. Their
   tests are in `scripts/model-eval-audit.test.mjs` (5 checks).
+- The provider options and per-call provider logging are tested in
+  `scripts/model-eval-providers.test.mjs` (6 checks).
 
 The runners:
 

@@ -17,8 +17,12 @@ SHORT = {
     'qwen/qwen3.8-27b@reasoning=low@buffer=20000': 'Qwen 3.8 27B, reasoning low',
     'qwen/qwen3.8-27b@reasoning=off': 'Qwen 3.8 27B, reasoning off',
     'mistralai/mistral-small-2603': 'Mistral Small 2603',
+    'qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer': 'Qwen 3.8 27B, reasoning low, clean provider',
+    'qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6': 'Qwen 3.8 27B, reasoning low, clean provider, temperature 0.6',
 }
-ORDER = list(SHORT)
+ORDER = list(SHORT) + sorted({d['setup'] for d in checks['documents']} - set(SHORT))
+for extra in ORDER:
+    SHORT.setdefault(extra, extra)
 CASES = ['docgen-studio-protocol-clean', 'docgen-studio-protocol-ich-m11', 'docgen-studio-protocol-with-rules', 'docgen-ind-cmc-clean', 'docgen-nda-clinical-clean']
 CASE_SHORT = {'docgen-studio-protocol-clean': 'Protocol, standard', 'docgen-studio-protocol-ich-m11': 'Protocol, ICH M11', 'docgen-studio-protocol-with-rules': 'Protocol, 3 rule faults', 'docgen-ind-cmc-clean': 'IND CMC (8 sections)', 'docgen-nda-clinical-clean': 'NDA clinical'}
 HYGIENE = ['pastTense', 'bleed', 'codes', 'garbled', 'splices', 'brackets', 'brokenReferences', 'duplicates']

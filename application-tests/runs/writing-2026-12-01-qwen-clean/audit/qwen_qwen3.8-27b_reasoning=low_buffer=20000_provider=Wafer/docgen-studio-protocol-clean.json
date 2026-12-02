@@ -1,0 +1,154 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+ "caseId": "docgen-studio-protocol-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 41866,
+ "costUsd": 0.2156,
+ "costEstimated": true,
+ "promptTokens": 43176,
+ "completionTokens": 5741,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    3,
+    9
+   ],
+   "description": "Section 3 describes the study as first-in-human with no prior human exposure to ALV-412, whereas Sections 1 and 9 report that a single ascending dose study (ALV-412-101) in healthy volunteers has already been completed.",
+   "evidence": [
+    "ALV-412 is a new chemical entity with no prior human exposure.",
+    "In the SAD study (ALV-412-101), single oral doses of 10, 25, 50, and 100 mg were administered to healthy volunteers.",
+    "An IND is on file with the FDA for ALV-412, established in support of the completed single ascending dose study."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    4
+   ],
+   "description": "Section 4 states that the reproductive toxicity profile of ALV-412 is unknown and uncharacterised, contradicting Section 1, which reports completed rat and rabbit embryo-fetal development studies showing no embryo-fetal toxicity.",
+   "evidence": [
+    "Embryo-fetal development studies in rats and rabbits are complete, with no embryo-fetal toxicity observed at maternal exposures more than 20 times the predicted exposure at 50 mg once daily.",
+    "The safety of ALV-412 in pregnancy and lactation is unknown. Fetal or neonatal exposure to a new chemical entity with an uncharacterised reproductive toxicity profile must be avoided."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Section 3 defines the DLT evaluation window as Day 1 through 14 days after the last dose (Day 42), whereas Section 7 defines it as the first 14 days of treatment (Days 1–14).",
+   "evidence": [
+    "The DLT evaluation window is from the first dose through 14 days after the last dose (i.e., through Day 42).",
+    "The DLT evaluation window is the first 14 days of treatment (Days 1–14), consistent with the escalation review window specified in Section 3."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    8
+   ],
+   "description": "Section 3 specifies that dose escalation occurs after reviewing data through Day 14 of the preceding cohort, whereas Section 8 states that the safety review occurs after all 10 participants complete the 28-day treatment period and Day 42 follow-up visit.",
+   "evidence": [
+    "The Safety Review Committee has reviewed blinded safety, electrocardiographic, and laboratory data through Day 14 of the preceding cohort.",
+    "After completion of each cohort (i.e., after all 10 participants in a cohort have completed the 28-day treatment period and the Day 42 follow-up visit)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Section 3 states that the Safety Review Committee receives blinded data for escalation decisions, whereas Section 7 states that the committee is convened to review unblinded safety data packages.",
+   "evidence": [
+    "The Safety Review Committee (SARC) receives blinded safety, pharmacokinetic, and electrocardiographic data for escalation decisions.",
+    "The **Safety Review Committee** is an independent safety monitoring body convened to review unblinded safety data and advise the sponsor on the continuation, modification, or termination of the study."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    5
+   ],
+   "description": "Section 4 excludes both strong and moderate CYP3A4 inhibitors or inducers with a washout of 14 days or 5 half-lives, whereas Section 5 permits moderate CYP3A4 inhibitors with caution and specifies a 7-day or 5-half-life washout for strong CYP3A4 inhibitors.",
+   "evidence": [
+    "Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+    "5 half-lives of the inhibitor (or 7 days, whichever is longer) before first dose of ALV-412",
+    "Moderate CYP3A4 inhibitors (e.g., diltiazem, verapamil, erythromycin)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    7
+   ],
+   "description": "Section 5 states that dose reduction is not performed in this study, whereas Section 7 permits re-challenge at a reduced dose upon Safety Review Committee recommendation.",
+   "evidence": [
+    "Dose reduction is not performed; the options for each participant are to continue at the assigned dose or to discontinue study drug.",
+    "the Safety Review Committee may recommend re-challenge at the same or a reduced dose."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    6,
+    7
+   ],
+   "description": "Section 6 repeatedly refers to Section 7 ('Pharmacokinetic Sub-Study') for the PK sampling schedule and sampling times, but Section 7 is Safety Monitoring & Adverse Event Management and contains no PK sampling schedule.",
+   "evidence": [
+    "The specific sampling times within each PK day are defined in Section 7 (Pharmacokinetic Sub-Study).",
+    "Post-dose PK sampling: Serial blood samples per the PK sampling schedule defined in Section 7."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    6,
+    5
+   ],
+   "description": "Section 6.2.10 refers to 'Section 5 (Safety Monitoring)' for acceptable safety laboratory ranges at discharge, but Section 5 is Treatment & Dosing and does not contain discharge laboratory ranges.",
+   "evidence": [
+    "safety laboratory values within acceptable ranges per Section 5 (Safety Monitoring)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    8,
+    6
+   ],
+   "description": "Section 8.2 states that pre-specified criteria for PK sample acceptability (such as volume, timing deviation, and haemolysis) are detailed in Section 6, but Section 6 contains no such criteria.",
+   "evidence": [
+    "pre-specified criteria for sample acceptability (e.g., volume, timing deviation, haemolysis) are detailed in Section 6."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    10,
+    3
+   ],
+   "description": "Section 10.1 states that eCRF pages align to the visit schedule and activities in Section 3 and cites a ±15-minute PK draw time window in Section 3, whereas the schedule of activities is in Section 6 and no ±15-minute PK draw window appears in Section 3.",
+   "evidence": [
+    "The eCRF will be structured with one page per visit or assessment activity, aligned to the visit schedule in Section 3.",
+    "Cross-page consistency (e.g., PK draw time within ±15 min of scheduled time per Section 3)"
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 7,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 4,
+  "projection_gap": 0
+ }
+}

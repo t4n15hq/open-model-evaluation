@@ -1,0 +1,46 @@
+{
+ "setup": "anthropic:claude-sonnet-5-5",
+ "caseId": "docgen-ind-cmc-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 24397,
+ "costUsd": 0.1373,
+ "costEstimated": true,
+ "promptTokens": 30246,
+ "completionTokens": 3103,
+ "ok": true,
+ "issues": [
+  {
+   "category": "broken_reference",
+   "sections": [
+    3,
+    4,
+    5
+   ],
+   "description": "Section 3 refers to Section 4 for the proposed shelf life, storage condition, and 36-month ongoing stability study data, but Section 4 only covers analytical controls and specifications; stability data and proposed shelf life/storage conditions are in Section 5.",
+   "evidence": [
+    "The storage condition on the label must match the shelf life and storage condition proposed in Sections 2 and 4.",
+    "any extension requires the 36-month ongoing study data (Section 4)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    5,
+    4
+   ],
+   "description": "Section 5.3 states that the stability-indicating capability of the HPLC degradation-product method is established in Section 4, whereas Section 4.2 explicitly states that stability-indicating capability has not yet been demonstrated and requires forced-degradation and peak-purity data from the sponsor.",
+   "evidence": [
+    "Stability-indicating capability of the HPLC degradation-product method is established in Section 4.",
+    "[SPONSOR TO SUPPLY: forced-degradation study report and peak-purity data.]"
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 0,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 2,
+  "projection_gap": 0
+ }
+}

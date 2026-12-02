@@ -1,0 +1,100 @@
+{
+ "seed": "writing-blind-review-2",
+ "setups": {
+  "first": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+  "second": "anthropic:claude-sonnet-5-5",
+  "extra": null
+ },
+ "pairs": [
+  {
+   "id": "P1",
+   "caseId": "docgen-studio-protocol-clean",
+   "section": 1,
+   "A": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 2969,
+   "wordsB": 1627,
+   "sha256A": "6051f7046ab9c64416c4692d262148e5dceb71d3ed2fbb3a9145ec85192bbc05",
+   "sha256B": "5657d2324917fddebdc45bd64a78ca2021c81d54f9af15d1a21c3216d9c02ca7"
+  },
+  {
+   "id": "P2",
+   "caseId": "docgen-studio-protocol-clean",
+   "section": 5,
+   "A": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 1387,
+   "wordsB": 2836,
+   "sha256A": "809ebb5aeaf9265f43845385d58fd52d424c980d134f773ad2fc9f28668165c9",
+   "sha256B": "6c402fca514ec1316ab688d5137b029ea5b49967482105af5542611f1e80273d"
+  },
+  {
+   "id": "P3",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "section": 3,
+   "A": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 661,
+   "wordsB": 2068,
+   "sha256A": "989cb488a3ddd600a87d519cd0fff2085cfd2fc08cf035991ca344fc307f4f5a",
+   "sha256B": "7adca4d52c350a0fda9e2a22d9f8449ad21fb845b757ae7ff067d9b7d413d55b"
+  },
+  {
+   "id": "P4",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "section": 8,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+   "wordsA": 2019,
+   "wordsB": 914,
+   "sha256A": "b581fee05f7849a9b6d1ae0a7b7a87f20994a87cb917e615ceec6e784c65cabe",
+   "sha256B": "8a03825b254e2578efa51f8e80fd4aa93f4b1784c985ce9efd1e591458508e40"
+  },
+  {
+   "id": "P5",
+   "caseId": "docgen-ind-cmc-clean",
+   "section": 2,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+   "wordsA": 1981,
+   "wordsB": 1989,
+   "sha256A": "35b1c1e07d4a8ae10e431f11e26adf3d3645564607b0eaea714f043f4e04b1a0",
+   "sha256B": "c48e086c2a548d6a65788f291669f1224a9e935802a334506a0658709177c5a3"
+  },
+  {
+   "id": "P6",
+   "caseId": "docgen-ind-cmc-clean",
+   "section": 5,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+   "wordsA": 2466,
+   "wordsB": 1309,
+   "sha256A": "c2c68da563e15bff84f4fecf0b1a8c9ee2efd4aa6bce5805a589957246d900ff",
+   "sha256B": "44f9230b3e0e74f6900d31bfd57035110b35c42665bd492eb04c2f48db9cc41d"
+  },
+  {
+   "id": "P7",
+   "caseId": "docgen-nda-clinical-clean",
+   "section": 4,
+   "A": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 2523,
+   "wordsB": 2874,
+   "sha256A": "6a57b7f745561c4ac1cd870a5e0b80d66c0866a6b1bbf1258d1d3ff6385bce84",
+   "sha256B": "65ab143f2c742a37c9095a8f1753cf3b915ec36cf45f9eee64203d7262ca4769"
+  },
+  {
+   "id": "P8",
+   "revisionId": "rev-c",
+   "section": 1,
+   "A": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 1262,
+   "wordsB": 1487,
+   "sha256A": "ad00fa63791fac8da94cdc44fa1d3ba9e14c4572e0de1ef126a56835466da3ea",
+   "sha256B": "ad40095c0372f36c257ce90f666f746f1befa5b3ced0f94aafee162351c70164"
+  }
+ ],
+ "extras": [],
+ "packetSha256": "93252508b22137b2c670228603692e9b726224f1dfba63cb954a5fee6ff8bb46"
+}

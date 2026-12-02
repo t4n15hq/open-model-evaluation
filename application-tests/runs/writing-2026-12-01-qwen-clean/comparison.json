@@ -1,0 +1,424 @@
+{
+ "Qwen low, original (Reka in pool)": {
+  "documents": 5,
+  "mean_words": 14523,
+  "m11_words": 10059,
+  "reasoning": [
+   255,
+   1965,
+   8181
+  ],
+  "at_255": 12,
+  "section_calls": 43,
+  "hygiene": 10,
+  "ind_past_tense": 9,
+  "contradictions": 19,
+  "audit_issues": 36,
+  "input_issue_marks": 7,
+  "revisions_applied": "3/4",
+  "revisions_clean": "2/4",
+  "rev_notes": {
+   "rev-a": [
+    false,
+    true,
+    [
+     "40 mg is not made up as four 10 mg capsules"
+    ],
+    [],
+    null
+   ],
+   "rev-b": [
+    true,
+    true,
+    [],
+    [],
+    null
+   ],
+   "rev-c": [
+    true,
+    true,
+    [],
+    [],
+    0.81
+   ],
+   "rev-d": [
+    true,
+    false,
+    [
+     "1 other criterion line(s) changed"
+    ],
+    [],
+    null
+   ]
+  },
+  "doc_cost": 0.391,
+  "rev_cost": 0.038,
+  "mean_seconds": 71,
+  "per_doc": {
+   "docgen-ind-cmc-clean": {
+    "words": 10964,
+    "hyg": 9,
+    "past": 9,
+    "marks": 0,
+    "contra": 1,
+    "sec": 74,
+    "cost": 0.0645
+   },
+   "docgen-nda-clinical-clean": {
+    "words": 9468,
+    "hyg": 1,
+    "past": 0,
+    "marks": 0,
+    "contra": 1,
+    "sec": 52,
+    "cost": 0.0429
+   },
+   "docgen-studio-protocol-clean": {
+    "words": 21711,
+    "hyg": 0,
+    "past": 0,
+    "marks": 1,
+    "contra": 7,
+    "sec": 52,
+    "cost": 0.1046
+   },
+   "docgen-studio-protocol-ich-m11": {
+    "words": 10059,
+    "hyg": 0,
+    "past": 0,
+    "marks": 0,
+    "contra": 4,
+    "sec": 66,
+    "cost": 0.0567
+   },
+   "docgen-studio-protocol-with-rules": {
+    "words": 20414,
+    "hyg": 0,
+    "past": 0,
+    "marks": 6,
+    "contra": 6,
+    "sec": 111,
+    "cost": 0.1221
+   }
+  }
+ },
+ "Qwen low, clean provider": {
+  "documents": 5,
+  "mean_words": 14558,
+  "m11_words": 9732,
+  "reasoning": [
+   542,
+   2721,
+   7775
+  ],
+  "at_255": 0,
+  "section_calls": 43,
+  "hygiene": 8,
+  "ind_past_tense": 7,
+  "contradictions": 18,
+  "audit_issues": 40,
+  "input_issue_marks": 6,
+  "revisions_applied": "4/4",
+  "revisions_clean": "3/4",
+  "rev_notes": {
+   "rev-a": [
+    true,
+    true,
+    [],
+    [],
+    null
+   ],
+   "rev-b": [
+    true,
+    true,
+    [],
+    [],
+    null
+   ],
+   "rev-c": [
+    true,
+    true,
+    [],
+    [],
+    0.78
+   ],
+   "rev-d": [
+    true,
+    false,
+    [
+     "1 other criterion line(s) changed"
+    ],
+    [],
+    null
+   ]
+  },
+  "doc_cost": 0.477,
+  "rev_cost": 0.043,
+  "mean_seconds": 43,
+  "per_doc": {
+   "docgen-ind-cmc-clean": {
+    "words": 11920,
+    "hyg": 7,
+    "past": 7,
+    "marks": 0,
+    "contra": 1,
+    "sec": 75,
+    "cost": 0.0767
+   },
+   "docgen-nda-clinical-clean": {
+    "words": 7906,
+    "hyg": 1,
+    "past": 0,
+    "marks": 0,
+    "contra": 1,
+    "sec": 28,
+    "cost": 0.0618
+   },
+   "docgen-studio-protocol-clean": {
+    "words": 21771,
+    "hyg": 0,
+    "past": 0,
+    "marks": 1,
+    "contra": 7,
+    "sec": 51,
+    "cost": 0.1359
+   },
+   "docgen-studio-protocol-ich-m11": {
+    "words": 9732,
+    "hyg": 0,
+    "past": 0,
+    "marks": 0,
+    "contra": 3,
+    "sec": 24,
+    "cost": 0.0838
+   },
+   "docgen-studio-protocol-with-rules": {
+    "words": 21460,
+    "hyg": 0,
+    "past": 0,
+    "marks": 5,
+    "contra": 6,
+    "sec": 37,
+    "cost": 0.1189
+   }
+  }
+ },
+ "Claude Sonnet 5.5": {
+  "documents": 5,
+  "mean_words": 21407,
+  "m11_words": 20483,
+  "reasoning": null,
+  "at_255": 0,
+  "section_calls": 44,
+  "hygiene": 2,
+  "ind_past_tense": 0,
+  "contradictions": 12,
+  "audit_issues": 32,
+  "input_issue_marks": 42,
+  "revisions_applied": "3/4",
+  "revisions_clean": "1/4",
+  "rev_notes": {
+   "rev-a": [
+    true,
+    true,
+    [],
+    [
+     "nonLatin 0 -> 1"
+    ],
+    null
+   ],
+   "rev-b": [
+    true,
+    true,
+    [],
+    [
+     "bleed 0 -> 1",
+     "integrity 0 -> 1",
+     "truncated 0 -> 1"
+    ],
+    null
+   ],
+   "rev-c": [
+    false,
+    true,
+    [],
+    [],
+    0.91
+   ],
+   "rev-d": [
+    true,
+    true,
+    [],
+    [],
+    null
+   ]
+  },
+  "doc_cost": 3.21,
+  "rev_cost": 0.374,
+  "mean_seconds": 164,
+  "per_doc": {
+   "docgen-ind-cmc-clean": {
+    "words": 17603,
+    "hyg": 0,
+    "past": 0,
+    "marks": 7,
+    "contra": 0,
+    "sec": 319,
+    "cost": 0.5599
+   },
+   "docgen-nda-clinical-clean": {
+    "words": 15044,
+    "hyg": 1,
+    "past": 0,
+    "marks": 8,
+    "contra": 2,
+    "sec": 112,
+    "cost": 0.5111
+   },
+   "docgen-studio-protocol-clean": {
+    "words": 26208,
+    "hyg": 0,
+    "past": 0,
+    "marks": 11,
+    "contra": 4,
+    "sec": 141,
+    "cost": 0.7641
+   },
+   "docgen-studio-protocol-ich-m11": {
+    "words": 20483,
+    "hyg": 0,
+    "past": 0,
+    "marks": 5,
+    "contra": 3,
+    "sec": 97,
+    "cost": 0.5796
+   },
+   "docgen-studio-protocol-with-rules": {
+    "words": 27695,
+    "hyg": 1,
+    "past": 0,
+    "marks": 11,
+    "contra": 3,
+    "sec": 149,
+    "cost": 0.7953
+   }
+  }
+ },
+ "temp spot check: Qwen low clean @ 0.2 (same 2 docs)": {
+  "documents": 2,
+  "mean_words": 10826,
+  "m11_words": 9732,
+  "reasoning": [
+   542,
+   2219.5,
+   5196
+  ],
+  "at_255": 0,
+  "section_calls": 18,
+  "hygiene": 7,
+  "ind_past_tense": 7,
+  "contradictions": 4,
+  "audit_issues": 15,
+  "input_issue_marks": 0,
+  "revisions_applied": "4/4",
+  "revisions_clean": "3/4",
+  "rev_notes": {
+   "rev-a": [
+    true,
+    true,
+    [],
+    [],
+    null
+   ],
+   "rev-b": [
+    true,
+    true,
+    [],
+    [],
+    null
+   ],
+   "rev-c": [
+    true,
+    true,
+    [],
+    [],
+    0.78
+   ],
+   "rev-d": [
+    true,
+    false,
+    [
+     "1 other criterion line(s) changed"
+    ],
+    [],
+    null
+   ]
+  },
+  "doc_cost": 0.161,
+  "rev_cost": 0.043,
+  "mean_seconds": 50,
+  "per_doc": {
+   "docgen-ind-cmc-clean": {
+    "words": 11920,
+    "hyg": 7,
+    "past": 7,
+    "marks": 0,
+    "contra": 1,
+    "sec": 75,
+    "cost": 0.0767
+   },
+   "docgen-studio-protocol-ich-m11": {
+    "words": 9732,
+    "hyg": 0,
+    "past": 0,
+    "marks": 0,
+    "contra": 3,
+    "sec": 24,
+    "cost": 0.0838
+   }
+  }
+ },
+ "temp spot check: Qwen low clean @ 0.6": {
+  "documents": 2,
+  "mean_words": 10578,
+  "m11_words": 10262,
+  "reasoning": [
+   844,
+   2665.5,
+   6147
+  ],
+  "at_255": 0,
+  "section_calls": 18,
+  "hygiene": 3,
+  "ind_past_tense": 3,
+  "contradictions": 0,
+  "audit_issues": 0,
+  "input_issue_marks": 1,
+  "revisions_applied": "0/0",
+  "revisions_clean": "0/0",
+  "rev_notes": {},
+  "doc_cost": 0.163,
+  "rev_cost": 0,
+  "mean_seconds": 41,
+  "per_doc": {
+   "docgen-ind-cmc-clean": {
+    "words": 10893,
+    "hyg": 3,
+    "past": 3,
+    "marks": 1,
+    "contra": null,
+    "sec": 63,
+    "cost": 0.0806
+   },
+   "docgen-studio-protocol-ich-m11": {
+    "words": 10262,
+    "hyg": 0,
+    "past": 0,
+    "marks": 0,
+    "contra": null,
+    "sec": 19,
+    "cost": 0.0822
+   }
+  }
+ }
+}

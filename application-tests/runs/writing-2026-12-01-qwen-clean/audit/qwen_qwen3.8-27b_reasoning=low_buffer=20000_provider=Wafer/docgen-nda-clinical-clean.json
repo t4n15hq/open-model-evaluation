@@ -1,0 +1,65 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+ "caseId": "docgen-nda-clinical-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 24173,
+ "costUsd": 0.0908,
+ "costEstimated": true,
+ "promptTokens": 16029,
+ "completionTokens": 2850,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    4
+   ],
+   "description": "Section 3.3.8 recommends baseline and periodic ECG monitoring during treatment, whereas Sections 4.2 and 4.5 state that no routine ECG monitoring is required at the proposed 15 mg dose.",
+   "evidence": [
+    "Electrocardiogram at baseline and periodically during treatment, with particular attention in patients with pre-existing cardiac risk factors",
+    "At 15 mg, QTcF change below 10 ms threshold; no ECG monitoring required at proposed dose",
+    "Thorough QT study at 15 mg is below the 10 ms threshold; no routine ECG monitoring required."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    5
+   ],
+   "description": "Sections 5.1 and 5.2 cross-reference each other for the pooled Phase 3 safety data, but neither section contains the pooled safety results (which are instead presented in Section 4.4).",
+   "evidence": [
+    "Safety data for CRN-301 are presented in pooled form with CRN-302 (Section 5.2).",
+    "Presented in pooled form with CRN-301 (Section 5.1)."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    4
+   ],
+   "description": "Section 4.5 asserts that CRN-710 does not have abuse potential warranting controlled distribution, which is not supported by the study inputs.",
+   "evidence": [
+    "The drug does not have abuse potential that would warrant controlled distribution."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    3
+   ],
+   "description": "Section 3.3.3 specifies negative results for three individual genotoxicity assays (Ames, in vitro mammalian cell, and in vivo micronucleus), whereas the inputs only state that genotoxicity was negative without naming the assays conducted.",
+   "evidence": [
+    "Ames bacterial reverse mutation assay: negative. In vitro mammalian cell assay (chromosome aberration or micronucleus): negative. In vivo micronucleus assay: negative."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 1,
+  "dropped_input": 0,
+  "unsupported_claim": 2,
+  "broken_reference": 1,
+  "projection_gap": 0
+ }
+}

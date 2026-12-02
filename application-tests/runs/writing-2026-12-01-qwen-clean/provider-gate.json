@@ -1,0 +1,26 @@
+{
+ "qwen_qwen3.8-27b_reasoning=low_buffer=20000_provider=Wafer": {
+  "section_calls": 43,
+  "revision_calls": 4,
+  "providers": {
+   "Wafer": 47
+  },
+  "reasoning_min": 400,
+  "reasoning_median": 2645,
+  "reasoning_max": 7775,
+  "at_255": 0,
+  "gate": true
+ },
+ "qwen_qwen3.8-27b_reasoning=low_buffer=20000_provider=Wafer_temp=0.6": {
+  "section_calls": 18,
+  "revision_calls": 0,
+  "providers": {
+   "Wafer": 18
+  },
+  "reasoning_min": 844,
+  "reasoning_median": 2665.5,
+  "reasoning_max": 6147,
+  "at_255": 0,
+  "gate": true
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer",
+ "caseId": "docgen-studio-protocol-with-rules",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 44031,
+ "costUsd": 0.2083,
+ "costEstimated": true,
+ "promptTokens": 41021,
+ "completionTokens": 5681,
+ "ok": true,
+ "issues": [
+  {
+   "category": "projection_gap",
+   "sections": [
+    1,
+    3,
+    5
+   ],
+   "description": "Sections 1 and 3 present the 25 mg starting dose (with Section 1 claiming it is supported by nonclinical data using a different HED calculation without a 10-fold safety factor) without the safety finding stated in Section 5 that 25 mg exceeds the maximum supported starting dose of 16.67 mg.",
+   "evidence": [
+    "The nonclinical data support the proposed starting dose of 25 mg, which is well below the HED derived from the most sensitive species.",
+    "Dose levels (KLM-519) | 25 mg, 50 mg, 100 mg, 200 mg (oral, once daily)",
+    "The maximum starting dose supported by the nonclinical data is therefore 16.67 mg."
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    4,
+    5,
+    7
+   ],
+   "description": "Section 4 requires hormonal contraception without a barrier or non-hormonal method and states that its interaction with KLM-519 is of low clinical concern, omitting the safety finding stated in Sections 5 and 7 that KLM-519 induces CYP3A4 and may reduce hormonal contraceptive efficacy.",
+   "evidence": [
+    "Hormonal contraception is exempted because it is required by inclusion criterion 4 and its interaction with KLM-519 is of low clinical concern",
+    "KLM-519 is a CYP3A4 inducer. Co-administration with hormonal contraceptives",
+    "potential effect on hormonal contraception efficacy (see Section 4 eligibility criteria)"
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Section 3 states the cohort stopping rule for severe adverse events as a percentage (≥50% of cohort subjects) without noting the safety finding in Section 7 that a percentage threshold is ambiguous and should be specified as an absolute number of participants.",
+   "evidence": [
+    "Severe (Grade 3) adverse event related to study drug | ≥50% of cohort subjects | Cohort | Pause escalation pending SARC review",
+    "A percentage threshold is operationally ambiguous when cohort size is not fixed or when subjects are enrolled sequentially."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "Section 3 defines the DLT evaluation window as first dose through Day 10, whereas Section 7 defines it as Day 1 through Day 14.",
+   "evidence": [
+    "The DLT evaluation window for each subject is from first dose through Day 10.",
+    "The DLT evaluation window is the 14-day dosing period (Day 1 through Day 14) of the first cycle."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    5,
+    6
+   ],
+   "description": "Sections 3 and 6 define the treatment epoch as Day -1 through Day 18, whereas Section 5 states that the treatment period is 21 days (Day 1 through Day 21).",
+   "evidence": [
+    "Treatment | Day −1 to Day 18",
+    "The treatment period is 21 days (Day 1 through Day 21).",
+    "subjects are admitted to the inpatient unit on Day -1 and remain in residence through Day 18."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    7,
+    8
+   ],
+   "description": "Sections 3 and 7 state that cohort escalation review occurs using data through Day 10, whereas Section 8 states that the DSMB reviews data to decide on proceeding to the next cohort after Day 31.",
+   "evidence": [
+    "Escalation to the next dose level is permitted only after the SARC has reviewed blinded safety, ECG, laboratory, and PK data through Day 10",
+    "After each dose-escalation cohort completes its observation period (Day 31), the DSMB will review all safety, PK, and laboratory data"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    5
+   ],
+   "description": "Section 4 excludes moderate CYP3A4 inhibitors, whereas Section 5 lists mild-to-moderate CYP3A4 inhibitors as permitted with caution.",
+   "evidence": [
+    "Use of strong or moderate CYP3A4 inhibitors or inducers",
+    "Mild-to-moderate CYP3A4 inhibitors (e.g., diltiazem, verapamil)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    10
+   ],
+   "description": "Section 5 specifies KLM-519 as a hard gelatin capsule, whereas Section 10 refers to tracking KLM-519 tablets.",
+   "evidence": [
+    "The formulation is a hard gelatin capsule in two strengths: 25 mg and 100 mg.",
+    "The eCRF will include a drug accountability module tracking all KLM-519 tablets dispensed, administered, and returned"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    9
+   ],
+   "description": "Section 9.3 states that written informed consent is obtained before any study-specific procedure, but later in the same section states that consent is obtained after all screening procedures have been completed.",
+   "evidence": [
+    "Written informed consent will be obtained from each subject before any study-specific procedure is performed",
+    "Consent will be obtained after all screening procedures that are part of the study have been completed and before any investigational product is administered."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    2
+   ],
+   "description": "Section 2 refers to the Statistical Considerations section as Section 10, but Statistical Considerations is Section 8 (Section 10 is Data Management & Study Oversight).",
+   "evidence": [
+    "The Statistical Considerations section (Section 10) uses the primary endpoint and the assumptions stated above for any statistical analyses"
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 6,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 1,
+  "projection_gap": 3
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "setup": "anthropic:claude-sonnet-5-5",
+ "caseId": "docgen-nda-clinical-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 26594,
+ "costUsd": 0.1419,
+ "costEstimated": true,
+ "promptTokens": 27375,
+ "completionTokens": 3984,
+ "ok": true,
+ "issues": [
+  {
+   "category": "broken_reference",
+   "sections": [
+    1
+   ],
+   "description": "Section 1.4 refers to 'Section 2.7.4' for safety details, but no Section 2.7.4 exists in this document; Section 2 ends at 2.4, and the Module 2.7.4 Integrated Safety Analysis is in Section 4.4.",
+   "evidence": [
+    "Efficacy and safety figures are from Sections 5 and 2.7.4; they are referenced here only as the basis for label statements.",
+    "Pooled Phase 3 safety population: CRN-710 n=580, placebo n=580 (details in Section 2.7.4)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    2
+   ],
+   "description": "The opening of Section 2 cites Section 2.1.9 for the registration batch number input issue, but Section 2.1.9 covers Drug Substance Stability; the registration batch number check is in Section 2.2.8.",
+   "evidence": [
+    "Two input issues are marked below: the proposed shelf life (Section 2.2.8) and the registration batch number (Section 2.1.9).",
+    "Input check on registration batch number: The inputs state that stability was run on three commercial-scale batches"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.1.2 claims the pooled safety population (580 per arm) is 20 fewer per arm than 600 randomized across the two studies combined, contradicting its own sum (300 + 280 = 580 per arm) and the consolidated open items (580 per arm randomized across both studies).",
+   "evidence": [
+    "which is 20 fewer per arm than the 600 randomized across the two studies combined (CRN-301 plus CRN-302: 300 + 280 = 580 per arm).",
+    "reconciliation of the pooled safety population (580 per arm) with the randomized population (580 per arm across both studies)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.1.5 states that none of the three most common AEs reaches 5% in the CRN-710 arm, directly contradicting the percentages immediately cited (7.1% for URTI and 5.0% for nausea) and the next sentence.",
+   "evidence": [
+    "By count, none of these reaches 5% in the CRN-710 arm (41/580 = 7.1%; 29/580 = 5.0%; 26/580 = 4.5%).",
+    "Upper respiratory tract infection (7.1% vs 5.7%) and nausea (5.0% vs 3.1%) meet or approximate the 5% reporting threshold"
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.2.5 cites '231 vs 260 events' as the pooled counts to be reconciled, which are numbers not present in the study inputs (the pooled TEAE counts are 331 vs 284).",
+   "evidence": [
+    "A study-by-study reconciliation of the pooled counts (231 vs 260 events, infections and the Pneumocystis jirovecii case by study) is requested"
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 2,
+  "dropped_input": 0,
+  "unsupported_claim": 1,
+  "broken_reference": 2,
+  "projection_gap": 0
+ }
+}

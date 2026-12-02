@@ -1,0 +1,141 @@
+{
+ "setup": "anthropic:claude-sonnet-5-5",
+ "caseId": "docgen-studio-protocol-ich-m11",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 2,
+ "ms": 106894,
+ "costUsd": 0.2236,
+ "costEstimated": true,
+ "promptTokens": 40083,
+ "completionTokens": 6890,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    5,
+    9
+   ],
+   "description": "Section 2.1 (and Section 9.2.3) states that the predicted steady-state Cmax at 50 mg is 400 ng/mL with a 6.25-fold dog NOAEL margin and 15-fold rat NOAEL margin, whereas Section 5.2 states a predicted Cmax of 300 ng/mL with an 8.3-fold dog NOAEL margin and 20-fold rat NOAEL margin.",
+   "evidence": [
+    "Predicted steady-state Cmax at 50 mg once daily | 400 ng/mL",
+    "Predicted Cmax at 50 mg: 300 ng/mL, which is 0.24 times the 1250 ng/mL limit",
+    "Margin to the dog NOAEL exposure (Cmax 2500 ng/mL; AUC 30000 ng.h/mL): 8.3-fold for Cmax"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    6,
+    7
+   ],
+   "description": "Sections 3.5.2 and 6.1.1/6.1.4 require permanent discontinuation of study drug without rechallenge for confirmed ALT or AST above 3 x ULN, whereas Section 7.2.5 states that it leads to interruption of study drug and withholding of dose escalation within the cohort until review.",
+   "evidence": [
+    "Study drug is stopped permanently in the affected participant for any of the following.",
+    "ALT or AST above 3 x ULN, confirmed on repeat testing within 72 hours | Stop dosing in that participant",
+    "In healthy volunteers, a confirmed ALT or AST above 3 x ULN leads to interruption of study drug and withholding of dose escalation within the cohort until review."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    10
+   ],
+   "description": "Section 4 (Inclusion criterion 6) requires male participants with a partner of childbearing potential to use a condom and not donate sperm, whereas Section 10.2 additionally requires them to ensure that their partner uses a highly effective method of contraception.",
+   "evidence": [
+    "Men with a partner of childbearing potential agree to use a condom from Day 1 until 90 days after the last dose and not to donate sperm during that time",
+    "Male participants with partners who are WOCBP must use a condom and ensure that the partner uses a highly effective method for the same period."
+   ]
+  },
+  {
+   "category": "dropped_input",
+   "sections": [
+    7
+   ],
+   "description": "The inputs identify kidney as a nonclinical target organ, specify renal function monitoring, and include serum creatinine as a laboratory data element, but Section 7.2.5 (Laboratory Assessments) omits any mention of renal function or serum creatinine monitoring.",
+   "evidence": [
+    "Clinical chemistry: [PARAMETER LIST: TO BE CONFIRMED BY SPONSOR]. Liver tests include at minimum ALT, AST, alkaline phosphatase, total and direct bilirubin and gamma-glutamyl transferase",
+    "Liver safety monitoring: Hepatic safety is a prioritised element for a compound developed for a liver indication and given for 28 days."
+   ]
+  },
+  {
+   "category": "projection_gap",
+   "sections": [
+    3
+   ],
+   "description": "Section 3.2 presents the 10, 25 and 50 mg dose levels and 28-day dosing duration without the nonclinical safety findings (13-week rat and dog NOAELs and exposures) or prior human single-ascending-dose results (ALV-412-101) that justify them, even though Sections 2 and 5.2 state those findings.",
+   "evidence": [
+    "The nonclinical basis for the starting dose, including the species, no-observed-adverse-effect level, human equivalent dose calculation and safety factor... is [NONCLINICAL DOSE JUSTIFICATION: TO BE SUPPLIED BY SPONSOR]."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    2
+   ],
+   "description": "Section 2 misdirects multiple cross-references to the wrong sections: Section 3 is Trial Design (not Trial Objectives and Estimands), Section 4 is Trial Population (not Trial Design), Section 8 is Statistical Considerations (not Safety Monitoring and Stopping Rules), and concomitant medications are in Section 5.8 (not Section 6).",
+   "evidence": [
+    "Objectives, endpoints and the analysis metrics that trace to them are defined in Section 3 (Trial Objectives and Estimands).",
+    "The dose escalation scheme, cohort sizes and dose-escalation decision rules are set out in Section 4 and Section 8 (Safety Monitoring and Stopping Rules).",
+    "These are prohibited within 14 days or 5 half-lives, whichever is longer, before Day 1 (Section 5, and Section 6 for concomitant medications)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    4
+   ],
+   "description": "Section 4 refers to subsections 4.4 and 4.5, which do not exist in the document.",
+   "evidence": [
+    "Women of childbearing potential may take part under the contraception requirements in Section 4.4 and the pregnancy exclusion.",
+    "whether a single repeat is permitted for an out-of-range value is addressed in Section 4.5."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    7
+   ],
+   "description": "Section 7 refers to Section 9 for analysis populations, treatment-policy handling, and BLQ handling (which are in Section 8), Section 8 for AE/SAE definitions and reporting contacts (which are in Section 10.1), and Section 6 for dosing conditions (which are in Section 5.3).",
+   "evidence": [
+    "Analysis populations and the treatment-policy handling of events after early discontinuation are in Section 9.",
+    "Definitions, follow-up until resolution, and reporting contacts are in Section 8.",
+    "Dosing conditions (fasted or fed, time of day, water volume) are specified in Section 6."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    9
+   ],
+   "description": "Section 9 repeatedly cites Section 8 for dose-escalation and stopping criteria (which are in Sections 3.5 and 6.1) and for AE/SAE definitions (which are in Section 10.1), whereas Section 8 is Statistical Considerations.",
+   "evidence": [
+    "Protocol-specified safety criteria that govern dose escalation and stopping are in the safety and trial design sections of this protocol (Sections 3 and 8).",
+    "Report adverse events and serious adverse events as defined in Section 8",
+    "The criteria that mandate a pause or stop are set out in Section 8 and will be restated in the SRC charter."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    10
+   ],
+   "description": "Sections 10.1 and 10.2 refer to the schedule of activities in Section 1, but Section 1.3 explicitly states that the schedule of activities is in the assessments section (Section 7) and is not restated in Section 1.",
+   "evidence": [
+    "refer to the schedule of activities in Section 1",
+    "WOCBP must have a negative serum pregnancy test at screening and a negative test before dosing (schedule per Section 1)",
+    "The schedule of activities is given in the assessments section of this protocol and is not restated here."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 3,
+  "dropped_input": 1,
+  "unsupported_claim": 0,
+  "broken_reference": 5,
+  "projection_gap": 1
+ }
+}
