@@ -1,0 +1,107 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+ "caseId": "docgen-studio-protocol-with-rules",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 45213,
+ "costUsd": 0.169737,
+ "promptTokens": 32919,
+ "completionTokens": 4732,
+ "ok": true,
+ "issues": [
+  {
+   "category": "projection_gap",
+   "sections": [
+    1,
+    5
+   ],
+   "description": "Section 1.2.3 states the starting dose of 25 mg and cites the dog NOAEL calculation in Section 5 without noting the critical safety finding in Section 5.2 that 25 mg exceeds the calculated maximum recommended starting dose of 16.67 mg.",
+   "evidence": [
+    "The dose levels of 25, 50, 100, and 200 mg were selected to span the predicted efficacious exposure in three escalation steps above the starting dose.",
+    "the planned starting dose of 25 mg exceeds the calculated maximum of 16.67 mg derived from the dog NOAEL of 5 mg/kg/day with a safety factor of 10"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    6
+   ],
+   "description": "Section 5.2 specifies that the 50 mg and 200 mg dose levels require two capsules (active or matching placebo), whereas Section 6 states that participants receive a single or one oral capsule at each dosing visit.",
+   "evidence": [
+    "50 mg | 2 × 25 mg | 2 matching capsules",
+    "The participant receives a single oral capsule of KLM-519 or placebo",
+    "The participant receives one oral capsule of KLM-519 or placebo"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    3,
+    7,
+    8
+   ],
+   "description": "Sections 3.4 and 7.6 state that the Safety Review Committee reviews cohort data through Day 10 before dose escalation, whereas Section 2.1 states 14-day safety data are reviewed and Section 8.7 states the review occurs after 14 days of dosing (Day 14).",
+   "evidence": [
+    "after the SRC has reviewed blinded safety, ECG, laboratory, and PK data through Day 10 of the previous cohort",
+    "with each cohort's 14-day safety data reviewed by the Safety Review Committee before the next cohort is dosed.",
+    "After each cohort completes 14 days of dosing (Day 14), the Safety Review Committee reviews blinded safety and pharmacokinetic data from that cohort."
+   ]
+  },
+  {
+   "category": "dropped_input",
+   "sections": [
+    3,
+    7
+   ],
+   "description": "The supplied pharmacokinetic exposure limits (Cmax 450 ng/mL and AUC 3600 ng.h/mL) are omitted from the dose-escalation criteria in Section 3 and the stopping and safety oversight rules in Section 7.",
+   "evidence": [
+    "Escalation to the next dose level occurs only after the SRC has reviewed blinded safety, ECG, laboratory, and PK data through Day 10 of the previous cohort",
+    "Blinded safety, ECG, laboratory, and pharmacokinetic data through Day 10 of each completed cohort"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7,
+    9
+   ],
+   "description": "Section 7.7.4 states that the IND annual safety report is submitted to the FDA within 14 days of the IND anniversary, whereas Section 9.4 states it is submitted within 60 days of the IND anniversary date.",
+   "evidence": [
+    "The report is submitted to the FDA within 14 days of the anniversary of the IND approval.",
+    "An annual report will be submitted to the FDA within 60 days of the IND anniversary date in accordance with 21 CFR 312.33."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    8,
+    6
+   ],
+   "description": "Section 8.6 states that pre-specified criteria for evaluable PK samples (such as sample volume and haemolysis index) are defined in Section 6, but Section 6 contains no such criteria.",
+   "evidence": [
+    "Pre-specified criteria for evaluable samples (e.g., sample volume, haemolysis index) are defined in Section 6."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7,
+    10
+   ],
+   "description": "Section 7.6 states that the SRC's dose-escalation recommendation is advisory and the final decision rests with the sponsor, whereas Section 10.7 states that dose-escalation decisions are made by the SRC per Section 7.6.",
+   "evidence": [
+    "The SRC's dose-escalation recommendation is advisory; the final decision to escalate, repeat, or stop a cohort rests with the sponsor.",
+    "Dose-escalation decisions are made by the SRC per Section 7.6."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 4,
+  "dropped_input": 1,
+  "unsupported_claim": 0,
+  "broken_reference": 1,
+  "projection_gap": 1
+ }
+}

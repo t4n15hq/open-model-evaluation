@@ -1,0 +1,45 @@
+{
+ "setup": "anthropic:claude-sonnet-5-5",
+ "caseId": "docgen-studio-protocol-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 34542,
+ "costUsd": 0.20199,
+ "promptTokens": 48740,
+ "completionTokens": 3718,
+ "ok": true,
+ "issues": [
+  {
+   "category": "broken_reference",
+   "sections": [
+    3,
+    10
+   ],
+   "description": "Section 3.4.4 states that SRC composition, charter, and meeting procedures are in Section 10, but Section 10.7.3 does not contain them and instead redirects the reader to Section 7.",
+   "evidence": [
+    "SRC composition, charter and meeting procedures are in Section 10.",
+    "The Safety Review Committee (SRC) reviews blinded safety data and makes dose-escalation and stopping decisions; its composition, meetings and decision rules are in Section 7."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    7
+   ],
+   "description": "Section 5.4 requires stopping dosing in a participant for any Grade 3 adverse event considered related to study drug, whereas Section 7.4 only triggers participant stopping for a Grade 4 related adverse event or a persistent Grade 3 or higher adverse event that fails to resolve.",
+   "evidence": [
+    "Grade 3 AE considered related to study drug | Meets the DLT definition. Stop dosing in that participant, manage clinically, follow to resolution, and report per Section 7.",
+    "Severe or life-threatening related AE | Grade 4 AE considered related to study drug | Stop dosing in that participant",
+    "Persistent severe AE | Any Grade 3 or higher AE not resolving to Grade 1 or baseline within [SPONSOR TO SUPPLY: number] weeks | Stop dosing in that participant"
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 1,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 1,
+  "projection_gap": 0
+ }
+}

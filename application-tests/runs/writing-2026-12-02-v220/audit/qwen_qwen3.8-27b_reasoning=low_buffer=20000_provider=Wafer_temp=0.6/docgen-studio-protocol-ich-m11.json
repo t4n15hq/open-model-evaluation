@@ -1,0 +1,110 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+ "caseId": "docgen-studio-protocol-ich-m11",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 42800,
+ "costUsd": 0.148857,
+ "promptTokens": 25529,
+ "completionTokens": 4818,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    3
+   ],
+   "description": "Section 1.2 states that the 21-day interval between cohorts separates the start of dosing in successive cohorts, whereas Section 3.1 states it is between the last dose of one cohort and the first dose of the next cohort.",
+   "evidence": [
+    "A 21-day interval separates the start of dosing in successive cohorts.",
+    "The interval between the last dose of one cohort and the first dose of the next cohort will be 21 days."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    3,
+    5
+   ],
+   "description": "Section 3.2 states a steady-state accumulation factor of 2 with predicted 50 mg exposures of 600 ng/mL (Cmax) and 9000 ng·h/mL (AUC), whereas Sections 2.2.3 and 5.2 state an accumulation factor of 1.33 with predicted exposures of 400 ng/mL (Cmax) and 6000 ng·h/mL (AUC).",
+   "evidence": [
+    "accumulation factor of 2, based on a half-life of 12 hours and a 24-hour dosing interval), the predicted exposures at 50 mg once daily are approximately 600 ng/mL (C_max) and 9000 ng·h/mL (AUC)",
+    "predicted steady-state C_max of approximately 400 ng/mL and AUC_τ of approximately 6000 ng·h/mL at 50 mg.",
+    "The predicted steady-state Cmax at 50 mg (400 ng/mL) is approximately one sixth of the Cmax at the dog NOAEL (2500 ng/mL)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    3
+   ],
+   "description": "Section 1.1 states that 10 weeks (Day -28 to Day 42) is the planned per-participant duration, whereas Section 3.1 states that 10 weeks is the overall study duration from the first participant's first dose to the last participant's end-of-study visit.",
+   "evidence": [
+    "The planned duration of participation is 10 weeks (Day -28 to Day 42).",
+    "The overall study duration is planned at 10 weeks from the first participant's first dose to the last participant's end-of-study visit."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7
+   ],
+   "description": "Section 7.2.6 states that the urine drug/alcohol screen and serum pregnancy test are performed at Screening only, which contradicts the Schedule of Activities table and Section 7.2.7 (which also schedule them on Day -1, and serum pregnancy testing on Day 42).",
+   "evidence": [
+    "The following tests will be performed at Screening only:",
+    "Urine drug screen and urine alcohol screen.",
+    "A serum pregnancy test will be performed at Screening, Day −1, and Day 42 in all female participants of childbearing potential"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7
+   ],
+   "description": "Section 7.2.3 states that vital signs are measured at every visit from Day -1 through Day 42, contradicting the Schedule of Activities table in Section 7, which also schedules vital signs at Screening.",
+   "evidence": [
+    "Vital signs (blood pressure, heart rate, respiratory rate, and body temperature) will be measured at every visit from Day −1 through Day 42."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.2 claims the predicted free steady-state Cmax at 50 mg is 0.0001 µM (more than 300,000-fold below the 30 µM hERG IC50), which is not supported by the inputs (400 ng/mL, molecular weight 400, 90% plasma protein binding yield a free Cmax of 0.1 µM, 300-fold below the IC50).",
+   "evidence": [
+    "the predicted free C_max at steady state (50 mg) is approximately 0.0001 µM, a ratio of more than 300 000-fold below the IC_50."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    7
+   ],
+   "description": "Section 7.2.7 refers to Section 4 for the definition of women of childbearing potential, but Section 4 does not define the term; the definition is in Section 10.2.1.",
+   "evidence": [
+    "A serum pregnancy test will be performed at Screening, Day −1, and Day 42 in all female participants of childbearing potential (see Section 4 for the definition)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    9
+   ],
+   "description": "Section 9.2 refers to Section 6 for deciding dose escalation based on 14 days of safety data per cohort, but Section 6 only covers discontinuation and withdrawal and does not contain the 14-day dose-escalation rule.",
+   "evidence": [
+    "Dose escalation will be decided on the basis of 14 days of safety data per cohort, as described in Section 6."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 5,
+  "dropped_input": 0,
+  "unsupported_claim": 1,
+  "broken_reference": 2,
+  "projection_gap": 0
+ }
+}

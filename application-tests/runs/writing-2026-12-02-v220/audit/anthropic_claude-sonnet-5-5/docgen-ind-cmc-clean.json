@@ -1,0 +1,56 @@
+{
+ "setup": "anthropic:claude-sonnet-5-5",
+ "caseId": "docgen-ind-cmc-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 29499,
+ "costUsd": 0.139812,
+ "promptTokens": 29124,
+ "completionTokens": 3496,
+ "ok": true,
+ "issues": [
+  {
+   "category": "broken_reference",
+   "sections": [
+    3,
+    2
+   ],
+   "description": "Section 3.3.1 states that the assignment of individual excipients to the intragranular and extragranular phases is given in Section 2, but Section 2.3.2 does not provide this assignment and marks it for the sponsor to supply.",
+   "evidence": [
+    "The assignment of individual excipients to the intragranular and extragranular phases is given in Section 2",
+    "[SPONSOR TO SUPPLY: which excipients are intragranular and their quantities]"
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    3,
+    2
+   ],
+   "description": "Section 3.4.1 states that compendial grades and suppliers of excipients are listed in Section 2, but Section 2.1 does not list them and marks them for the sponsor to supply.",
+   "evidence": [
+    "All excipients are compendial (USP/NF); compendial grades and suppliers are listed in Section 2.",
+    "[SPONSOR TO SUPPLY: excipient suppliers, grades and certificates of analysis]"
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    4,
+    3
+   ],
+   "description": "Section 4.1.3 states that the synthesis route and any metal catalysts are described in Section 3, but Section 3 defers drug substance details to Section 1 and does not describe the synthesis route or any metal catalysts.",
+   "evidence": [
+    "The synthesis route and any metal catalysts are described in Section 3.",
+    "The drug substance, its specification, and batch results are described in Section 1 and are not repeated here."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 0,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 3,
+  "projection_gap": 0
+ }
+}

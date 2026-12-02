@@ -1,0 +1,42 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=medium@buffer=20000@provider=Wafer@temp=0.6",
+ "caseId": "docgen-nda-clinical-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 41024,
+ "costUsd": 0.126945,
+ "promptTokens": 18565,
+ "completionTokens": 4750,
+ "ok": true,
+ "issues": [
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    4
+   ],
+   "description": "Section 4.1.3 states that no dose adjustment is required for moderate CYP3A4 inhibitors, but the study inputs only provide clinical DDI results for ketoconazole (a strong CYP3A4 inhibitor) and rifampin (a strong CYP3A4 inducer) and contain no data or dosing recommendation for moderate inhibitors.",
+   "evidence": [
+    "No dose adjustment required for moderate inhibitors; caution with strong inhibitors"
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    4
+   ],
+   "description": "Sections 4.1.5 and 4.2.4 claim that a Phase II dose-ranging study identified 15 mg as providing maximal efficacy with an acceptable safety margin and that the 15 mg dose was agreed with the FDA and supported by Phase II dose-response data and PK/PD modelling, none of which are present in the study inputs.",
+   "evidence": [
+    "A Phase II dose-ranging study [SPONSOR TO SUPPLY: Phase II study number(s), doses tested, and efficacy/safety results at each dose] that identified 15 mg as the dose providing maximal efficacy",
+    "The 15 mg once-daily dose was agreed with the FDA following",
+    "The dose was supported by Phase II dose-response data, PK/PD modelling, the TQT safety boundary, and nonclinical exposure margins (Section 4.1.5)."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 0,
+  "dropped_input": 0,
+  "unsupported_claim": 2,
+  "broken_reference": 0,
+  "projection_gap": 0
+ }
+}

@@ -11,6 +11,14 @@ const TRUNCATION_MARKER = /\[Section truncated at the token limit/;
 const INPUT_ISSUE = /^\s*INPUT ISSUE REQUIRES SPONSOR DECISION\b/;
 const CITATION = /^\s*CITATION REQUIRES VERIFICATION\b/;
 
+// The four open-item marks main asks for since 2.2.0 (prompts/documentPromptPack.js
+// OPEN_ITEM_HEADS), told apart by the words that open the mark (W11).
+const TIER_HEADS = Object.freeze([
+  ['inputIssue', /^\s*INPUT\s+ISSUE\s+REQUIRES\s+SPONSOR\s+DECISION\b/i],
+  ['sponsorSupply', /^\s*(?:SPONSOR\s+TO\s+SUPPLY|DATA\s+NOT\s+SUPPLIED)\b/i],
+  ['proposed', /^\s*PROPOSED\s*[–—-]\s*confirm\b/i],
+  ['citation', /^\s*CITATION\s+REQUIRES\s+VERIFICATION\b/i],
+]);
 const collapse = (text) => String(text).replace(/\s+/g, ' ').trim();
 const linesOf = (text) => String(text).split('\n');
 const sentencesOf = (line) => line.split(/(?<=[.;!?])\s+(?=[A-Z0-9"“(\[*\-•])/).map((s) => s.trim()).filter(Boolean);
@@ -269,6 +277,19 @@ const DUPLICATE_WORDS = 60;
 const DUPLICATE_SIMILARITY = 0.6;
 
 /** Per-section writing statistics. */
+/** Open-item marks by type; "other" is any other bracketed placeholder with words in it. */
+const openItemTiers = (text) => {
+  const t = String(text || '');
+  const out = { inputIssue: 0, sponsorSupply: 0, proposed: 0, citation: 0, other: 0 };
+  for (const [s, e] of bracketSpans(t)) {
+    const inner = t.slice(s + 1, e - 1);
+    if (t[e] === '(' || !/[A-Za-z]/.test(inner)) continue;
+    const tier = TIER_HEADS.find(([, re]) => re.test(inner));
+    out[tier ? tier[0] : 'other'] += 1;
+  }
+  return out;
+};
+
 const sectionStats = (content, { given = '', verified = [] } = {}) => {
   const text = String(content || '');
   const lines = linesOf(text);
@@ -284,6 +305,7 @@ const sectionStats = (content, { given = '', verified = [] } = {}) => {
     headings,
     placeholders,
     inputIssues: inputIssueMarks(text).length,
+    openItems: openItemTiers(text),
     citationMarks: spans.filter((b) => CITATION.test(b.inner)).length,
     unverifiedCitations: citations.unverified.length,
     unverified: citations.unverified,
@@ -321,8 +343,8 @@ const documentChecks = (sections, { sectionCount = sections.length, given = '', 
     brokenReferences,
     duplicates,
     stats,
-    totals: { words: sum('words'), tables: sum('tables'), headings: sum('headings'), placeholders: sum('placeholders'), inputIssues: sum('inputIssues'), citationMarks: sum('citationMarks'), unverifiedCitations: sum('unverifiedCitations'), nonLatin: stats.some((s) => s.nonLatin), leakedReasoning: stats.some((s) => s.leakedReasoning), preamble: stats.some((s) => s.preamble), truncated: stats.filter((s) => s.truncated).length },
+    totals: { openItems: Object.fromEntries(['inputIssue', 'sponsorSupply', 'proposed', 'citation', 'other'].map((k) => [k, stats.reduce((a, x) => a + x.openItems[k], 0)])), words: sum('words'), tables: sum('tables'), headings: sum('headings'), placeholders: sum('placeholders'), inputIssues: sum('inputIssues'), citationMarks: sum('citationMarks'), unverifiedCitations: sum('unverifiedCitations'), nonLatin: stats.some((s) => s.nonLatin), leakedReasoning: stats.some((s) => s.leakedReasoning), preamble: stats.some((s) => s.preamble), truncated: stats.filter((s) => s.truncated).length },
   };
 };
 
-module.exports = { fixedTableFidelity, pastTenseFabrication, domainBleed, entityIntegrity, documentChecks, sectionStats, sectionReferences, withoutBrackets, sentencesIn };
+module.exports = { fixedTableFidelity, pastTenseFabrication, domainBleed, entityIntegrity, documentChecks, sectionStats, sectionReferences, withoutBrackets, sentencesIn, openItemTiers };

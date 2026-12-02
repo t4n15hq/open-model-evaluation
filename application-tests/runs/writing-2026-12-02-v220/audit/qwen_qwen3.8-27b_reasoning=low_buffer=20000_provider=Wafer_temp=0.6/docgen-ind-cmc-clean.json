@@ -1,0 +1,79 @@
+{
+ "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+ "caseId": "docgen-ind-cmc-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 25033,
+ "costUsd": 0.092169,
+ "promptTokens": 16898,
+ "completionTokens": 2765,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    4
+   ],
+   "description": "Section 1.4 classifies residual ethanol as an ICH Q3C Class 2 solvent, whereas Sections 4.1 and 4.5.1 classify ethanol as an ICH Q3C Class 1 solvent.",
+   "evidence": [
+    "The residual ethanol limit of 5000 ppm is consistent with the Class 2 solvent limit in ICH Q3C",
+    "USP <467> headspace method; ethanol as Class 1 solvent per ICH Q3C",
+    "ICH Q3C Class 1 solvent limit (5000 ppm)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    4,
+    5
+   ],
+   "description": "Section 4.4.2 states the drug product dissolution specification at 30 minutes as 'NMT 80%', contradicting the 'NLT 80%' (Q = 80%) specification in Sections 2.4, 4.5.2, and 5.4.",
+   "evidence": [
+    "| Dissolution at 30 min | NMT 80% | 93% | 95% | 91% |",
+    "| Dissolution | USP Apparatus 2, 50 rpm, 900 mL 0.1 N HCl, 37 °C | NLT 80% (Q) at 30 minutes |",
+    "| Dissolution at 30 min (%) | 92 | 94 | 90 | NLT 80 |"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    4
+   ],
+   "description": "Section 2.4 cites USP <921> for Karl Fischer water content testing of the drug product, whereas Sections 4.1 and 4.2 cite USP <643>.",
+   "evidence": [
+    "| Water content | Karl Fischer (USP <921>) | NMT 3.0% |",
+    "| Water content | Karl Fischer titration | KF coulometric or volumetric titrator | USP <643> |"
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    7
+   ],
+   "description": "Section 7.2 states that placebo tablets of identical appearance and dimensions are used to maintain a study blind, which is not supported by the study inputs.",
+   "evidence": [
+    "Both the BRX-208 tablets and the placebo tablets are white, round, film-coated tablets of identical dimensions and appearance, so that the study blind is maintained at the tablet level."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    8
+   ],
+   "description": "Section 8.3 states that no adverse findings were observed in dogs above the NOAEL of 20 mg/kg/day, which is not supported by the study inputs.",
+   "evidence": [
+    "No adverse findings were observed in dogs above the NOAEL of 20 mg/kg/day."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 3,
+  "dropped_input": 0,
+  "unsupported_claim": 2,
+  "broken_reference": 0,
+  "projection_gap": 0
+ }
+}

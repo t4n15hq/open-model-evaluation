@@ -28,6 +28,7 @@ or client data.
 | The same cases on the application's reworked prompts | [`docs/11-reworked-prompts.md`](docs/11-reworked-prompts.md) |
 | Rule findings routed to sections, three harder cases, and the go/no-go on fine-tuning | [`docs/12-routed-findings-and-hard-cases.md`](docs/12-routed-findings-and-hard-cases.md) |
 | Whole documents through Studio: writing checks, a consistency audit and a blind review packet | [`docs/13-studio-document-generation-writing-eval.md`](docs/13-studio-document-generation-writing-eval.md) |
+| The same whole documents after the application's pipeline fixes (`2.2.0`), before against after | [`docs/14-post-fix-v220-writing-eval.md`](docs/14-post-fix-v220-writing-eval.md) |
 | The whole working conversation | [`discussion/transcript.md`](discussion/transcript.md) |
 
 ## Baseline results
@@ -129,6 +130,20 @@ from the pipeline and hit every writer: sections never see each other, some temp
 the study, and revisions are blind to the study definition. Fine-tuning stays no-go; a blind A/B
 packet is ready for a human reviewer. See
 [`docs/13-studio-document-generation-writing-eval.md`](docs/13-studio-document-generation-writing-eval.md).
+
+**After the application's pipeline fixes (`document-generation@2.2.0`), the same documents were
+written again:**
+
+| Setup | Contradictions, before → after | All audit issues | Hygiene defects | Revisions applied with nothing else broken | Cost per document |
+|---|---|---|---|---|---|
+| Claude Sonnet 5.5 | 12 → 7 | 32 → 17 | 2 → 1 | 1/4 → 3/4 | $0.62 |
+| Claude Haiku 5.5 | 9 → 18 | 27 → 30 | 1 → 1 | 1/4 → 1/4 | $0.03 |
+| Qwen 3.8 27B, reasoning low | 18 → 17 | 40 → 27 | 8 → 1 | 3/4 → 4/4 | $0.12 |
+
+The structural contradictions and the invented "was performed" claims are gone, and every writer
+now flags the contraception fault. Sonnet stays the bar. Qwen low is a candidate for Haiku's role
+pending the blind review, and medium reasoning did not help. Fine-tuning is still no-go. See
+[`docs/14-post-fix-v220-writing-eval.md`](docs/14-post-fix-v220-writing-eval.md).
 
 ## What a trained model has to do better
 

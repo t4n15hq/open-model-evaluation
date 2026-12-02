@@ -1,0 +1,42 @@
+{
+ "setup": "anthropic:claude-sonnet-5-5",
+ "caseId": "docgen-nda-clinical-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 32213,
+ "costUsd": 0.121521,
+ "promptTokens": 23142,
+ "completionTokens": 3473,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    4
+   ],
+   "description": "Section 4.4.2 states that upper respiratory tract infection, nausea, and headache were each below the 5% incidence level, contradicting both the percentages immediately following in the same sentence and Section 1.4.8, which states that nausea (5.0%) and upper respiratory tract infection (7.1%) meet the 5% criterion.",
+   "evidence": [
+    "nausea (5.0% vs 3.1%, ratio 1.6) and upper respiratory tract infection (7.1% vs 5.7%) meet the 5% criterion only, and headache is below 5%.",
+    "each below the 5% incidence level (41/580 = 7.1% and 33/580 = 5.7% for upper respiratory tract infection; nausea 5.0% vs 3.1%; headache 4.5% vs 3.8%)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.5.2 cites Section 2 for the nonclinical hERG IC50 and dog telemetry QTc prolongation findings, but Section 2 is the Overall Summary of Quality; those nonclinical findings are in Section 3 (Section 3.1.3).",
+   "evidence": [
+    "Supporting nonclinical findings are the hERG half-maximal inhibitory concentration (IC50) of 2.1 µM and dose-dependent QTc prolongation in telemetered dogs at 10 mg/kg and above (Section 2)."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 1,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 1,
+  "projection_gap": 0
+ }
+}

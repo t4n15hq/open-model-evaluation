@@ -72,8 +72,8 @@ if (command === 'generate') {
       const file = path.join(out, 'revisions', slug(spec.label), `${rev.id}.json`);
       if (fs.existsSync(file)) continue;
       tasks.push(async () => {
-        const result = await runner.runRevision(suite, rev, base.sections, { execute });
-        write(file, { setup: spec.label, revisionId: rev.id, sectionNumber: rev.sectionNumber, instruction: rev.instruction, before: base.sections[rev.sectionNumber - 1].content, ...result });
+        const result = await runner.runRevision(suite, rev, base, { execute }, byId[suite.baseCase]);
+        write(file, { setup: spec.label, revisionId: rev.id, sectionNumber: rev.sectionNumber, instruction: rev.instruction, before: runner.sectionByNumber(runner.laidOut(base), rev.sectionNumber).content, ...result });
         console.log(`${spec.label}  ${rev.id}: ${result.failed ? `FAILED ${result.failure}` : `${result.content.split(/\s+/).length} words`}`);
       });
     }
@@ -88,7 +88,8 @@ if (command === 'generate') {
       const doc = read(path.join(docsDir, setup, f));
       const c = byId[doc.caseId];
       const w = c.writing;
-      const sectionCount = generation.sectionsFor(c.docType, c.templateId).length;
+      // Back matter is numbered on from the body (a protocol's References is Section 11).
+      const sectionCount = generation.sectionsFor(c.docType, c.templateId).length + (doc.backMatter || []).length;
       const given = Object.values(doc.requestText || {}).join('\n') || JSON.stringify(c.parameters);
       const vocabulary = `${JSON.stringify(c.parameters)} ${JSON.stringify(c.definition || {})}`;
       const whole = documentChecks(doc, c, sectionCount, given, verified);
@@ -100,11 +101,11 @@ if (command === 'generate') {
         integrity: W.entityIntegrity(s.content, { drugCode: w.drugCode, allowedIds: w.allowedIds || [], vocabulary }).hits,
       }));
       const blocks = runner.fixedBlocksFor(c);
-      const fixed = Object.entries(blocks).map(([n, b]) => ({ section: Number(n), kind: b.kind, ...W.fixedTableFidelity(doc.sections[Number(n) - 1]?.content || '', b.text) }));
+      const fixed = Object.entries(blocks).map(([n, b]) => ({ section: Number(n), kind: b.kind, ...W.fixedTableFidelity(runner.sectionByNumber(doc.sections, Number(n))?.content || '', b.text) }));
       const calls = doc.calls || [];
       report.documents.push({
         setup: doc.setup, caseId: doc.caseId, docType: c.docType, templateId: c.templateId || null,
-        sections: doc.sections.length, failedSections: doc.sections.filter((s) => s.failed).length,
+        sections: doc.sections.length, frontMatter: (doc.frontMatter || []).map((x) => x.title), backMatter: (doc.backMatter || []).map((x) => x.title), failedSections: doc.sections.filter((s) => s.failed).length,
         wallSeconds: Math.round((doc.wallMs || 0) / 1000), sumCallSeconds: Math.round(calls.reduce((a, x) => a + (x.latencyMs || 0), 0) / 1000),
         costUsd: Number(calls.reduce((a, x) => a + (x.costUsd || 0), 0).toFixed(4)), costEstimated: calls.some((x) => x.costEstimated),
         completionTokens: calls.reduce((a, x) => a + (x.completionTokens || 0), 0), reasoningTokens: calls.reduce((a, x) => a + (x.reasoningTokens || 0), 0),

@@ -57,10 +57,11 @@
 //      b. fail an allowed code, or a code with another prefix (a CYP enzyme,
 //         CTCAE, an ICH guideline number);
 //      c. miss a garbled placeholder word ("CONFONSORED");
-//      d. miss a mark broken mid-word across a paragraph break (seen live:
-//         the continuation of a cut-off section is joined with a blank line,
-//         "[INPUT ISSU" and "which s" left in the text), or a bracket never
-//         closed;
+//      d. miss a mark broken mid-word across a paragraph break (seen live on
+//         2.0.1, whose continuation was joined with a forced blank line,
+//         "[INPUT ISSU" and "which s" left in the text; main joins at a
+//         boundary since 2.2.0, and the checker must still catch one), or a
+//         bracket never closed;
 //      e. fail a mark that runs over several paragraphs and closes.
 //  W5. Whole-document checks. The checker can:
 //      a. miss a reference to a section the document does not have ("Section
@@ -438,9 +439,9 @@ check('W9d: a revision cut off at the token limit, or left with working and a no
 //        application, the whole definition is not put in its place, the gate is not open, or the template
 //        is not passed;
 //     d. a section run (the IND, sections 1 to 8) is not given the previous sections' titles and summaries
-//        a document run would give;
-//     e. a revision input is not one the application accepts, or carries more than Studio sends (the
-//        definition, the fixed block marked as such);
+//        a document run would give (since 2.2.0 a summary is the section's own first sentences);
+//     e. a revision input is not one the application accepts, or differs from what Studio sends (since
+//        2.2.0: the definition revision and, for a protocol, its template);
 //     f. a whole-document run does not return every section with its rendered block in place.
 const runner = (await import('../evals/model-quality/lib/writingRun.js')).default;
 const writingCases = runner.loadWritingCases();
@@ -475,17 +476,19 @@ await checkAsync('W7d: a section run is given the previous sections a document r
   assert.equal(doc.sections.length, 8);
   assert.equal(s.requests.length, 8);
   const last = s.requests[7].messages[1].content;
-  assert.ok(/PREVIOUS SECTIONS CONTEXT/.test(last) && /DRUG SUBSTANCE: Section 1 focuses on/.test(last) && /ENVIRONMENTAL ASSESSMENT/.test(last), last.slice(-600));
+  assert.ok(/PREVIOUS SECTIONS CONTEXT/.test(last) && /DRUG SUBSTANCE: Prose for request 1\./.test(last) && /ENVIRONMENTAL ASSESSMENT: Prose for request 6\./.test(last), last.slice(-600));
+  assert.ok(!/focuses on/.test(last), 'the summary is the written section, not its template');
   assert.ok(!/PREVIOUS SECTIONS CONTEXT/.test(s.requests[0].messages[1].content));
 });
 check('W7e: a revision input is what Studio sends, and the application accepts it', () => {
   const sections = Array.from({ length: 10 }, (_, i) => ({ title: `S${i + 1}`, content: `Text ${i + 1}.`, summary: `Section ${i + 1} focuses on x` }));
-  const input = runner.revisionInputFor(byId['docgen-revision-suite'], byId['docgen-revision-suite'].revisions[3], sections);
+  const suite = byId['docgen-revision-suite'];
+  const input = runner.revisionInputFor(suite, suite.revisions[3], sections, byId[suite.baseCase]);
   assert.equal(input.sectionNumber, 4);
   assert.equal(input.currentSection.content, 'Text 4.');
   assert.equal(input.previousSections.length, 9);
   assert.deepEqual(Object.keys(input.previousSections[0]).sort(), ['summary', 'title']);
-  assert.equal(input.definition, undefined);
+  assert.equal(typeof input.definition, 'object');
 });
 await checkAsync('W7f: a whole-document run returns every section with its rendered block in place', async () => {
   const s = standIn();
@@ -495,6 +498,106 @@ await checkAsync('W7f: a whole-document run returns every section with its rende
   assert.deepEqual(Object.keys(blocks).map(Number).sort((a, b) => a - b), [2, 4, 6]);
   for (const [n, block] of Object.entries(blocks)) assert.equal(fixedTableFidelity(doc.sections[n - 1].content, block.text).outcome, 'pass', `section ${n}`);
   assert.deepEqual(Object.keys(runner.fixedBlocksFor(byId['docgen-studio-protocol-ich-m11'])).map(Number).sort((a, b) => a - b), [1, 4, 7]);
+});
+
+
+// W10. Main 2.2.0 (Studio generation audit, Parts 1 to 3). The runner and the checks can:
+//     a. read a section by its place in the list, so a protocol stored with its front matter (title page,
+//        signature page, synopsis, list of abbreviations) puts Section 4's eligibility check on the list of
+//        abbreviations, and back matter (references, appendices, numbered on from the body) is not found;
+//     b. send a refinement without what Studio sends since 2.2.0 (the definition revision, the protocol's
+//        template), or with the section and the other sections read by place, so the refinement is still
+//        blind to the study and its fixed block;
+//     c. drop the front and back matter the document job now returns beside the body;
+//     d. send a refinement that application does not give the study spine and the fixed-block rule.
+const generation = (await import('../services/documentGeneration.js')).default;
+const outlineDoc = () => {
+  const body = generation.sectionsFor('protocol', 'app-protocol').map((d, i) => ({ number: i + 1, title: d.title, content: `Body ${i + 1}.`, summary: `Summary ${i + 1}.` }));
+  const front = ['TITLE PAGE', 'SIGNATURE PAGE', 'PROTOCOL SYNOPSIS', 'LIST OF ABBREVIATIONS'].map((title) => ({ title, content: `${title} text.` }));
+  const back = ['REFERENCES', 'APPENDICES'].map((title) => ({ title, content: `${title} text.` }));
+  return { body, front, back };
+};
+check('W10a: a section is found by its number in the outline, with front and back matter in the list', () => {
+  const { body, front, back } = outlineDoc();
+  const laidOut = [...front, ...body, ...back];
+  assert.equal(runner.sectionByNumber(laidOut, 4).title, 'STUDY POPULATION & ELIGIBILITY');
+  assert.equal(laidOut[3].title, 'LIST OF ABBREVIATIONS', 'reading by place would land on the abbreviations');
+  assert.equal(runner.sectionByNumber(laidOut, 11).title, 'REFERENCES');
+  assert.equal(runner.sectionByNumber(body, 4), body[3], 'without matter, the number is the place');
+  assert.equal(runner.sectionByNumber(laidOut, 13), null);
+  const block = runner.fixedBlocksFor(byId['docgen-studio-protocol-clean'])[4].text;
+  const withBlock = laidOut.map((s) => (s.title === 'STUDY POPULATION & ELIGIBILITY' ? { ...s, content: `${block}\n\nRationale.` } : s));
+  assert.equal(fixedTableFidelity(runner.sectionByNumber(withBlock, 4).content, block).outcome, 'pass');
+  assert.equal(fixedTableFidelity(withBlock[3].content, block).outcome, 'fail');
+});
+check('W10b: a refinement carries the definition revision and template, and the section and the others by outline', () => {
+  const { body, front, back } = outlineDoc();
+  const suite = byId['docgen-revision-suite'];
+  const base = byId[suite.baseCase];
+  const input = runner.revisionInputFor(suite, suite.revisions[3], { sections: body, frontMatter: front, backMatter: back }, base);
+  assert.equal(input.sectionNumber, 4);
+  assert.deepEqual(input.currentSection, { title: 'STUDY POPULATION & ELIGIBILITY', content: 'Body 4.' });
+  assert.equal(input.previousSections.length, 15);
+  assert.ok(input.previousSections.some((p) => p.title === 'TITLE PAGE') && input.previousSections.some((p) => p.title === 'REFERENCES'));
+  assert.ok(!input.previousSections.some((p) => p.title === 'STUDY POPULATION & ELIGIBILITY'));
+  assert.deepEqual(input.definition, base.definition, 'the worker puts the whole definition in place of the reference');
+  assert.ok(input.definitionRef && input.definitionRef.revisionId);
+  assert.equal(input.templateId, base.templateId);
+  assert.equal(input.sponsorConfidential, true);
+  const noDefinition = runner.revisionInputFor(suite, suite.revisions[0], body, { ...base, definition: undefined, templateId: undefined });
+  assert.equal(noDefinition.definition, undefined);
+  assert.equal(noDefinition.templateId, undefined);
+});
+await checkAsync('W10c: a protocol run keeps the front and back matter the job returns beside its numbered body', async () => {
+  const s = standIn();
+  const doc = await runner.runWritingDocument(byId['docgen-studio-protocol-clean'], { execute: s.execute });
+  assert.deepEqual(doc.sections.map((x) => x.number), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.deepEqual(doc.frontMatter.map((x) => x.title), ['TITLE PAGE', 'SIGNATURE PAGE', 'PROTOCOL SYNOPSIS', 'LIST OF ABBREVIATIONS']);
+  assert.ok(doc.backMatter.some((x) => x.title === 'REFERENCES'));
+  const m11 = await runner.runWritingDocument(byId['docgen-studio-protocol-ich-m11'], { execute: standIn().execute });
+  assert.equal((m11.frontMatter || []).length, 0);
+  assert.equal(m11.sections[9].title, 'APPENDICES');
+});
+await checkAsync('W10d: The application gives a refinement the study spine and the fixed-block rule', async () => {
+  const s = standIn();
+  const suite = byId['docgen-revision-suite'];
+  const base = byId[suite.baseCase];
+  const doc = await runner.runWritingDocument(base, { execute: standIn().execute });
+  const result = await runner.runRevision(suite, suite.revisions[3], doc, { execute: s.execute }, base);
+  assert.ok(!result.failed, result.failure);
+  const sent = s.requests[0].messages.map((m) => m.content).join('\n');
+  assert.ok(/STUDY SPINE/.test(sent), 'the spine reaches the refinement');
+  assert.ok(/FIXED BLOCK RULE/.test(sent), 'the fixed block is marked');
+});
+
+
+// W11. Open-item marks by type (main 2.2.0 asks for four: INPUT ISSUE REQUIRES SPONSOR DECISION,
+//      SPONSOR TO SUPPLY or DATA NOT SUPPLIED, PROPOSED – confirm, CITATION REQUIRES VERIFICATION).
+//      The counter can:
+//     a. put a mark under the wrong type, or miss a dash variant of "PROPOSED – confirm" or the
+//        "DATA NOT SUPPLIED" form;
+//     b. count a mark twice when it holds a bracket of its own or runs over two paragraphs;
+//     c. count a reference number, a list of them or a Markdown link as an open item;
+//     d. miss a mark written in lower or mixed case;
+//     e. give a section's counts that differ from the document's totals.
+const { openItemTiers } = writing;
+check('W11a, W11d: each mark type is counted under its own head, dash and case variants included', () => {
+  const text = 'A [INPUT ISSUE REQUIRES SPONSOR DECISION: x]. B [SPONSOR TO SUPPLY: y]. C [DATA NOT SUPPLIED: z]. D [PROPOSED – confirm: 10 mg]. E [PROPOSED—confirm: a]. F [PROPOSED - confirm: b]. G [CITATION REQUIRES VERIFICATION: FDA 2005]. H [TO BE CONFIRMED BY SPONSOR]. I [Sponsor to supply: w].';
+  assert.deepEqual(openItemTiers(text), { inputIssue: 1, sponsorSupply: 3, proposed: 3, citation: 1, other: 1 });
+});
+check('W11b: a mark with a bracket inside it, over two paragraphs, is one mark', () => {
+  const text = '[INPUT ISSUE REQUIRES SPONSOR DECISION: The starting dose [25 mg] is above the calculated maximum.\n\nProposed fix: 16 mg.]';
+  assert.deepEqual(openItemTiers(text), { inputIssue: 1, sponsorSupply: 0, proposed: 0, citation: 0, other: 0 });
+});
+check('W11c: reference numbers and links are not open items', () => {
+  assert.deepEqual(openItemTiers('As shown [1], [2, 3] and [4–6], per [ICH M3(R2)](https://example.org/m3).'), { inputIssue: 0, sponsorSupply: 0, proposed: 0, citation: 0, other: 0 });
+});
+check('W11e: a section\'s counts add up to the document\'s', () => {
+  const a = '[SPONSOR TO SUPPLY: lot] and [PROPOSED – confirm: 12 months].';
+  const b = '[CITATION REQUIRES VERIFICATION: x] [TO BE CONFIRMED BY SPONSOR]';
+  assert.deepEqual(sectionStats(a).openItems, openItemTiers(a));
+  const totals = documentChecks([{ number: 1, title: 'A', content: a }, { number: 2, title: 'B', content: b }], { sectionCount: 2 }).totals;
+  assert.deepEqual(totals.openItems, { inputIssue: 0, sponsorSupply: 1, proposed: 1, citation: 1, other: 1 });
 });
 
 console.log(`\n${total - failed}/${total} checks passed`);

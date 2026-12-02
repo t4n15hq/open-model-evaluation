@@ -1,0 +1,71 @@
+{
+ "setup": "anthropic:claude-sonnet-5-5",
+ "caseId": "docgen-studio-protocol-ich-m11",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 34959,
+ "costUsd": 0.180303,
+ "promptTokens": 39661,
+ "completionTokens": 4088,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    3,
+    7
+   ],
+   "description": "The epoch boundaries for Day -1 and Day 29 are inconsistent across sections. Section 1.2 places Day -1 in Screening and Day 29 in Follow-up, whereas Section 3.1 and Section 7 place both Day -1 and Day 29 in the Treatment epoch.",
+   "evidence": [
+    "| Screening | Day -28 to Day -1 |",
+    "| Follow-up | Day 29 to Day 42 |",
+    "| Treatment | Day -1 to Day 29 |"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7,
+    10
+   ],
+   "description": "Section 7 and Section 10 disagree on when adverse event collection begins and how pre-dose events are recorded. Section 7 states that AE assessment begins at the first dose on Day 1 and pre-dose events are recorded as medical history (unless procedure-related), whereas Section 10 states that AEs are collected from informed consent and pre-dose events are recorded as pre-treatment AEs.",
+   "evidence": [
+    "Adverse event assessment begins at the first dose on Day 1. Events occurring after informed consent and before the first dose are recorded as medical history",
+    "AEs are collected from signing of informed consent until the end-of-study visit (Day 42).",
+    "Events recorded after informed consent and before the first dose are recorded as pre-treatment AEs and are not counted as TEAEs."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    4,
+    7
+   ],
+   "description": "Section 4.4 refers to Section 7 for the handling of pregnancy reports, but Section 7 only lists pregnancy testing in the schedule and laboratory panel; pregnancy reporting and management are actually in Section 10.2.4.",
+   "evidence": [
+    "Participants who become pregnant, or whose partner becomes pregnant, during this period must report it to the investigator immediately; handling of such reports is described in Section 7."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    3,
+    6,
+    8
+   ],
+   "description": "Section 8.7 states that replacement rules and the randomization of replacement participants are in Section 3 and Section 6, and Section 6 refers to replacement rules in Section 3, but neither section contains replacement rules (Section 3.1 only has a placeholder).",
+   "evidence": [
+    "replacement rules, and the randomization of replacement participants, are in Section 3 and Section 6.",
+    "A participant who stops dosing for any reason is not replaced unless the replacement rules in Section 3 apply."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 2,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 2,
+  "projection_gap": 0
+ }
+}

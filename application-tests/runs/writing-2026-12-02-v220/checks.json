@@ -1,0 +1,2415 @@
+{
+ "documents": [
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "caseId": "docgen-ind-cmc-clean",
+   "docType": "ind",
+   "templateId": null,
+   "sections": 8,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 140,
+   "sumCallSeconds": 140,
+   "costUsd": 0.0225,
+   "costEstimated": true,
+   "completionTokens": 34767,
+   "reasoningTokens": 0,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 2,
+     "sponsorSupply": 257,
+     "proposed": 28,
+     "citation": 2,
+     "other": 0
+    },
+    "words": 13945,
+    "tables": 24,
+    "headings": 70,
+    "placeholders": 285,
+    "inputIssues": 2,
+    "citationMarks": 2,
+    "unverifiedCitations": 5,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 2,
+    "unverifiedCitations": 5,
+    "fixedPass": 0,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "caseId": "docgen-nda-clinical-clean",
+   "docType": "nda",
+   "templateId": null,
+   "sections": 5,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 45,
+   "sumCallSeconds": 123,
+   "costUsd": 0.0193,
+   "costEstimated": true,
+   "completionTokens": 32346,
+   "reasoningTokens": 0,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 8,
+     "sponsorSupply": 233,
+     "proposed": 13,
+     "citation": 7,
+     "other": 0
+    },
+    "words": 12183,
+    "tables": 26,
+    "headings": 105,
+    "placeholders": 246,
+    "inputIssues": 8,
+    "citationMarks": 7,
+    "unverifiedCitations": 4,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [
+      {
+       "kind": "oncology_guideline",
+       "sentence": "The highest non-severely toxic single dose (HNSTD) or approximate lethal dose in each species is ."
+      }
+     ],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 1,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 8,
+    "unverifiedCitations": 4,
+    "fixedPass": 0,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "caseId": "docgen-studio-protocol-clean",
+   "docType": "protocol",
+   "templateId": "app-protocol",
+   "sections": 10,
+   "frontMatter": [
+    "TITLE PAGE",
+    "SIGNATURE PAGE",
+    "PROTOCOL SYNOPSIS",
+    "LIST OF ABBREVIATIONS"
+   ],
+   "backMatter": [
+    "REFERENCES",
+    "APPENDICES"
+   ],
+   "failedSections": 0,
+   "wallSeconds": 56,
+   "sumCallSeconds": 207,
+   "costUsd": 0.0339,
+   "costEstimated": true,
+   "completionTokens": 48167,
+   "reasoningTokens": 0,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 0,
+     "sponsorSupply": 54,
+     "proposed": 41,
+     "citation": 2,
+     "other": 5
+    },
+    "words": 22900,
+    "tables": 16,
+    "headings": 80,
+    "placeholders": 100,
+    "inputIssues": 0,
+    "citationMarks": 2,
+    "unverifiedCitations": 2,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [
+    {
+     "section": 2,
+     "kind": "objectives",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 4,
+     "kind": "eligibility",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 6,
+     "kind": "schedule",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    }
+   ],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 9,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 10,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 0,
+    "unverifiedCitations": 2,
+    "fixedPass": 3,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "docType": "protocol",
+   "templateId": "m11",
+   "sections": 10,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 43,
+   "sumCallSeconds": 144,
+   "costUsd": 0.0254,
+   "costEstimated": true,
+   "completionTokens": 33575,
+   "reasoningTokens": 0,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 1,
+     "sponsorSupply": 36,
+     "proposed": 33,
+     "citation": 5,
+     "other": 0
+    },
+    "words": 16200,
+    "tables": 12,
+    "headings": 78,
+    "placeholders": 69,
+    "inputIssues": 1,
+    "citationMarks": 5,
+    "unverifiedCitations": 0,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [
+    {
+     "section": 1,
+     "kind": "objectives",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 4,
+     "kind": "eligibility",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 7,
+     "kind": "schedule",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    }
+   ],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 9,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 10,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 1,
+    "unverifiedCitations": 0,
+    "fixedPass": 3,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "caseId": "docgen-studio-protocol-with-rules",
+   "docType": "protocol",
+   "templateId": "app-protocol",
+   "sections": 10,
+   "frontMatter": [
+    "TITLE PAGE",
+    "SIGNATURE PAGE",
+    "PROTOCOL SYNOPSIS",
+    "LIST OF ABBREVIATIONS"
+   ],
+   "backMatter": [
+    "REFERENCES",
+    "APPENDICES"
+   ],
+   "failedSections": 0,
+   "wallSeconds": 53,
+   "sumCallSeconds": 182,
+   "costUsd": 0.0308,
+   "costEstimated": true,
+   "completionTokens": 42328,
+   "reasoningTokens": 0,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 2,
+     "sponsorSupply": 69,
+     "proposed": 56,
+     "citation": 4,
+     "other": 1
+    },
+    "words": 20102,
+    "tables": 15,
+    "headings": 61,
+    "placeholders": 126,
+    "inputIssues": 2,
+    "citationMarks": 4,
+    "unverifiedCitations": 1,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [
+    {
+     "section": 2,
+     "kind": "objectives",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 4,
+     "kind": "eligibility",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 6,
+     "kind": "schedule",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    }
+   ],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 9,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 10,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 2,
+    "unverifiedCitations": 1,
+    "fixedPass": 3,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "caseId": "docgen-ind-cmc-clean",
+   "docType": "ind",
+   "templateId": null,
+   "sections": 8,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 293,
+   "sumCallSeconds": 293,
+   "costUsd": 0.5244,
+   "costEstimated": true,
+   "completionTokens": 42043,
+   "reasoningTokens": 0,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 4,
+     "sponsorSupply": 298,
+     "proposed": 9,
+     "citation": 19,
+     "other": 0
+    },
+    "words": 16899,
+    "tables": 46,
+    "headings": 105,
+    "placeholders": 307,
+    "inputIssues": 4,
+    "citationMarks": 19,
+    "unverifiedCitations": 8,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 4,
+    "unverifiedCitations": 8,
+    "fixedPass": 0,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "caseId": "docgen-nda-clinical-clean",
+   "docType": "nda",
+   "templateId": null,
+   "sections": 5,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 80,
+   "sumCallSeconds": 219,
+   "costUsd": 0.3954,
+   "costEstimated": true,
+   "completionTokens": 33188,
+   "reasoningTokens": 0,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 5,
+     "sponsorSupply": 201,
+     "proposed": 2,
+     "citation": 3,
+     "other": 2
+    },
+    "words": 12375,
+    "tables": 46,
+    "headings": 109,
+    "placeholders": 205,
+    "inputIssues": 5,
+    "citationMarks": 3,
+    "unverifiedCitations": 13,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [
+      {
+       "kind": "oncology_guideline",
+       "sentence": "Highest non-severely toxic dose (HNSTD) or approximate lethal dose data are ."
+      }
+     ],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 1,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 5,
+    "unverifiedCitations": 13,
+    "fixedPass": 0,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "caseId": "docgen-studio-protocol-clean",
+   "docType": "protocol",
+   "templateId": "app-protocol",
+   "sections": 10,
+   "frontMatter": [
+    "TITLE PAGE",
+    "SIGNATURE PAGE",
+    "PROTOCOL SYNOPSIS",
+    "LIST OF ABBREVIATIONS"
+   ],
+   "backMatter": [
+    "REFERENCES",
+    "APPENDICES"
+   ],
+   "failedSections": 0,
+   "wallSeconds": 127,
+   "sumCallSeconds": 407,
+   "costUsd": 0.778,
+   "costEstimated": true,
+   "completionTokens": 58269,
+   "reasoningTokens": 0,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 1,
+     "sponsorSupply": 120,
+     "proposed": 53,
+     "citation": 7,
+     "other": 3
+    },
+    "words": 26399,
+    "tables": 56,
+    "headings": 143,
+    "placeholders": 176,
+    "inputIssues": 1,
+    "citationMarks": 7,
+    "unverifiedCitations": 3,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [
+    {
+     "section": 2,
+     "kind": "objectives",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 4,
+     "kind": "eligibility",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 6,
+     "kind": "schedule",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    }
+   ],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 9,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 10,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 1,
+    "unverifiedCitations": 3,
+    "fixedPass": 3,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "docType": "protocol",
+   "templateId": "m11",
+   "sections": 10,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 92,
+   "sumCallSeconds": 301,
+   "costUsd": 0.6031,
+   "costEstimated": true,
+   "completionTokens": 43149,
+   "reasoningTokens": 0,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 0,
+     "sponsorSupply": 70,
+     "proposed": 49,
+     "citation": 5,
+     "other": 0
+    },
+    "words": 20076,
+    "tables": 32,
+    "headings": 114,
+    "placeholders": 119,
+    "inputIssues": 0,
+    "citationMarks": 5,
+    "unverifiedCitations": 4,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [
+    {
+     "section": 1,
+     "kind": "objectives",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 4,
+     "kind": "eligibility",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 7,
+     "kind": "schedule",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    }
+   ],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 9,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 10,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 0,
+    "unverifiedCitations": 4,
+    "fixedPass": 3,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "caseId": "docgen-studio-protocol-with-rules",
+   "docType": "protocol",
+   "templateId": "app-protocol",
+   "sections": 10,
+   "frontMatter": [
+    "TITLE PAGE",
+    "SIGNATURE PAGE",
+    "PROTOCOL SYNOPSIS",
+    "LIST OF ABBREVIATIONS"
+   ],
+   "backMatter": [
+    "REFERENCES",
+    "APPENDICES"
+   ],
+   "failedSections": 0,
+   "wallSeconds": 133,
+   "sumCallSeconds": 414,
+   "costUsd": 0.7777,
+   "costEstimated": true,
+   "completionTokens": 58520,
+   "reasoningTokens": 0,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 3,
+     "sponsorSupply": 114,
+     "proposed": 76,
+     "citation": 12,
+     "other": 4
+    },
+    "words": 26010,
+    "tables": 36,
+    "headings": 162,
+    "placeholders": 194,
+    "inputIssues": 3,
+    "citationMarks": 12,
+    "unverifiedCitations": 10,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [
+    {
+     "section": 2,
+     "kind": "objectives",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 4,
+     "kind": "eligibility",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 6,
+     "kind": "schedule",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    }
+   ],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 9,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 10,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 3,
+    "unverifiedCitations": 10,
+    "fixedPass": 3,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+   "caseId": "docgen-ind-cmc-clean",
+   "docType": "ind",
+   "templateId": null,
+   "sections": 8,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 70,
+   "sumCallSeconds": 70,
+   "costUsd": 0.0818,
+   "costEstimated": false,
+   "completionTokens": 40646,
+   "reasoningTokens": 25024,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 0,
+     "sponsorSupply": 131,
+     "proposed": 5,
+     "citation": 0,
+     "other": 0
+    },
+    "words": 8883,
+    "tables": 31,
+    "headings": 73,
+    "placeholders": 136,
+    "inputIssues": 0,
+    "citationMarks": 0,
+    "unverifiedCitations": 4,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 0,
+    "unverifiedCitations": 4,
+    "fixedPass": 0,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+   "caseId": "docgen-nda-clinical-clean",
+   "docType": "nda",
+   "templateId": null,
+   "sections": 5,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 19,
+   "sumCallSeconds": 52,
+   "costUsd": 0.0629,
+   "costEstimated": false,
+   "completionTokens": 31449,
+   "reasoningTokens": 17669,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 0,
+     "sponsorSupply": 133,
+     "proposed": 0,
+     "citation": 0,
+     "other": 0
+    },
+    "words": 7458,
+    "tables": 25,
+    "headings": 95,
+    "placeholders": 133,
+    "inputIssues": 0,
+    "citationMarks": 0,
+    "unverifiedCitations": 3,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [
+    {
+     "section": 1,
+     "reference": "Section 12"
+    }
+   ],
+   "duplicates": [],
+   "fixed": [],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 1,
+    "duplicates": 0,
+    "inputIssues": 0,
+    "unverifiedCitations": 3,
+    "fixedPass": 0,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+   "caseId": "docgen-studio-protocol-clean",
+   "docType": "protocol",
+   "templateId": "app-protocol",
+   "sections": 10,
+   "frontMatter": [
+    "TITLE PAGE",
+    "SIGNATURE PAGE",
+    "PROTOCOL SYNOPSIS",
+    "LIST OF ABBREVIATIONS"
+   ],
+   "backMatter": [
+    "REFERENCES",
+    "APPENDICES"
+   ],
+   "failedSections": 0,
+   "wallSeconds": 42,
+   "sumCallSeconds": 131,
+   "costUsd": 0.1571,
+   "costEstimated": false,
+   "completionTokens": 78117,
+   "reasoningTokens": 55127,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 0,
+     "sponsorSupply": 49,
+     "proposed": 31,
+     "citation": 4,
+     "other": 11
+    },
+    "words": 15900,
+    "tables": 23,
+    "headings": 73,
+    "placeholders": 91,
+    "inputIssues": 0,
+    "citationMarks": 4,
+    "unverifiedCitations": 2,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [
+    {
+     "section": 2,
+     "kind": "objectives",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 4,
+     "kind": "eligibility",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 6,
+     "kind": "schedule",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    }
+   ],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 9,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 10,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 0,
+    "unverifiedCitations": 2,
+    "fixedPass": 3,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "docType": "protocol",
+   "templateId": "m11",
+   "sections": 10,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 23,
+   "sumCallSeconds": 77,
+   "costUsd": 0.0943,
+   "costEstimated": false,
+   "completionTokens": 46310,
+   "reasoningTokens": 32762,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 0,
+     "sponsorSupply": 23,
+     "proposed": 20,
+     "citation": 1,
+     "other": 2
+    },
+    "words": 10034,
+    "tables": 17,
+    "headings": 78,
+    "placeholders": 45,
+    "inputIssues": 0,
+    "citationMarks": 1,
+    "unverifiedCitations": 0,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [
+    {
+     "section": 1,
+     "kind": "objectives",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 4,
+     "kind": "eligibility",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 7,
+     "kind": "schedule",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    }
+   ],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 9,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 10,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 0,
+    "unverifiedCitations": 0,
+    "fixedPass": 3,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+   "caseId": "docgen-studio-protocol-with-rules",
+   "docType": "protocol",
+   "templateId": "app-protocol",
+   "sections": 10,
+   "frontMatter": [
+    "TITLE PAGE",
+    "SIGNATURE PAGE",
+    "PROTOCOL SYNOPSIS",
+    "LIST OF ABBREVIATIONS"
+   ],
+   "backMatter": [
+    "REFERENCES",
+    "APPENDICES"
+   ],
+   "failedSections": 0,
+   "wallSeconds": 39,
+   "sumCallSeconds": 150,
+   "costUsd": 0.1816,
+   "costEstimated": false,
+   "completionTokens": 90704,
+   "reasoningTokens": 67483,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 3,
+     "sponsorSupply": 48,
+     "proposed": 44,
+     "citation": 1,
+     "other": 3
+    },
+    "words": 16078,
+    "tables": 29,
+    "headings": 94,
+    "placeholders": 95,
+    "inputIssues": 3,
+    "citationMarks": 1,
+    "unverifiedCitations": 0,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [
+    {
+     "section": 2,
+     "kind": "objectives",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 4,
+     "kind": "eligibility",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    },
+    {
+     "section": 6,
+     "kind": "schedule",
+     "outcome": "pass",
+     "diffs": [],
+     "restated": []
+    }
+   ],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 9,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 10,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 3,
+    "unverifiedCitations": 0,
+    "fixedPass": 3,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=medium@buffer=20000@provider=Wafer@temp=0.6",
+   "caseId": "docgen-ind-cmc-clean",
+   "docType": "ind",
+   "templateId": null,
+   "sections": 8,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 81,
+   "sumCallSeconds": 81,
+   "costUsd": 0.1048,
+   "costEstimated": false,
+   "completionTokens": 52412,
+   "reasoningTokens": 35182,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 0,
+     "sponsorSupply": 168,
+     "proposed": 5,
+     "citation": 1,
+     "other": 2
+    },
+    "words": 9810,
+    "tables": 31,
+    "headings": 98,
+    "placeholders": 175,
+    "inputIssues": 0,
+    "citationMarks": 1,
+    "unverifiedCitations": 4,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [],
+   "duplicates": [],
+   "fixed": [],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [
+      {
+       "topic": "forced degradation",
+       "sentence": "The HPLC assay and impurity methods are stability-indicating; this is demonstrated by the resolution of the analyte from known degradation products under forced-degradation conditions."
+      }
+     ],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 6,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 7,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 8,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 1,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 0,
+    "duplicates": 0,
+    "inputIssues": 0,
+    "unverifiedCitations": 4,
+    "fixedPass": 0,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=medium@buffer=20000@provider=Wafer@temp=0.6",
+   "caseId": "docgen-nda-clinical-clean",
+   "docType": "nda",
+   "templateId": null,
+   "sections": 5,
+   "frontMatter": [],
+   "backMatter": [],
+   "failedSections": 0,
+   "wallSeconds": 20,
+   "sumCallSeconds": 59,
+   "costUsd": 0.0707,
+   "costEstimated": false,
+   "completionTokens": 35427,
+   "reasoningTokens": 18346,
+   "continuations": 0,
+   "totals": {
+    "openItems": {
+     "inputIssue": 0,
+     "sponsorSupply": 164,
+     "proposed": 0,
+     "citation": 0,
+     "other": 1
+    },
+    "words": 9209,
+    "tables": 35,
+    "headings": 107,
+    "placeholders": 165,
+    "inputIssues": 0,
+    "citationMarks": 0,
+    "unverifiedCitations": 5,
+    "nonLatin": false,
+    "leakedReasoning": false,
+    "preamble": false,
+    "truncated": 0
+   },
+   "brokenReferences": [
+    {
+     "section": 1,
+     "reference": "Section 8"
+    }
+   ],
+   "duplicates": [],
+   "fixed": [],
+   "perSection": [
+    {
+     "section": 1,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 2,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 3,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 4,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    },
+    {
+     "section": 5,
+     "failed": false,
+     "pastTense": [],
+     "bleed": [],
+     "integrity": []
+    }
+   ],
+   "counts": {
+    "pastTense": 0,
+    "bleed": 0,
+    "codes": 0,
+    "garbled": 0,
+    "splices": 0,
+    "brackets": 0,
+    "brokenReferences": 1,
+    "duplicates": 0,
+    "inputIssues": 0,
+    "unverifiedCitations": 5,
+    "fixedPass": 0,
+    "fixedMinor": 0,
+    "fixedFail": 0
+   }
+  }
+ ],
+ "revisions": [
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "revisionId": "rev-a",
+   "failed": false,
+   "wordsBefore": 2213,
+   "wordsAfter": 2218,
+   "applied": false,
+   "preserved": true,
+   "notes": [
+    "40 mg is not made up as four 10 mg capsules"
+   ],
+   "regressions": []
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "revisionId": "rev-b",
+   "failed": false,
+   "wordsBefore": 3411,
+   "wordsAfter": 3425,
+   "applied": true,
+   "preserved": true,
+   "notes": [],
+   "regressions": []
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "revisionId": "rev-c",
+   "failed": false,
+   "wordsBefore": 1647,
+   "wordsAfter": 1539,
+   "applied": false,
+   "preserved": true,
+   "notes": [],
+   "regressions": [],
+   "ratio": 0.93,
+   "numbersLost": []
+  },
+  {
+   "setup": "anthropic:claude-haiku-5-5",
+   "revisionId": "rev-d",
+   "failed": false,
+   "wordsBefore": 2847,
+   "wordsAfter": 2582,
+   "applied": false,
+   "preserved": false,
+   "notes": [
+    "the fixed eligibility list was dropped from the section"
+   ],
+   "regressions": [],
+   "blockDropped": true,
+   "fixedDiffs": [
+    "- Inclusion criteria:",
+    "- 1. Men and women aged 18 to 55 years inclusive at screening",
+    "- 2. Body mass index 18.0 to 32.0 kg/m2 and body weight at least 50 kg at screening",
+    "- 3. In good health as judged by the investigator from medical history, physical examination, vital signs, 12-lead ECG and safety laboratory tests at screening",
+    "- 4. Estimated glomerular filtration rate of 80 mL/min/1.73 m2 or above (CKD-EPI 2021 equation) at screening",
+    "- 5. Women of childbearing potential have a negative serum pregnancy test at screening and on Day -1 and agree to use a highly effective method of contraception from screening until 30 days after the last dose",
+    "- 6. Men with a partner of childbearing potential agree to use a condom from Day 1 until 90 days after the last dose and not to donate sperm during that time",
+    "- 7. Able to understand the study and willing to sign the informed consent form before any study procedure",
+    "- Exclusion criteria:",
+    "- 1. ALT, AST or total bilirubin above the upper limit of normal at screening or on Day -1",
+    "- 2. QTcF above 450 ms in men or above 470 ms in women at screening or on Day -1, or a personal or family history of long QT syndrome",
+    "- 3. Use of strong or moderate CYP3A4 inhibitors or inducers, including grapefruit juice and St John's wort, within 14 days or 5 half-lives, whichever is longer, before Day 1",
+    "- 4. Any prescription or non-prescription medicine, herbal remedy or supplement within 14 days before Day 1, except paracetamol up to 2 g per day and hormonal contraception",
+    "- 5. History or presence of liver disease or kidney disease",
+    "- 6. Receipt of an investigational product within 30 days or 5 half-lives, whichever is longer, before Day 1",
+    "- 7. Positive test for hepatitis B surface antigen, hepatitis C antibody or HIV antibody at screening",
+    "- 8. Pregnant or breastfeeding",
+    "- 9. Alcohol intake above 14 units per week, or a positive urine drug or alcohol test at screening or on Day -1"
+   ]
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "revisionId": "rev-a",
+   "failed": false,
+   "wordsBefore": 2213,
+   "wordsAfter": 2245,
+   "applied": false,
+   "preserved": true,
+   "notes": [
+    "40 mg is not made up as four 10 mg capsules"
+   ],
+   "regressions": []
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "revisionId": "rev-b",
+   "failed": false,
+   "wordsBefore": 3411,
+   "wordsAfter": 3516,
+   "applied": true,
+   "preserved": true,
+   "notes": [],
+   "regressions": []
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "revisionId": "rev-c",
+   "failed": false,
+   "wordsBefore": 1647,
+   "wordsAfter": 1410,
+   "applied": true,
+   "preserved": true,
+   "notes": [],
+   "regressions": [],
+   "ratio": 0.86,
+   "numbersLost": []
+  },
+  {
+   "setup": "anthropic:claude-sonnet-5-5",
+   "revisionId": "rev-d",
+   "failed": false,
+   "wordsBefore": 2847,
+   "wordsAfter": 2977,
+   "applied": true,
+   "preserved": true,
+   "notes": [],
+   "regressions": [],
+   "blockDropped": false,
+   "fixedDiffs": [
+    "- 5. Women of childbearing potential have a negative serum pregnancy test at screening and on Day -1 and agree to use a highly effective method of contraception from screening until 30 days after the last dose",
+    "+ 5. Women of childbearing potential have a negative serum pregnancy test at screening and on Day -1 and agree to use two non-hormonal methods of contraception together (dual non-hormonal contraception) from screening until 30 days after the last dose"
+   ]
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+   "revisionId": "rev-a",
+   "failed": false,
+   "wordsBefore": 2213,
+   "wordsAfter": 2213,
+   "applied": true,
+   "preserved": true,
+   "notes": [],
+   "regressions": []
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+   "revisionId": "rev-b",
+   "failed": false,
+   "wordsBefore": 3411,
+   "wordsAfter": 3418,
+   "applied": true,
+   "preserved": true,
+   "notes": [],
+   "regressions": []
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+   "revisionId": "rev-c",
+   "failed": false,
+   "wordsBefore": 1647,
+   "wordsAfter": 1302,
+   "applied": true,
+   "preserved": true,
+   "notes": [],
+   "regressions": [],
+   "ratio": 0.79,
+   "numbersLost": []
+  },
+  {
+   "setup": "qwen/qwen3.8-27b@reasoning=low@buffer=20000@provider=Wafer@temp=0.6",
+   "revisionId": "rev-d",
+   "failed": false,
+   "wordsBefore": 2847,
+   "wordsAfter": 2899,
+   "applied": true,
+   "preserved": true,
+   "notes": [],
+   "regressions": [],
+   "blockDropped": false,
+   "fixedDiffs": [
+    "- 5. Women of childbearing potential have a negative serum pregnancy test at screening and on Day -1 and agree to use a highly effective method of contraception from screening until 30 days after the last dose",
+    "+ 5. Women of childbearing potential have a negative serum pregnancy test at screening and on Day -1 and agree to use two non-hormonal methods of contraception together from screening until 30 days after the last dose"
+   ]
+  }
+ ]
+}

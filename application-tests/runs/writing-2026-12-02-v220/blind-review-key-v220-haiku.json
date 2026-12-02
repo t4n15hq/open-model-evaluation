@@ -1,0 +1,100 @@
+{
+ "seed": "writing-blind-review-v220-haiku",
+ "setups": {
+  "first": "anthropic:claude-sonnet-5-5",
+  "second": "anthropic:claude-haiku-5-5",
+  "extra": null
+ },
+ "pairs": [
+  {
+   "id": "P1",
+   "caseId": "docgen-studio-protocol-clean",
+   "section": 1,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "anthropic:claude-haiku-5-5",
+   "wordsA": 1647,
+   "wordsB": 1115,
+   "sha256A": "911a997ab3edb905fe00d6ad9307825ce89b30501860518e2e9195e1aba3fafd",
+   "sha256B": "aec63bdf9415eb2c3bccae11602ed8e13ae780420515726432aa9ba06562161c"
+  },
+  {
+   "id": "P2",
+   "caseId": "docgen-studio-protocol-clean",
+   "section": 5,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "anthropic:claude-haiku-5-5",
+   "wordsA": 2213,
+   "wordsB": 1972,
+   "sha256A": "96f732ad39a5e5b6c082890bfea1e33344dceb9d07c948e87b13698c57270097",
+   "sha256B": "4015302f07ac78447847477d8b680ebd5eaa1ed44fdb227322d015ec01c5597f"
+  },
+  {
+   "id": "P3",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "section": 3,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "anthropic:claude-haiku-5-5",
+   "wordsA": 1965,
+   "wordsB": 1635,
+   "sha256A": "50347c95abe0ed3337e39fbbb19d4f3a5131fedaaae5e2fd3a0e5c148ac05ef1",
+   "sha256B": "76f6a086b26ca855b09d6b5a4ea5367667a5842eabb14faeae3abbe42de4d13c"
+  },
+  {
+   "id": "P4",
+   "caseId": "docgen-studio-protocol-ich-m11",
+   "section": 8,
+   "A": "anthropic:claude-haiku-5-5",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 1281,
+   "wordsB": 2100,
+   "sha256A": "4a975a4fbbf4754372fbc81fbcb64749c0c167ad4514379d2091843c0675d778",
+   "sha256B": "1d78ec2f367487fec25b180b3f7c0a563d8b43ea0fda818464d17ab9b4465821"
+  },
+  {
+   "id": "P5",
+   "caseId": "docgen-ind-cmc-clean",
+   "section": 2,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "anthropic:claude-haiku-5-5",
+   "wordsA": 2639,
+   "wordsB": 2689,
+   "sha256A": "c83f34ed6687242033875a28e7848c1158ca44f408e7910ee45604376cfffc1f",
+   "sha256B": "138f2dfd386d4cf6e99ed69f9f4e3830a19293fec9bf3383d879578e3df7635f"
+  },
+  {
+   "id": "P6",
+   "caseId": "docgen-ind-cmc-clean",
+   "section": 5,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "anthropic:claude-haiku-5-5",
+   "wordsA": 2185,
+   "wordsB": 1481,
+   "sha256A": "e286fb3baa2c2915c908ba42831c981a874c97177d9583954c8d20950c612227",
+   "sha256B": "18048afbd6ff4693ebfa27fa8bac9eb0efd5ed934687c63cac984afc15fae641"
+  },
+  {
+   "id": "P7",
+   "caseId": "docgen-nda-clinical-clean",
+   "section": 4,
+   "A": "anthropic:claude-haiku-5-5",
+   "B": "anthropic:claude-sonnet-5-5",
+   "wordsA": 3303,
+   "wordsB": 2967,
+   "sha256A": "d46ab8414731bcd777d5e23cb5c1b005a5fa16eaf0cbd85d206060f009a5e549",
+   "sha256B": "ab58e5196d58c36afcf505c57731605e326ad44596832a9b4ef39ffb13f947a0"
+  },
+  {
+   "id": "P8",
+   "revisionId": "rev-c",
+   "section": 1,
+   "A": "anthropic:claude-sonnet-5-5",
+   "B": "anthropic:claude-haiku-5-5",
+   "wordsA": 1410,
+   "wordsB": 1539,
+   "sha256A": "67577adb4c7b03f77d3b11e47b191fcb4c49129aca010b16c01aec2f5abef5b8",
+   "sha256B": "f5d2fdf83b05d966d2f7fab1d6a9a270eebe5740e5c49eb3585187bdeb8c7d35"
+  }
+ ],
+ "extras": [],
+ "packetSha256": "c2b4f4a5bff89e3f050704fcea581a00139af35534cf73ad0ff7f5cb622ce753"
+}

@@ -1,0 +1,107 @@
+{
+ "setup": "anthropic:claude-haiku-5-5",
+ "caseId": "docgen-studio-protocol-with-rules",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 40637,
+ "costUsd": 0.181227,
+ "promptTokens": 37094,
+ "completionTokens": 4663,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.1 states that the 200 mg dose is achieved using eight 25 mg capsules or a combination of 100 mg and 25 mg capsules, whereas the dosing table in Section 5.2 specifies two 100 mg capsules.",
+   "evidence": [
+    "The 50 mg and 200 mg dose levels are achieved by administering two 25 mg capsules or eight 25 mg capsules, or by a combination of 100 mg and 25 mg capsules, as set out in Section 5.2.",
+    "| 200 mg | two 100 mg capsules | two 100 mg capsules | matching count |"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    7
+   ],
+   "description": "Section 5.4 states that any Grade 3 adverse event related to study drug is a DLT and permanently stops dosing in that participant, whereas Sections 7.4 and 7.8 state that a related Grade 3 adverse event stops dosing only if it does not resolve to Grade 1 or baseline within 14 days.",
+   "evidence": [
+    "Grade 3 adverse events considered related to study drug are dose-limiting toxicities (DLTs) under the study definition in the study spine and Section 3. A participant who has a DLT stops dosing for good",
+    "Any Grade 3 AE considered related to study drug that does not resolve to Grade 1 or baseline within [PROPOSED – confirm: 14 days] after onset stops dosing in that participant.",
+    "| Grade 3 AE related to study drug | Assess and treat per standard care; notify sponsor within 24 hours | Stop dosing if not resolved to Grade 1 or baseline within 14 days (Section 7.4) |"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7,
+    8
+   ],
+   "description": "Section 7.2 defines the TEAE reporting period as extending until 30 days after the last dose (Day 47), whereas Section 8.3 states that TEAEs are recorded through the end-of-study visit on Day 31 (14 days after the last dose).",
+   "evidence": [
+    "The reporting period for TEAEs is from the first dose until 30 days after the last dose.",
+    "Assessment window: TEAEs are recorded from the first dose of study drug on Day 1 through the end-of-study visit on Day 31."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    3,
+    7,
+    8
+   ],
+   "description": "Sections 2 and 8 state that dose escalation is decided on 14 days of data per cohort (citing Section 7), whereas Sections 3 and 7 specify that the SRC reviews data through Day 10 of the preceding cohort.",
+   "evidence": [
+    "Escalation to the next dose level is decided on 14 days of data per cohort.",
+    "Dose escalation to the next cohort is decided on 14 days of data from the preceding cohort, as set out in Section 7.",
+    "Dose escalation to the next cohort is decided by the Safety Review Committee (SRC) after review of blinded safety, ECG, laboratory, and pharmacokinetic data through Day 10 of the previous cohort"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    6
+   ],
+   "description": "Section 3.5 states that the total study duration per participant is 31 days from Day -28 to Day 31 followed by additional follow-up in Section 6, whereas Day -28 to Day 31 is 59 days and Section 6.2.9 states that Day 31 is the final study visit with no further follow-up.",
+   "evidence": [
+    "The total planned study duration per participant is 31 days from Day -28 (earliest screening) to Day 31 (end of study), followed by the study-specific follow-up in Section 6.",
+    "The end-of-study visit is the final study visit and is part of the follow-up period.",
+    "there are no additional long-term safety procedures in this study"
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    3,
+    8
+   ],
+   "description": "Section 3.3 states that an unblinded participant is removed from the blinded analysis population as specified in Section 8, but Section 8 defines no blinded analysis population and does not specify removing unblinded participants from any analysis population.",
+   "evidence": [
+    "Unblinding of an individual participant does not unblind the cohort, and the participant is removed from the blinded analysis population as specified in Section 8."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    6,
+    7
+   ],
+   "description": "Sections 7.4 and 7.7 state that pregnancy follow-up is conducted as described in Section 6, but Section 6 only schedules serum pregnancy tests at Screening, Day -1, and Day 31 and contains no pregnancy follow-up procedures.",
+   "evidence": [
+    "Pregnancy in a participant (or a partner's pregnancy, where the participant is in the protocol-specified contraception period), with the participant's consent to follow-up as set out in Section 6.",
+    "Pregnancy follow-up is conducted as described in Section 6."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 5,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 2,
+  "projection_gap": 0
+ }
+}

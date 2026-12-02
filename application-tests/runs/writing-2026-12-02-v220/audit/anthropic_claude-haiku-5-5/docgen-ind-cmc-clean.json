@@ -1,0 +1,74 @@
+{
+ "setup": "anthropic:claude-haiku-5-5",
+ "caseId": "docgen-ind-cmc-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 44515,
+ "costUsd": 0.141195,
+ "promptTokens": 24205,
+ "completionTokens": 4572,
+ "ok": true,
+ "issues": [
+  {
+   "category": "broken_reference",
+   "sections": [
+    2
+   ],
+   "description": "Section 2.4 refers twice to 'Section 3.2.P.5.4' for batch analysis results, but no such section exists in this document (batch analysis data are in Section 4.4).",
+   "evidence": [
+    "The acceptance criteria are compared with the batch results in Section 3.2.P.5.4 (Batch Analysis), and are reported in summary form here.",
+    "Full results are in Section 3.2.P.5.4."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    4
+   ],
+   "description": "Section 4.2 cites Section 3 for the aqueous solubility of BRX-208 free base, but Section 3 (Manufacturing Information) does not contain solubility data (solubility is reported in Sections 1.2 and 2.1-2.2).",
+   "evidence": [
+    "The BRX-208 free base has an aqueous solubility of 0.9 mg/mL at pH 1.2 and 0.05 mg/mL at pH 6.8 (Section 3)."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    5
+   ],
+   "description": "Section 5.1 states that the drug substance is packaged in the container described in the Manufacturing Information section, but Section 3 does not describe a drug substance container-closure system.",
+   "evidence": [
+    "The drug substance is supplied as a crystalline powder packaged in the container described in the Manufacturing Information section."
+   ]
+  },
+  {
+   "category": "unsupported_claim",
+   "sections": [
+    7
+   ],
+   "description": "Sections 7.1 and 7.2 state that the study is blinded and includes matching placebo film-coated tablets (30 tablets per bottle), but the study inputs specify only 10 mg and 50 mg BRX-208 tablets and do not mention placebo tablets or blinding.",
+   "evidence": [
+    "The study is blinded so that participants, investigators and sponsor personnel without a need to know cannot identify whether a participant received BRX-208 or placebo, or which strength was given.",
+    "The placebo tablets are matched to the BRX-208 tablets in color, shape and size so that the tablets cannot be distinguished by appearance."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    7
+   ],
+   "description": "Section 2.5 and the Section 7.1 labeling table state that the investigational product label includes the product name and strength, whereas Section 7.2 states that the immediate-container and carton labels omit the product name and strength.",
+   "evidence": [
+    "The label bears the statement \"Caution: New Drug - Limited by Federal (or United States) law to investigational use\", the protocol number, the product name and strength, the lot number",
+    "The blinded immediate-container and carton labels do not show the product name, strength or treatment identity."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 1,
+  "dropped_input": 0,
+  "unsupported_claim": 1,
+  "broken_reference": 3,
+  "projection_gap": 0
+ }
+}

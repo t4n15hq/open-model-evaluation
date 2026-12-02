@@ -1,0 +1,189 @@
+{
+ "setup": "anthropic:claude-haiku-5-5",
+ "caseId": "docgen-studio-protocol-ich-m11",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 58017,
+ "costUsd": 0.198309,
+ "promptTokens": 33783,
+ "completionTokens": 6464,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    3,
+    5
+   ],
+   "description": "Section 3.2 states that one of six participants reported mild headache at 100 mg in study ALV-412-101, whereas Sections 2.2.2 and 5.2 state that mild headache occurred in 2 of 6 participants.",
+   "evidence": [
+    "At the 100 mg dose, one participant in six reported mild headache that resolved without treatment",
+    "mild headache occurred in 2 of 6 participants at the 100 mg dose and resolved without treatment."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    3,
+    5,
+    8
+   ],
+   "description": "Section 5.4 states that each cohort has four participants receiving ALV-412 and one receiving placebo, whereas Sections 1.1, 3.1, and 8.7 state 10 participants per cohort (8 on ALV-412 and 2 on placebo).",
+   "evidence": [
+    "each cohort has four participants receiving ALV-412 and one receiving placebo, drawn from the planned sample size of 30 participants.",
+    "Three cohorts of 10 participants each (8 receiving ALV-412 and 2 receiving placebo per cohort)."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    5
+   ],
+   "description": "Section 3.1 states that sentinel allocation of one participant on ALV-412 and one on placebo is not assumed, whereas Section 5.4 states that one sentinel receives ALV-412 and one receives placebo.",
+   "evidence": [
+    "one on ALV-412 and one on placebo is not assumed; the sentinel allocation is set by the randomization in Section 5",
+    "The sentinel participants are allocated as part of the randomized set, with one receiving ALV-412 and one receiving placebo"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    4,
+    10
+   ],
+   "description": "Section 4 requires male participants with a partner of childbearing potential to use a condom until 90 days after the last dose, whereas Section 10.2 states condom use until 30 days after the last dose.",
+   "evidence": [
+    "Men with a partner of childbearing potential agree to use a condom from Day 1 until 90 days after the last dose",
+    "Male participants with partners who are pregnant or who may become pregnant use a condom from dosing until 30 days after the last dose"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    2,
+    7,
+    10
+   ],
+   "description": "Section 2.2.2 states that participants are monitored for adverse events for 30 days after the last dose, whereas Sections 7.2 and 10.1.4 state that adverse events are recorded through the end-of-study visit at Day 42 (14 days after the Day 28 last dose).",
+   "evidence": [
+    "Participants are monitored for adverse events throughout the study and for 30 days after the last dose.",
+    "Adverse events are recorded from the first dose until the end-of-study visit",
+    "AEs are recorded from the signing of informed consent through the end of study (Day 42)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7,
+    10
+   ],
+   "description": "Section 7.2 states that adverse events are recorded from the first dose, whereas Section 10.1.4 states that adverse events are recorded from the signing of informed consent.",
+   "evidence": [
+    "Adverse events are recorded from the first dose until the end-of-study visit",
+    "AEs are recorded from the signing of informed consent through the end of study (Day 42)"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7
+   ],
+   "description": "The Schedule of Activities table in Section 7 schedules the urine drug and alcohol screen at both Screening and Day -1 (admission), whereas Footnote i states it is performed at screening only.",
+   "evidence": [
+    "| Urine drug and alcohol screen | X | X |",
+    "Hepatitis B, hepatitis C and HIV serology, and urine drug and alcohol screening are performed at screening only."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    7,
+    10
+   ],
+   "description": "Section 7 schedules a mandatory serum pregnancy test at Day 42 (end of study), whereas Section 10.2 states that serum pregnancy testing is performed at screening and Day -1, with testing at other visits at investigator discretion.",
+   "evidence": [
+    "Serum pregnancy testing at Day 42 (end of study) applies to women of childbearing potential",
+    "Pregnancy testing: a serum pregnancy test is performed at screening and on Day -1. Urine or serum pregnancy testing at other visits is at investigator discretion"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    5
+   ],
+   "description": "Section 3.2 states that the 10 mg starting dose is the lowest dose in the single ascending dose study, whereas Section 5.2 states that 10 mg is below the lowest human dose studied.",
+   "evidence": [
+    "The starting dose of 10 mg is the lowest dose in the single ascending dose study ALV-412-101 in healthy volunteers.",
+    "The 10 mg starting dose is below the lowest human dose studied"
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    1,
+    3,
+    6
+   ],
+   "description": "Section 1.2 states that a cohort does not proceed to the next dose level if a single DLT is confirmed, whereas Sections 3.5 and 6.1.2 state that dose escalation is paused when two participants in a cohort have a severe adverse event considered related to study drug.",
+   "evidence": [
+    "A cohort does not proceed to the next dose level if a DLT is confirmed in that cohort",
+    "Two participants in the same cohort with a severe adverse event considered related to study drug pause dose escalation for that cohort."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    2,
+    4,
+    5,
+    6,
+    10
+   ],
+   "description": "Sections 2.2.2, 2.2.3, 4.2, 6.1.1, and 10.2 refer to Section 5 for contraception requirements, pregnancy testing, and pregnancy handling, but Section 5 does not contain these provisions (it only mentions that hormonal contraception is permitted).",
+   "evidence": [
+    "Requirements for contraception and pregnancy testing (see Section 5).",
+    "Pregnancy is handled as described in Section 5.",
+    "the contraception requirements are as stated in Section 5."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    3,
+    5,
+    6
+   ],
+   "description": "Sections 3.1 and 5.2 refer to Section 6 for the exposure limits (Cmax and AUC), but Section 6 does not state any exposure limits.",
+   "evidence": [
+    "only if the predicted exposure at the next dose remains below the exposure limits in Section 6.",
+    "the escalation limits in Section 6 apply these limits."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    5,
+    6,
+    7,
+    8,
+    10
+   ],
+   "description": "Sections 5.7, 7.2, 8.4, 8.6, and 10.1.1 refer to Section 6 for the definition of dose-limiting toxicity (DLT), but Section 6 neither defines DLT nor uses the term.",
+   "evidence": [
+    "Dose-limiting toxicity is assessed over Day 1 to Day 14 of each cohort and the definition is given in Section 6.",
+    "A dose-limiting toxicity (DLT) is as defined in Section 6 for the Day 1 to Day 14 assessment window of each cohort."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 10,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 3,
+  "projection_gap": 0
+ }
+}

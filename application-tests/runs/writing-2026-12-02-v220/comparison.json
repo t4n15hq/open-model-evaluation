@@ -1,0 +1,1568 @@
+{
+ "Claude Sonnet 5.5": {
+  "before": {
+   "documents": 5,
+   "audited": 5,
+   "meanWords": 21407,
+   "hygiene": 2,
+   "indPastTense": 0,
+   "splices": 1,
+   "contradictions": 12,
+   "auditIssues": 32,
+   "klmProjectionGaps": 2,
+   "openItems": {
+    "inputIssue": 42,
+    "sponsorSupply": 44,
+    "proposed": 0,
+    "citation": 48,
+    "other": 1192
+   },
+   "revisions": {
+    "applied": 3,
+    "clean": 1,
+    "of": 4,
+    "detail": {
+     "rev-a": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [
+       "nonLatin 0 -> 1"
+      ],
+      "ratio": null,
+      "words": "2836 -> 3011"
+     },
+     "rev-b": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [
+       "bleed 0 -> 1",
+       "integrity 0 -> 1",
+       "truncated 0 -> 1"
+      ],
+      "ratio": null,
+      "words": "3932 -> 3977"
+     },
+     "rev-c": {
+      "applied": false,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": 0.91,
+      "words": "1627 -> 1487"
+     },
+     "rev-d": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "2724 -> 2939"
+     }
+    }
+   },
+   "secondsPerDoc": 164,
+   "costPerDoc": 0.642,
+   "docCost": 3.21,
+   "revCost": 0.3738,
+   "reasoning": null,
+   "providers": [],
+   "perDoc": {
+    "docgen-ind-cmc-clean": {
+     "words": 17603,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 7,
+      "sponsorSupply": 43,
+      "proposed": 0,
+      "citation": 21,
+      "other": 297
+     },
+     "contradictions": 0,
+     "auditIssues": 2,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 319,
+     "cost": 0.5599,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-nda-clinical-clean": {
+     "words": 15044,
+     "hygiene": 1,
+     "pastTense": 0,
+     "splices": 1,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 8,
+      "sponsorSupply": 0,
+      "proposed": 0,
+      "citation": 9,
+      "other": 312
+     },
+     "contradictions": 2,
+     "auditIssues": 5,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 112,
+     "cost": 0.5111,
+     "continuations": 1,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-clean": {
+     "words": 26208,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 11,
+      "sponsorSupply": 0,
+      "proposed": 0,
+      "citation": 3,
+      "other": 209
+     },
+     "contradictions": 4,
+     "auditIssues": 8,
+     "projectionGaps": 1,
+     "droppedInputs": 0,
+     "seconds": 141,
+     "cost": 0.7641,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-ich-m11": {
+     "words": 20483,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 5,
+      "sponsorSupply": 0,
+      "proposed": 0,
+      "citation": 2,
+      "other": 167
+     },
+     "contradictions": 3,
+     "auditIssues": 10,
+     "projectionGaps": 1,
+     "droppedInputs": 1,
+     "seconds": 97,
+     "cost": 0.5796,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-with-rules": {
+     "words": 27695,
+     "hygiene": 1,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 1,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 11,
+      "sponsorSupply": 1,
+      "proposed": 0,
+      "citation": 13,
+      "other": 207
+     },
+     "contradictions": 3,
+     "auditIssues": 7,
+     "projectionGaps": 2,
+     "droppedInputs": 0,
+     "seconds": 149,
+     "cost": 0.7953,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    }
+   }
+  },
+  "after": {
+   "documents": 5,
+   "audited": 5,
+   "meanWords": 20352,
+   "hygiene": 1,
+   "indPastTense": 0,
+   "splices": 0,
+   "contradictions": 7,
+   "auditIssues": 17,
+   "klmProjectionGaps": 1,
+   "openItems": {
+    "inputIssue": 13,
+    "sponsorSupply": 803,
+    "proposed": 189,
+    "citation": 46,
+    "other": 9
+   },
+   "revisions": {
+    "applied": 3,
+    "clean": 3,
+    "of": 4,
+    "detail": {
+     "rev-a": {
+      "applied": false,
+      "preserved": true,
+      "notes": [
+       "40 mg is not made up as four 10 mg capsules"
+      ],
+      "regressions": [],
+      "ratio": null,
+      "words": "2213 -> 2245"
+     },
+     "rev-b": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "3411 -> 3516"
+     },
+     "rev-c": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": 0.86,
+      "words": "1647 -> 1410"
+     },
+     "rev-d": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "2847 -> 2977"
+     }
+    }
+   },
+   "secondsPerDoc": 145,
+   "costPerDoc": 0.6157,
+   "docCost": 3.0786,
+   "revCost": 0.3597,
+   "reasoning": null,
+   "providers": [
+    "Anthropic API"
+   ],
+   "perDoc": {
+    "docgen-ind-cmc-clean": {
+     "words": 16899,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 4,
+      "sponsorSupply": 298,
+      "proposed": 9,
+      "citation": 19,
+      "other": 0
+     },
+     "contradictions": 0,
+     "auditIssues": 3,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 293,
+     "cost": 0.5244,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-nda-clinical-clean": {
+     "words": 12375,
+     "hygiene": 1,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 1,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 5,
+      "sponsorSupply": 201,
+      "proposed": 2,
+      "citation": 3,
+      "other": 2
+     },
+     "contradictions": 1,
+     "auditIssues": 2,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 80,
+     "cost": 0.3954,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-clean": {
+     "words": 26399,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 1,
+      "sponsorSupply": 120,
+      "proposed": 53,
+      "citation": 7,
+      "other": 3
+     },
+     "contradictions": 1,
+     "auditIssues": 2,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 127,
+     "cost": 0.778,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [
+      "TITLE PAGE",
+      "SIGNATURE PAGE",
+      "PROTOCOL SYNOPSIS",
+      "LIST OF ABBREVIATIONS"
+     ],
+     "back": [
+      "REFERENCES",
+      "APPENDICES"
+     ]
+    },
+    "docgen-studio-protocol-ich-m11": {
+     "words": 20076,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 70,
+      "proposed": 49,
+      "citation": 5,
+      "other": 0
+     },
+     "contradictions": 2,
+     "auditIssues": 4,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 92,
+     "cost": 0.6031,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-with-rules": {
+     "words": 26010,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 3,
+      "sponsorSupply": 114,
+      "proposed": 76,
+      "citation": 12,
+      "other": 4
+     },
+     "contradictions": 3,
+     "auditIssues": 6,
+     "projectionGaps": 1,
+     "droppedInputs": 0,
+     "seconds": 133,
+     "cost": 0.7777,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [
+      "TITLE PAGE",
+      "SIGNATURE PAGE",
+      "PROTOCOL SYNOPSIS",
+      "LIST OF ABBREVIATIONS"
+     ],
+     "back": [
+      "REFERENCES",
+      "APPENDICES"
+     ]
+    }
+   }
+  }
+ },
+ "Claude Haiku 5.5": {
+  "before": {
+   "documents": 5,
+   "audited": 5,
+   "meanWords": 16366,
+   "hygiene": 1,
+   "indPastTense": 0,
+   "splices": 0,
+   "contradictions": 9,
+   "auditIssues": 27,
+   "klmProjectionGaps": 2,
+   "openItems": {
+    "inputIssue": 71,
+    "sponsorSupply": 16,
+    "proposed": 0,
+    "citation": 58,
+    "other": 886
+   },
+   "revisions": {
+    "applied": 1,
+    "clean": 1,
+    "of": 4,
+    "detail": {
+     "rev-a": {
+      "applied": false,
+      "preserved": true,
+      "notes": [
+       "40 mg is not made up as four 10 mg capsules"
+      ],
+      "regressions": [],
+      "ratio": null,
+      "words": "2836 -> 2800"
+     },
+     "rev-b": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "3932 -> 3901"
+     },
+     "rev-c": {
+      "applied": false,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": 0.91,
+      "words": "1627 -> 1483"
+     },
+     "rev-d": {
+      "applied": false,
+      "preserved": false,
+      "notes": [
+       "the fixed eligibility list was dropped from the section"
+      ],
+      "regressions": [],
+      "ratio": null,
+      "words": "2724 -> 2449"
+     }
+    }
+   },
+   "secondsPerDoc": 74,
+   "costPerDoc": 0.0256,
+   "docCost": 0.1278,
+   "revCost": 0.0177,
+   "reasoning": null,
+   "providers": [],
+   "perDoc": {
+    "docgen-ind-cmc-clean": {
+     "words": 14026,
+     "hygiene": 1,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 1,
+     "openItems": {
+      "inputIssue": 15,
+      "sponsorSupply": 0,
+      "proposed": 0,
+      "citation": 10,
+      "other": 267
+     },
+     "contradictions": 1,
+     "auditIssues": 4,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 160,
+     "cost": 0.0263,
+     "continuations": 1,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-nda-clinical-clean": {
+     "words": 10832,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 15,
+      "sponsorSupply": 0,
+      "proposed": 0,
+      "citation": 7,
+      "other": 219
+     },
+     "contradictions": 1,
+     "auditIssues": 6,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 39,
+     "cost": 0.019,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-clean": {
+     "words": 21435,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 8,
+      "sponsorSupply": 2,
+      "proposed": 0,
+      "citation": 15,
+      "other": 141
+     },
+     "contradictions": 2,
+     "auditIssues": 7,
+     "projectionGaps": 1,
+     "droppedInputs": 0,
+     "seconds": 63,
+     "cost": 0.0309,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-ich-m11": {
+     "words": 14130,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 11,
+      "sponsorSupply": 6,
+      "proposed": 0,
+      "citation": 8,
+      "other": 107
+     },
+     "contradictions": 5,
+     "auditIssues": 8,
+     "projectionGaps": 1,
+     "droppedInputs": 0,
+     "seconds": 41,
+     "cost": 0.0212,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-with-rules": {
+     "words": 21409,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 22,
+      "sponsorSupply": 8,
+      "proposed": 0,
+      "citation": 18,
+      "other": 152
+     },
+     "contradictions": 0,
+     "auditIssues": 2,
+     "projectionGaps": 2,
+     "droppedInputs": 0,
+     "seconds": 65,
+     "cost": 0.0304,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    }
+   }
+  },
+  "after": {
+   "documents": 5,
+   "audited": 5,
+   "meanWords": 17066,
+   "hygiene": 1,
+   "indPastTense": 0,
+   "splices": 0,
+   "contradictions": 18,
+   "auditIssues": 30,
+   "klmProjectionGaps": 0,
+   "openItems": {
+    "inputIssue": 13,
+    "sponsorSupply": 649,
+    "proposed": 171,
+    "citation": 20,
+    "other": 6
+   },
+   "revisions": {
+    "applied": 1,
+    "clean": 1,
+    "of": 4,
+    "detail": {
+     "rev-a": {
+      "applied": false,
+      "preserved": true,
+      "notes": [
+       "40 mg is not made up as four 10 mg capsules"
+      ],
+      "regressions": [],
+      "ratio": null,
+      "words": "2213 -> 2218"
+     },
+     "rev-b": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "3411 -> 3425"
+     },
+     "rev-c": {
+      "applied": false,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": 0.93,
+      "words": "1647 -> 1539"
+     },
+     "rev-d": {
+      "applied": false,
+      "preserved": false,
+      "notes": [
+       "the fixed eligibility list was dropped from the section"
+      ],
+      "regressions": [],
+      "ratio": null,
+      "words": "2847 -> 2582"
+     }
+    }
+   },
+   "secondsPerDoc": 67,
+   "costPerDoc": 0.0264,
+   "docCost": 0.1319,
+   "revCost": 0.0176,
+   "reasoning": null,
+   "providers": [
+    "Anthropic API"
+   ],
+   "perDoc": {
+    "docgen-ind-cmc-clean": {
+     "words": 13945,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 2,
+      "sponsorSupply": 257,
+      "proposed": 28,
+      "citation": 2,
+      "other": 0
+     },
+     "contradictions": 1,
+     "auditIssues": 5,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 140,
+     "cost": 0.0225,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-nda-clinical-clean": {
+     "words": 12183,
+     "hygiene": 1,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 1,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 8,
+      "sponsorSupply": 233,
+      "proposed": 13,
+      "citation": 7,
+      "other": 0
+     },
+     "contradictions": 0,
+     "auditIssues": 1,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 45,
+     "cost": 0.0193,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-clean": {
+     "words": 22900,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 54,
+      "proposed": 41,
+      "citation": 2,
+      "other": 5
+     },
+     "contradictions": 2,
+     "auditIssues": 4,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 56,
+     "cost": 0.0339,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [
+      "TITLE PAGE",
+      "SIGNATURE PAGE",
+      "PROTOCOL SYNOPSIS",
+      "LIST OF ABBREVIATIONS"
+     ],
+     "back": [
+      "REFERENCES",
+      "APPENDICES"
+     ]
+    },
+    "docgen-studio-protocol-ich-m11": {
+     "words": 16200,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 1,
+      "sponsorSupply": 36,
+      "proposed": 33,
+      "citation": 5,
+      "other": 0
+     },
+     "contradictions": 10,
+     "auditIssues": 13,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 43,
+     "cost": 0.0254,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-with-rules": {
+     "words": 20102,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 2,
+      "sponsorSupply": 69,
+      "proposed": 56,
+      "citation": 4,
+      "other": 1
+     },
+     "contradictions": 5,
+     "auditIssues": 7,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 53,
+     "cost": 0.0308,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [
+      "TITLE PAGE",
+      "SIGNATURE PAGE",
+      "PROTOCOL SYNOPSIS",
+      "LIST OF ABBREVIATIONS"
+     ],
+     "back": [
+      "REFERENCES",
+      "APPENDICES"
+     ]
+    }
+   }
+  }
+ },
+ "Qwen 3.8 27B, reasoning low": {
+  "before": {
+   "documents": 5,
+   "audited": 5,
+   "meanWords": 14558,
+   "hygiene": 8,
+   "indPastTense": 7,
+   "splices": 0,
+   "contradictions": 18,
+   "auditIssues": 40,
+   "klmProjectionGaps": 3,
+   "openItems": {
+    "inputIssue": 6,
+    "sponsorSupply": 0,
+    "proposed": 0,
+    "citation": 14,
+    "other": 773
+   },
+   "revisions": {
+    "applied": 4,
+    "clean": 3,
+    "of": 4,
+    "detail": {
+     "rev-a": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "2836 -> 2836"
+     },
+     "rev-b": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "3932 -> 3772"
+     },
+     "rev-c": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": 0.78,
+      "words": "1627 -> 1262"
+     },
+     "rev-d": {
+      "applied": true,
+      "preserved": false,
+      "notes": [
+       "1 other criterion line(s) changed"
+      ],
+      "regressions": [],
+      "ratio": null,
+      "words": "2724 -> 2822"
+     }
+    }
+   },
+   "secondsPerDoc": 43,
+   "costPerDoc": 0.0954,
+   "docCost": 0.4771,
+   "revCost": 0.0428,
+   "reasoning": {
+    "min": 542,
+    "median": 2721,
+    "max": 7775,
+    "at255": 0,
+    "calls": 43
+   },
+   "providers": [
+    "Wafer"
+   ],
+   "perDoc": {
+    "docgen-ind-cmc-clean": {
+     "words": 11920,
+     "hygiene": 7,
+     "pastTense": 7,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 0,
+      "proposed": 0,
+      "citation": 0,
+      "other": 246
+     },
+     "contradictions": 1,
+     "auditIssues": 7,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 75,
+     "cost": 0.0767,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-nda-clinical-clean": {
+     "words": 7906,
+     "hygiene": 1,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 1,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 0,
+      "proposed": 0,
+      "citation": 0,
+      "other": 262
+     },
+     "contradictions": 1,
+     "auditIssues": 4,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 28,
+     "cost": 0.0618,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-clean": {
+     "words": 21771,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 1,
+      "sponsorSupply": 0,
+      "proposed": 0,
+      "citation": 9,
+      "other": 88
+     },
+     "contradictions": 7,
+     "auditIssues": 11,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 51,
+     "cost": 0.1359,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-ich-m11": {
+     "words": 9732,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 0,
+      "proposed": 0,
+      "citation": 0,
+      "other": 54
+     },
+     "contradictions": 3,
+     "auditIssues": 8,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 24,
+     "cost": 0.0838,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-with-rules": {
+     "words": 21460,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 5,
+      "sponsorSupply": 0,
+      "proposed": 0,
+      "citation": 5,
+      "other": 123
+     },
+     "contradictions": 6,
+     "auditIssues": 10,
+     "projectionGaps": 3,
+     "droppedInputs": 0,
+     "seconds": 37,
+     "cost": 0.1189,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    }
+   }
+  },
+  "after": {
+   "documents": 5,
+   "audited": 5,
+   "meanWords": 11671,
+   "hygiene": 1,
+   "indPastTense": 0,
+   "splices": 0,
+   "contradictions": 17,
+   "auditIssues": 27,
+   "klmProjectionGaps": 1,
+   "openItems": {
+    "inputIssue": 3,
+    "sponsorSupply": 384,
+    "proposed": 100,
+    "citation": 6,
+    "other": 16
+   },
+   "revisions": {
+    "applied": 4,
+    "clean": 4,
+    "of": 4,
+    "detail": {
+     "rev-a": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "2213 -> 2213"
+     },
+     "rev-b": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "3411 -> 3418"
+     },
+     "rev-c": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": 0.79,
+      "words": "1647 -> 1302"
+     },
+     "rev-d": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "2847 -> 2899"
+     }
+    }
+   },
+   "secondsPerDoc": 39,
+   "costPerDoc": 0.1155,
+   "docCost": 0.5777,
+   "revCost": 0.0385,
+   "reasoning": {
+    "min": 742,
+    "median": 4093,
+    "max": 14161,
+    "at255": 0,
+    "calls": 43
+   },
+   "providers": [
+    "Wafer"
+   ],
+   "perDoc": {
+    "docgen-ind-cmc-clean": {
+     "words": 8883,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 131,
+      "proposed": 5,
+      "citation": 0,
+      "other": 0
+     },
+     "contradictions": 3,
+     "auditIssues": 5,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 70,
+     "cost": 0.0818,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-nda-clinical-clean": {
+     "words": 7458,
+     "hygiene": 1,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 1,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 133,
+      "proposed": 0,
+      "citation": 0,
+      "other": 0
+     },
+     "contradictions": 1,
+     "auditIssues": 2,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 19,
+     "cost": 0.0629,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-clean": {
+     "words": 15900,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 49,
+      "proposed": 31,
+      "citation": 4,
+      "other": 11
+     },
+     "contradictions": 4,
+     "auditIssues": 5,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 42,
+     "cost": 0.1571,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [
+      "TITLE PAGE",
+      "SIGNATURE PAGE",
+      "PROTOCOL SYNOPSIS",
+      "LIST OF ABBREVIATIONS"
+     ],
+     "back": [
+      "REFERENCES",
+      "APPENDICES"
+     ]
+    },
+    "docgen-studio-protocol-ich-m11": {
+     "words": 10034,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 23,
+      "proposed": 20,
+      "citation": 1,
+      "other": 2
+     },
+     "contradictions": 5,
+     "auditIssues": 8,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 23,
+     "cost": 0.0943,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [],
+     "back": []
+    },
+    "docgen-studio-protocol-with-rules": {
+     "words": 16078,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 3,
+      "sponsorSupply": 48,
+      "proposed": 44,
+      "citation": 1,
+      "other": 3
+     },
+     "contradictions": 4,
+     "auditIssues": 7,
+     "projectionGaps": 1,
+     "droppedInputs": 1,
+     "seconds": 39,
+     "cost": 0.1816,
+     "continuations": 0,
+     "fixed": "3/3",
+     "front": [
+      "TITLE PAGE",
+      "SIGNATURE PAGE",
+      "PROTOCOL SYNOPSIS",
+      "LIST OF ABBREVIATIONS"
+     ],
+     "back": [
+      "REFERENCES",
+      "APPENDICES"
+     ]
+    }
+   }
+  }
+ },
+ "Qwen 3.8 27B, reasoning medium (IND, NDA)": {
+  "before": null,
+  "after": {
+   "documents": 2,
+   "audited": 2,
+   "meanWords": 9510,
+   "hygiene": 2,
+   "indPastTense": 1,
+   "splices": 0,
+   "contradictions": 2,
+   "auditIssues": 8,
+   "klmProjectionGaps": null,
+   "openItems": {
+    "inputIssue": 0,
+    "sponsorSupply": 332,
+    "proposed": 5,
+    "citation": 1,
+    "other": 3
+   },
+   "revisions": null,
+   "secondsPerDoc": 51,
+   "costPerDoc": 0.0877,
+   "docCost": 0.1755,
+   "revCost": 0,
+   "reasoning": {
+    "min": 1990,
+    "median": 4094,
+    "max": 8080,
+    "at255": 0,
+    "calls": 13
+   },
+   "providers": [
+    "Wafer"
+   ],
+   "perDoc": {
+    "docgen-ind-cmc-clean": {
+     "words": 9810,
+     "hygiene": 1,
+     "pastTense": 1,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 168,
+      "proposed": 5,
+      "citation": 1,
+      "other": 2
+     },
+     "contradictions": 2,
+     "auditIssues": 6,
+     "projectionGaps": 0,
+     "droppedInputs": 3,
+     "seconds": 81,
+     "cost": 0.1048,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-nda-clinical-clean": {
+     "words": 9209,
+     "hygiene": 1,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 1,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 164,
+      "proposed": 0,
+      "citation": 0,
+      "other": 1
+     },
+     "contradictions": 0,
+     "auditIssues": 2,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 20,
+     "cost": 0.0707,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    }
+   }
+  }
+ },
+ "Qwen low vs medium, IND and NDA": {
+  "low": {
+   "documents": 2,
+   "audited": 2,
+   "meanWords": 8171,
+   "hygiene": 1,
+   "indPastTense": 0,
+   "splices": 0,
+   "contradictions": 4,
+   "auditIssues": 7,
+   "klmProjectionGaps": null,
+   "openItems": {
+    "inputIssue": 0,
+    "sponsorSupply": 264,
+    "proposed": 5,
+    "citation": 0,
+    "other": 0
+   },
+   "revisions": {
+    "applied": 4,
+    "clean": 4,
+    "of": 4,
+    "detail": {
+     "rev-a": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "2213 -> 2213"
+     },
+     "rev-b": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "3411 -> 3418"
+     },
+     "rev-c": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": 0.79,
+      "words": "1647 -> 1302"
+     },
+     "rev-d": {
+      "applied": true,
+      "preserved": true,
+      "notes": [],
+      "regressions": [],
+      "ratio": null,
+      "words": "2847 -> 2899"
+     }
+    }
+   },
+   "secondsPerDoc": 45,
+   "costPerDoc": 0.0723,
+   "docCost": 0.1447,
+   "revCost": 0.0385,
+   "reasoning": {
+    "min": 1619,
+    "median": 3037,
+    "max": 5962,
+    "at255": 0,
+    "calls": 13
+   },
+   "providers": [
+    "Wafer"
+   ],
+   "perDoc": {
+    "docgen-ind-cmc-clean": {
+     "words": 8883,
+     "hygiene": 0,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 131,
+      "proposed": 5,
+      "citation": 0,
+      "other": 0
+     },
+     "contradictions": 3,
+     "auditIssues": 5,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 70,
+     "cost": 0.0818,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-nda-clinical-clean": {
+     "words": 7458,
+     "hygiene": 1,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 1,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 133,
+      "proposed": 0,
+      "citation": 0,
+      "other": 0
+     },
+     "contradictions": 1,
+     "auditIssues": 2,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 19,
+     "cost": 0.0629,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    }
+   }
+  },
+  "medium": {
+   "documents": 2,
+   "audited": 2,
+   "meanWords": 9510,
+   "hygiene": 2,
+   "indPastTense": 1,
+   "splices": 0,
+   "contradictions": 2,
+   "auditIssues": 8,
+   "klmProjectionGaps": null,
+   "openItems": {
+    "inputIssue": 0,
+    "sponsorSupply": 332,
+    "proposed": 5,
+    "citation": 1,
+    "other": 3
+   },
+   "revisions": null,
+   "secondsPerDoc": 51,
+   "costPerDoc": 0.0877,
+   "docCost": 0.1755,
+   "revCost": 0,
+   "reasoning": {
+    "min": 1990,
+    "median": 4094,
+    "max": 8080,
+    "at255": 0,
+    "calls": 13
+   },
+   "providers": [
+    "Wafer"
+   ],
+   "perDoc": {
+    "docgen-ind-cmc-clean": {
+     "words": 9810,
+     "hygiene": 1,
+     "pastTense": 1,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 0,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 168,
+      "proposed": 5,
+      "citation": 1,
+      "other": 2
+     },
+     "contradictions": 2,
+     "auditIssues": 6,
+     "projectionGaps": 0,
+     "droppedInputs": 3,
+     "seconds": 81,
+     "cost": 0.1048,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    },
+    "docgen-nda-clinical-clean": {
+     "words": 9209,
+     "hygiene": 1,
+     "pastTense": 0,
+     "splices": 0,
+     "bleed": 0,
+     "brokenReferences": 1,
+     "duplicates": 0,
+     "openItems": {
+      "inputIssue": 0,
+      "sponsorSupply": 164,
+      "proposed": 0,
+      "citation": 0,
+      "other": 1
+     },
+     "contradictions": 0,
+     "auditIssues": 2,
+     "projectionGaps": 0,
+     "droppedInputs": 0,
+     "seconds": 20,
+     "cost": 0.0707,
+     "continuations": 0,
+     "fixed": "0/0",
+     "front": [],
+     "back": []
+    }
+   }
+  }
+ }
+}

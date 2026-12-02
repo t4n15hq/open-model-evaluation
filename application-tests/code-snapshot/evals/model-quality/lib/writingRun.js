@@ -2,7 +2,7 @@
 // application's own full-document, section and refinement jobs, as its
 // worker would: the input validated as the API takes it, then the whole
 // study definition put in place of its reference and the data gate opened.
-// The failure-mode list is item W7 of scripts/model-eval-writing.test.mjs.
+// The failure-mode lists are items W7 and W10 of scripts/model-eval-writing.test.mjs.
 'use strict';
 
 const fs = require('fs');
@@ -16,6 +16,7 @@ const { SAFETY_RULE_IDS } = require('../../../services/studySafetyRules');
 const { projectDefinitionForSection } = require('../../../prompts/definitionProjections');
 const templates = require('../../../prompts/templates');
 const { withDataGate } = require('../../../services/modelProfiles');
+const { documentOutline } = require('../../../services/documentStructure');
 
 const WRITING_CASES_DIR = path.join(__dirname, '..', 'writing-cases');
 const DOCUMENT_JOB = 'document_generation.v1';
@@ -40,14 +41,28 @@ const documentInputFor = (c) => {
   }
   const { value, error } = validateJobInput(DOCUMENT_JOB, raw);
   if (error) throw new Error(`${c.id}: The application would refuse this document input (${error})`);
-  const input = { ...value };
-  if (c.definition) {
-    const checked = validateStudyDefinition(c.definition);
-    if (!checked.ok) throw new Error(`${c.id}: the study definition fails schema validation`);
-    input.definition = checked.definition;
-    input.definitionRef = { revisionId: revisionIdOf(c), contentHash: definitionHash(checked.definition) };
-  }
-  return withDataGate(input, OPEN_GATE);
+  return withDataGate({ ...value, ...(c.definition ? loadedDefinition(c) : {}) }, OPEN_GATE);
+};
+
+/** What the worker puts in place of a definition reference: the whole definition and its reference. */
+function loadedDefinition(c) {
+  const checked = validateStudyDefinition(c.definition);
+  if (!checked.ok) throw new Error(`${c.id}: the study definition fails schema validation`);
+  return { definition: checked.definition, definitionRef: { revisionId: revisionIdOf(c), contentHash: definitionHash(checked.definition) } };
+}
+
+/** A stored document's sections as Studio lays them out: front matter, the body, back matter. */
+const laidOut = (doc) => (Array.isArray(doc) ? doc : [...(doc.frontMatter || []), ...(doc.sections || []), ...(doc.backMatter || [])]);
+
+/**
+ * The section numbered `n` in the document's outline (services/documentStructure.js):
+ * front matter is unnumbered, the body is numbered from 1, back matter on from the body.
+ * Null when there is none.
+ */
+const sectionByNumber = (list, n) => {
+  const outline = documentOutline(list);
+  const at = outline.findIndex((o) => o.matter !== 'front' && o.number === Number(n));
+  return at >= 0 ? list[at] : null;
 };
 
 /**
@@ -65,21 +80,31 @@ const sectionInputFor = (c, sectionNumber, previousSections) => {
   return withDataGate({ ...value, ...(previousSections.length ? { previousSections } : {}) }, OPEN_GATE);
 };
 
-/** The refinement job input Studio sends: the section, the brief, the other sections' titles and summaries. */
-const revisionInputFor = (revCase, rev, sections) => {
+/**
+ * The refinement job input Studio sends (main 2.2.0): the section, the brief, every other section's
+ * title and summary as laid out (front and back matter included), and, for a document written from a
+ * definition revision, that revision and the protocol's template. Then what the worker does: the
+ * whole definition in place of the reference, and the gate opened. `doc` is a stored document
+ * ({ sections, frontMatter, backMatter }) or a list of sections; `base` is the case it was written from.
+ */
+const revisionInputFor = (revCase, rev, doc, base) => {
   const n = rev.sectionNumber;
+  const list = laidOut(doc);
+  const current = sectionByNumber(list, n);
+  if (!current) throw new Error(`${revCase.id}/${rev.id}: the document has no section ${n}`);
   const raw = {
     docType: revCase.docType,
     sectionNumber: n,
-    currentSection: { title: sections[n - 1].title, content: sections[n - 1].content },
+    currentSection: { title: current.title, content: current.content },
     instruction: rev.instruction,
     diseaseName: revCase.diseaseName,
     parameters: revCase.parameters,
-    previousSections: sections.filter((_, i) => i !== n - 1).map((s) => ({ title: s.title, summary: s.summary || '' })),
+    previousSections: list.filter((s) => s !== current).map((s) => ({ title: s.title, summary: s.summary || '' })),
+    ...(base?.definition ? { definition: { revisionId: revisionIdOf(base) }, ...(revCase.docType === 'protocol' && base.templateId ? { templateId: base.templateId } : {}) } : {}),
   };
   const { value, error } = validateJobInput(DOCUMENT_REFINEMENT_JOB_TYPE, raw);
   if (error) throw new Error(`${revCase.id}/${rev.id}: The application would refuse this refinement (${error})`);
-  return value;
+  return withDataGate({ ...value, ...(base?.definition ? loadedDefinition(base) : {}) }, OPEN_GATE);
 };
 
 const validateWritingCase = (c) => {
@@ -101,7 +126,8 @@ const validateWritingCase = (c) => {
     } else {
       if (!Array.isArray(c.revisions) || !c.revisions.length) errors.push('a revision case needs revisions');
       const fake = Array.from({ length: 10 }, (_, i) => ({ title: `S${i + 1}`, content: 'x', summary: '' }));
-      for (const rev of c.revisions || []) revisionInputFor(c, rev, fake);
+      const base = loadWritingCases().find((x) => x.id === c.baseCase);
+      for (const rev of c.revisions || []) revisionInputFor(c, rev, fake, base);
     }
   } catch (e) { errors.push(e.message); }
   return errors;
@@ -171,15 +197,18 @@ const runWritingDocument = async (c, { execute }) => {
   } else {
     const artifact = await generation.runDocumentGeneration(documentInputFor(c), { execute: rec.wrapped, ...quiet });
     sections = artifact.sections.map((s, i) => ({ number: i + 1, title: s.title, content: s.content, summary: s.summary, failed: Boolean(s.failed), truncated: Boolean(s.truncated), continuationUsed: Boolean(s.continuationUsed) }));
+    // A default-template protocol's front and back matter (main 2.2.0), rendered by the server.
+    const plain = (list) => (list || []).map(({ title, content }) => ({ title, content }));
+    if (artifact.frontMatter?.length || artifact.backMatter?.length) return { sections, frontMatter: plain(artifact.frontMatter), backMatter: plain(artifact.backMatter), calls: rec.calls, wallMs: Date.now() - started, requestText: Object.fromEntries(rec.requests) };
   }
   return { sections, calls: rec.calls, wallMs: Date.now() - started, requestText: Object.fromEntries(rec.requests) };
 };
 
 /** One revision through the application's refinement job. */
-const runRevision = async (revCase, rev, sections, { execute }) => {
+const runRevision = async (revCase, rev, doc, { execute }, base = loadWritingCases().find((c) => c.id === revCase.baseCase)) => {
   const rec = recorder(execute);
   const started = Date.now();
-  const input = revisionInputFor(revCase, rev, sections);
+  const input = revisionInputFor(revCase, rev, doc, base);
   try {
     const out = await revision.runRefinement(input, { execute: rec.wrapped, ...quiet });
     return { content: out.data.content, truncated: Boolean(out.data.truncated), calls: rec.calls, wallMs: Date.now() - started };
@@ -188,4 +217,4 @@ const runRevision = async (revCase, rev, sections, { execute }) => {
   }
 };
 
-module.exports = { WRITING_CASES_DIR, OPEN_GATE, loadWritingCases, validateWritingCase, safetyFindings, documentInputFor, sectionInputFor, revisionInputFor, fixedBlocksFor, runWritingDocument, runRevision };
+module.exports = { WRITING_CASES_DIR, OPEN_GATE, loadWritingCases, validateWritingCase, safetyFindings, documentInputFor, sectionInputFor, revisionInputFor, sectionByNumber, laidOut, fixedBlocksFor, runWritingDocument, runRevision };

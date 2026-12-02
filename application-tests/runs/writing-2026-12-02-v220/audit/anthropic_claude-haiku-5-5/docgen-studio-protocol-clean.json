@@ -1,0 +1,68 @@
+{
+ "setup": "anthropic:claude-haiku-5-5",
+ "caseId": "docgen-studio-protocol-clean",
+ "auditor": "google/gemini-4-neon@reasoning=low",
+ "attempt": 1,
+ "ms": 36755,
+ "costUsd": 0.191529,
+ "promptTokens": 42743,
+ "completionTokens": 4220,
+ "ok": true,
+ "issues": [
+  {
+   "category": "contradiction",
+   "sections": [
+    3,
+    2,
+    8
+   ],
+   "description": "Section 3.2 states that each cohort is planned to have 6 participants (5 ALV-412 and 1 placebo), which contradicts Sections 2.2 and 8.1, both of which specify three cohorts of 10 participants each (8 ALV-412 and 2 placebo) for a total of 30 participants.",
+   "evidence": [
+    "Each cohort is planned to have 6 participants (5 receiving ALV-412 and 1 receiving placebo) if the 4:1 ratio is applied within a cohort of 6 participants",
+    "the sample size of 30 participants (three cohorts of 10, randomized 4:1 within each cohort, comprising 8 ALV-412 and 2 placebo participants per cohort)",
+    "The study enrolls three cohorts of 10 participants each, for a planned total of 30 participants."
+   ]
+  },
+  {
+   "category": "contradiction",
+   "sections": [
+    5,
+    7
+   ],
+   "description": "Section 5.4 states that any Grade 3 adverse event related to study drug requires the participant to stop dosing permanently, whereas Section 7.4 states that a related Grade 3 or higher adverse event triggers individual stopping only if it does not resolve to Grade 1 or baseline within 2 weeks.",
+   "evidence": [
+    "Grade 3 adverse event, related to study drug | Dose-limiting toxicity; the participant stops dosing permanently",
+    "Any Grade 3 or higher AE considered related to study drug that does not resolve to Grade 1 or baseline within 2 weeks."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    8,
+    3
+   ],
+   "description": "Section 8.1 refers to Section 3 for the procedure to replace a participant in order to complete a cohort, but Section 3 does not contain any participant replacement procedure.",
+   "evidence": [
+    "Where a participant is replaced in order to complete a cohort, the replacement procedure is described in Section 3."
+   ]
+  },
+  {
+   "category": "broken_reference",
+   "sections": [
+    8,
+    6
+   ],
+   "description": "Section 8.3 refers to Section 6 for the definition of relationship to study drug, but relatedness categories and assessment criteria are defined in Section 7 (Section 7.1), not Section 6.",
+   "evidence": [
+    "Number of events and percentage by maximum severity (CTCAE v5.0 grade) and by relationship to study drug, as defined in Section 6."
+   ]
+  }
+ ],
+ "counts": {
+  "contradiction": 2,
+  "dropped_input": 0,
+  "unsupported_claim": 0,
+  "broken_reference": 2,
+  "projection_gap": 0
+ }
+}
